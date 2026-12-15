@@ -3,7 +3,8 @@ name: Update wiki using WikiGen
 on:
   push:
     branches:
-      - '1.**'
+      # any version branch (e.g. 1.20, 1.21.1, 26.1); keep in sync with scripts/branchlist.sh
+      - '[0-9].**'
 
 jobs:
   wikigen:

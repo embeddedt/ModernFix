@@ -2,6 +2,7 @@ package org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuil
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.MapCodec;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,7 +20,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin extends StateHolder<Block, BlockState> implements IBlockState {
+    //? if forge
     protected BlockStateBaseMixin(Block object, ImmutableMap<Property<?>, Comparable<?>> immutableMap, MapCodec<BlockState> mapCodec) {
+    //? else
+    //protected BlockStateBaseMixin(Block object, Reference2ObjectArrayMap<Property<?>, Comparable<?>> immutableMap, MapCodec<BlockState> mapCodec) {
         super(object, immutableMap, mapCodec);
     }
 
@@ -93,7 +97,10 @@ public abstract class BlockStateBaseMixin extends StateHolder<Block, BlockState>
                 if(!buildingCache) {
                     buildingCache = true;
                     try {
+                        //? if forge
                         this.fluidState = this.owner.getFluidState(this.asState());
+                        //? else
+                        //this.fluidState = ((BlockBehaviourInvoker)this.owner).invokeGetFluidState(this.asState());
                     } finally {
                         buildingCache = false;
                     }
@@ -112,7 +119,10 @@ public abstract class BlockStateBaseMixin extends StateHolder<Block, BlockState>
     ))
     private boolean genCacheBeforeGettingTicking(BlockBehaviour.BlockStateBase base) {
         if(this.cacheInvalid)
+            //? if forge
             return this.owner.isRandomlyTicking(this.asState());
+            //? else
+            //return ((BlockBehaviourInvoker)this.owner).invokeIsRandomlyTicking(this.asState());
         return this.isRandomlyTicking;
     }
 

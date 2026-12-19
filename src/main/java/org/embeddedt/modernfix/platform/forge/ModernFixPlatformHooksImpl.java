@@ -3,7 +3,6 @@ package org.embeddedt.modernfix.platform.forge;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.client.searchtree.SearchRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,18 +20,14 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.LoadingModList;
 import net.minecraftforge.fml.loading.TracingPrintStream;
 import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.embeddedt.modernfix.api.constants.IntegrationConstants;
 import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
-import org.embeddedt.modernfix.forge.classloading.ATInjector;
-import org.embeddedt.modernfix.forge.classloading.FastAccessTransformerList;
-import org.embeddedt.modernfix.forge.config.NightConfigFixer;
-import org.embeddedt.modernfix.forge.config.NightConfigWatchThrottler;
 import org.embeddedt.modernfix.forge.init.ModernFixForge;
-import org.embeddedt.modernfix.forge.packet.PacketHandler;
 import org.embeddedt.modernfix.platform.ModernFixPlatformHooks;
-import org.embeddedt.modernfix.searchtree.SearchTreeProviderRegistry;
 import org.embeddedt.modernfix.spark.SparkLaunchProfiler;
 import org.embeddedt.modernfix.util.CommonModUtil;
 import org.embeddedt.modernfix.util.DummyList;
@@ -48,6 +43,19 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+//? if forge {
+import net.minecraft.client.searchtree.SearchRegistry;
+import org.embeddedt.modernfix.forge.classloading.ATInjector;
+import org.embeddedt.modernfix.forge.classloading.FastAccessTransformerList;
+import org.embeddedt.modernfix.forge.config.NightConfigFixer;
+import org.embeddedt.modernfix.forge.config.NightConfigWatchThrottler;
+import org.embeddedt.modernfix.forge.packet.PacketHandler;
+import org.embeddedt.modernfix.searchtree.SearchTreeProviderRegistry;
+//?}
+//? if neoforge {
+/*import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraftforge.fml.ModLoadingIssue;
+*///?}
 
 public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
     public boolean isClient() {
@@ -79,22 +87,39 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
     }
 
     public boolean isEarlyLoadingNormally() {
+        //? if forge {
         return LoadingModList.get().getErrors().isEmpty();
+        //?} else {
+        /*var issues = LoadingModList.get().getModLoadingIssues();
+        if (issues.isEmpty()) {
+            return true;
+        }
+        return issues.stream().noneMatch(issue -> issue.severity() == ModLoadingIssue.Severity.ERROR);
+        *///?}
     }
 
     public boolean isLoadingNormally() {
+        //? if forge
         return isEarlyLoadingNormally() && ModLoader.isLoadingStateValid();
+        //? else
+        //return isEarlyLoadingNormally() && !ModLoader.hasErrors();
     }
 
     public Path getGameDirectory() {
         return FMLPaths.GAMEDIR.get();
     }
 
+    //? if forge {
     public void sendPacket(ServerPlayer player, Object packet) {
         PacketHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    //?} else {
+    /*public void sendPacket(ServerPlayer player, CustomPacketPayload packet) {
+        PacketDistributor.sendToPlayer(player, packet);
+    *///?}
     }
 
     public void injectPlatformSpecificHacks() {
+        //? if forge {
         if(!isEarlyLoadingNormally() && ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.forge_at_inject_error.ATInjector")) {
             ATInjector.injectModATs();
         }
@@ -113,6 +138,7 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
         } catch(RuntimeException | ReflectiveOperationException e) {
             ModernFixMixinPlugin.instance.logger.error("Failed to patch mixin memory leak", e);
         }
+        //?}
 
         if(ModernFixMixinPlugin.instance.isOptionEnabled("feature.spark_profile_launch.OnForge")) {
             CommonModUtil.runWithoutCrash(() -> SparkLaunchProfiler.start("launch"), "Failed to start profiler");
@@ -123,8 +149,10 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
             System.setErr(new TracingPrintStream(LoggerFactory.getLogger("STDERR"), System.err));
         }
 
+        //? if forge {
         NightConfigFixer.monitorFileWatcher();
         NightConfigWatchThrottler.throttle();
+        //?}
     }
 
     public void applyASMTransformers(String mixinClassName, ClassNode targetClass) {
@@ -157,6 +185,7 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
         return modOptions;
     }
 
+    //? if forge {
     public void registerCreativeSearchTrees(SearchRegistry registry, SearchTreeProviderRegistry.Provider provider, BiConsumer<SearchRegistry.Key<ItemStack>, List<ItemStack>> populator) {
         List<CreativeModeTab> tabs = new ArrayList<>();
         tabs.add(CreativeModeTabs.searchTab());
@@ -180,6 +209,7 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
             });
         });
     }
+    //?}
 
     public void onLaunchComplete() {
         if(ModernFixMixinPlugin.instance.isOptionEnabled("feature.spark_profile_launch.OnForge")) {

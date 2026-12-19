@@ -25,10 +25,16 @@ import java.util.zip.ZipFile;
 @Mixin(FilePackResources.class)
 @RequiresFeatureLevel(FeatureLevel.BETA)
 public class FilePackResourcesMixin {
+    //? if forge {
     @Final
     @Shadow private File file;
 
     @Shadow @Nullable private ZipFile getOrCreateZipFile() { return null; }
+    //?} else {
+    /*@Shadow
+    @Final
+    private FilePackResources.SharedZipFileAccess zipFileAccess;
+    *///?}
 
     @Unique
     @Nullable
@@ -43,13 +49,24 @@ public class FilePackResourcesMixin {
                 index = mf$packIndex;
                 if (index == null) {
                     // Ensure the ZipFile is open first; if it fails, getOrCreateZipFile returns null.
+                    //? if forge {
                     if (getOrCreateZipFile() == null) {
+                    //?} else {
+                    /*var access = ((SharedZipFileAccessAccessor)this.zipFileAccess);
+                    if (access.mfix$getOrCreateZipFile() == null) {
+                    *///?}
                         return null;
                     }
                     try {
+                        //? if forge {
                         mf$packIndex = index = new ZipPackIndex(file.toPath());
                     } catch (IOException e) {
                         ModernFix.LOGGER.error("Failed to build zip index for {}", file, e);
+                        //?} else {
+                        /*mf$packIndex = index = new ZipPackIndex(access.mfix$getFile().toPath());
+                    } catch (IOException e) {
+                        ModernFix.LOGGER.error("Failed to build zip index for {}", access.mfix$getFile(), e);
+                        *///?}
                     }
                 }
             }
@@ -76,7 +93,10 @@ public class FilePackResourcesMixin {
     @Inject(method = "listResources", at = @At("HEAD"), cancellable = true)
     private void mf$listResources(PackType packType, String namespace, String path,
                                    PackResources.ResourceOutput resourceOutput, CallbackInfo ci) {
+        //? if forge
         ZipFile zf = getOrCreateZipFile();
+        //? else
+        //ZipFile zf = ((SharedZipFileAccessAccessor)this.zipFileAccess).mfix$getOrCreateZipFile();
         ZipPackIndex index = mf$getOrCreateIndex();
         if (index != null && zf != null) {
             index.listResources(packType, namespace, path, zf, resourceOutput);

@@ -2,9 +2,8 @@ package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.ldlib;
 
 import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.client.ClientProxy;
-import com.lowdragmc.lowdraglib.client.forge.ClientProxyImpl;
+import com.lowdragmc.lowdraglib.client.model.custommodel.CustomBakedModel;
 import com.lowdragmc.lowdraglib.client.model.custommodel.LDLMetadataSection;
-import com.lowdragmc.lowdraglib.client.model.forge.CustomBakedModelImpl;
 import com.lowdragmc.lowdraglib.client.model.forge.LDLRendererModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
@@ -29,9 +28,17 @@ import java.util.Deque;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+//? if forge {
 import java.util.function.Function;
+//? if forge {
+import com.lowdragmc.lowdraglib.client.forge.ClientProxyImpl;
+import com.lowdragmc.lowdraglib.client.model.forge.CustomBakedModelImpl;
+//?}
 
 @Mixin(ClientProxyImpl.class)
+//?} else {
+/*@Mixin(ClientProxy.class)
+*///?}
 @ClientOnlyMixin
 @RequiresMod("ldlib")
 public abstract class ClientProxyImplMixin implements ModernFixClientIntegration {
@@ -46,11 +53,17 @@ public abstract class ClientProxyImplMixin implements ModernFixClientIntegration
     }
 
     @Override
+    //? if forge
     public BakedModel onBakedModelLoad(ResourceLocation rl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, Function<Material, TextureAtlasSprite> textureGetter) {
+    //? else
+    //public BakedModel onBakedModelLoad(ModelResourceLocation mrl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, ModelBakery.TextureGetter textureGetter) {
         if (baked == null) {
             return null;
         }
+        //? if forge
         if (rl instanceof ModelResourceLocation && rootModel != null) {
+        //? else
+        //if (rootModel != null) {
             if (baked instanceof LDLRendererModel) {
                 return baked;
             }
@@ -59,9 +72,16 @@ public abstract class ClientProxyImplMixin implements ModernFixClientIntegration
             }
             Deque<ResourceLocation> dependencies = new ArrayDeque<>();
             Set<ResourceLocation> seenModels = new HashSet<>();
+            //? if forge {
             dependencies.push(rl);
             seenModels.add(rl);
             boolean shouldWrap = ClientProxy.WRAPPED_MODELS.getOrDefault(rl, false);
+            //?} else {
+            /*ResourceLocation rl = mrl.id();
+            dependencies.push(rl);
+            seenModels.add(rl);
+            boolean shouldWrap = ClientProxy.WRAPPED_MODELS.getOrDefault(mrl, false);
+            *///?}
             // Breadth-first loop through dependencies, exiting as soon as a CTM texture is found, and skipping duplicates/cycles
             while (!shouldWrap && !dependencies.isEmpty()) {
                 ResourceLocation dep = dependencies.pop();
@@ -92,9 +112,15 @@ public abstract class ClientProxyImplMixin implements ModernFixClientIntegration
                     LDLib.LOGGER.error("Error loading baked dependency {} for baked {}. Skipping...", dep, rl, e);
                 }
             }
+            //? if forge {
             ClientProxy.WRAPPED_MODELS.put(rl, shouldWrap);
             if (shouldWrap) {
                 return new CustomBakedModelImpl(baked);
+            //?} else {
+            /*ClientProxy.WRAPPED_MODELS.put(mrl, shouldWrap);
+            if (shouldWrap) {
+                return new CustomBakedModel<>(baked);
+            *///?}
             }
         }
         return baked;

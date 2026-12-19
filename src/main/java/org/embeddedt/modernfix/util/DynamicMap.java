@@ -11,8 +11,15 @@ import java.util.function.Function;
 
 public class DynamicMap<K, V> implements Map<K, V> {
     protected final Function<K, V> function;
+    //? if neoforge
+    //private final Class<K> keyClass;
 
+    //? if forge {
     public DynamicMap(Function<K, V> function) {
+    //?} else {
+    /*public DynamicMap(Class<K> keyClass, Function<K, V> function) {
+        this.keyClass = keyClass;
+    *///?}
         this.function = function;
     }
 
@@ -38,6 +45,11 @@ public class DynamicMap<K, V> implements Map<K, V> {
 
     @Override
     public V get(Object o) {
+        //? if neoforge {
+        /*if(!keyClass.isInstance(o)) {
+            return null;
+        }
+        *///?}
         return function.apply((K)o);
     }
 

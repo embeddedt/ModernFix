@@ -69,7 +69,10 @@ public class ModernFixEarlyConfig {
     private static final String MIXIN_DEV_ONLY_DESC = Type.getDescriptor(IgnoreOutsideDev.class);
     private static final String FEATURE_LEVEL_ANNOTATION_DESC = Type.getDescriptor(RequiresFeatureLevel.class);
 
+    //? if forge
     private static final Pattern PLATFORM_PREFIX = Pattern.compile("(forge|fabric|common)\\.");
+    //? else
+    //private static final Pattern PLATFORM_PREFIX = Pattern.compile("(neoforge|fabric|common)\\.");
 
     public static String sanitize(String mixinClassName) {
         return PLATFORM_PREFIX.matcher(mixinClassName).replaceFirst("");
@@ -248,6 +251,7 @@ public class ModernFixEarlyConfig {
             .put("mixin.perf.dynamic_resources", false)
             .put("mixin.feature.direct_stack_trace", false)
             .put("mixin.feature.stalled_chunk_load_detection", false)
+            //? if forge
             .put("mixin.perf.blast_search_trees.force", false)
             .put("mixin.bugfix.restore_old_dragon_movement", false)
             .put("mixin.feature.cause_lag_by_disabling_threads", false)
@@ -259,6 +263,7 @@ public class ModernFixEarlyConfig {
             .put("mixin.perf.deduplicate_location", false)
             .put("mixin.perf.dynamic_entity_renderers", false)
             .put("mixin.feature.integrated_server_watchdog", true)
+            //? if forge
             .put("mixin.feature.integrated_server_lockstep", false)
             .put("mixin.perf.faster_item_rendering", false)
             .put("mixin.feature.spam_thread_dump", false)
@@ -270,9 +275,14 @@ public class ModernFixEarlyConfig {
             .put("mixin.feature.spark_profile_world_join", false)
             .put("mixin.feature.log_stdout_in_log_files", true)
             .put("mixin.devenv", isDevEnv)
+            //? if forge {
             .put("mixin.perf.remove_spawn_chunks", isDevEnv)
             .putConditionally(() -> !isFabric, "mixin.bugfix.fix_config_crashes", true)
             .putConditionally(() -> !isFabric, "mixin.bugfix.forge_at_inject_error", true)
+            //?} else {
+            /*.putConditionally(() -> !isFabric, "mixin.bugfix.fix_config_crashes", true)
+            .putConditionally(() -> !isFabric, "mixin.feature.registry_event_progress", true)
+            *///?}
             .build();
 
     private ModernFixEarlyConfig(File file) {

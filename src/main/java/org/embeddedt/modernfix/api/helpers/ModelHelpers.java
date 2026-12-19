@@ -28,7 +28,10 @@ public final class ModelHelpers {
      * @return a list of all blockstates related to the model
      */
     public static ImmutableList<BlockState> getBlockStateForLocation(ModelResourceLocation location) {
+        //? if forge
         Optional<Block> blockOpt = BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(location.getNamespace(), location.getPath()));
+        //? else
+        //Optional<Block> blockOpt = BuiltInRegistries.BLOCK.getOptional(location.id());
         if(blockOpt.isPresent())
             return ModelBakeryHelpers.getBlockStatesForMRL(blockOpt.get().getStateDefinition(), location);
         else
@@ -52,7 +55,10 @@ public final class ModelHelpers {
      * @return a fake map of the top-level models
      */
     public static Map<ResourceLocation, BakedModel> createFakeTopLevelMap(BiFunction<ResourceLocation, ModelState, BakedModel> modelGetter) {
+        //? if forge
         return new DynamicMap<>(location -> modelGetter.apply(location, BlockModelRotation.X0_Y0));
+        //? else
+        //return new DynamicMap<>(ResourceLocation.class, location -> modelGetter.apply(location, BlockModelRotation.X0_Y0));
     }
 
     /**
@@ -61,6 +67,7 @@ public final class ModelHelpers {
      * @return an appropriate ModelBaker
      */
     public static ModelBaker adaptBakery(ModelBakery bakery) {
+        //? if forge {
         return new ModelBaker() {
             @Override
             public UnbakedModel getModel(ResourceLocation resourceLocation) {
@@ -83,5 +90,8 @@ public final class ModelHelpers {
                 return Material::sprite;
             }
         };
+        //?} else {
+        /*throw new UnsupportedOperationException("TODO");
+        *///?}
     }
 }

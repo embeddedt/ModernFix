@@ -41,9 +41,13 @@ public class ModernFixOptionInfoScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        //? if forge
         this.renderBackground(guiGraphics);
+        //? else
+        //super.render(guiGraphics, mouseX, mouseY, partialTicks);
         guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 8, 16777215);
         this.drawMultilineString(guiGraphics, this.minecraft.font, description, 10, 50);
+        //? if forge
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }
 }

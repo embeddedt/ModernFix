@@ -9,6 +9,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
 import java.util.concurrent.atomic.AtomicInteger;
+//? if neoforge
+//import net.minecraft.ReportType;
 
 public class ReloadExecutor {
     public static ExecutorService createCustomResourceReloadExecutor() {
@@ -39,7 +41,10 @@ public class ReloadExecutor {
         }
 
         if (throwable instanceof ReportedException) {
+            //? if forge
             Bootstrap.realStdoutPrintln(((ReportedException)throwable).getReport().getFriendlyReport());
+            //? else
+            //Bootstrap.realStdoutPrintln(((ReportedException)throwable).getReport().getFriendlyReport(ReportType.CRASH));
             System.exit(-1);
         }
 

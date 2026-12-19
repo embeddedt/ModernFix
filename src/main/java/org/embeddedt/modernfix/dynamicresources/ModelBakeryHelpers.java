@@ -109,12 +109,16 @@ public class ModelBakeryHelpers {
         return ImmutableList.copyOf(finalList);
     }
 
+    //? if forge {
     public static ModernFixClientIntegration bakedModelWrapper(BiFunction<ResourceLocation, Pair<UnbakedModel, BakedModel>, BakedModel> consumer) {
         return new ModernFixClientIntegration() {
             @Override
             public BakedModel onBakedModelLoad(ResourceLocation location, UnbakedModel baseModel, BakedModel originalModel, ModelState state, ModelBakery bakery) {
                 return consumer.apply(location, Pair.of(baseModel, originalModel));
+    //?}
             }
+        //? if forge {
         };
     }
 }
+        //?}

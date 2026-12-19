@@ -17,11 +17,17 @@ public class ManifestCompactor {
             if (jar.getManifestSigners() != null && mfi.getMods().stream().noneMatch(m -> m.getModId().equals("minecraft"))) {
                 continue;
             }
+            //? if forge
             var manifest = jar.getManifest();
+            //? else
+            //var manifest = jar.moduleDataProvider().getManifest();
             if (manifest == null) {
                 continue;
             }
+            //? if forge
             var entries = jar.getManifest().getEntries();
+            //? else
+            //var entries = manifest.getEntries();
             var entryKeys = new HashSet<>(entries.keySet());
             var digests = Set.of(new Attributes.Name("SHA-256-Digest"), new Attributes.Name("SHA-384-Digest"));
             entryKeys.forEach(key -> entries.compute(key, (k, attrs) -> {

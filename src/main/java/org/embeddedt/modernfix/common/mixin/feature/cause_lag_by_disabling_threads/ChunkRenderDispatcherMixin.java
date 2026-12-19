@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.feature.cause_lag_by_disabling_threads;
 
+//~ if neoforge 'chunk.ChunkRenderDispatcher;' -> 'chunk.SectionRenderDispatcher;', '(ChunkRenderDispatcher.class)' -> '(SectionRenderDispatcher.class)' as _
 import net.minecraft.client.renderer.chunk.ChunkRenderDispatcher;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.spongepowered.asm.mixin.Mixin;

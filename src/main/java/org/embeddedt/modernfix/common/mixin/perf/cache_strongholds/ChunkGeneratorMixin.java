@@ -113,7 +113,10 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
 
     private String mfix$makeCacheKey(ConcentricRingsStructurePlacement placement) {
         RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, this.mfix$server.registryAccess());
+        //? if forge
         String placementKey = ConcentricRingsStructurePlacement.CODEC.encodeStart(ops, placement)
+        //? else
+        //String placementKey = ConcentricRingsStructurePlacement.CODEC.codec().encodeStart(ops, placement)
                 .result().map(Tag::toString).orElse(null);
         String biomeSourceKey = BiomeSource.CODEC.encodeStart(ops, this.biomeSource)
                 .result().map(Tag::toString).orElse(null);
@@ -162,7 +165,10 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
             return new HashMap<>();
         }
         try {
+            //? if forge
             CompoundTag root = NbtIo.readCompressed(file.toFile());
+            //? else
+            //CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
             Map<String, List<ChunkPos>> result = new HashMap<>();
             for (String key : root.getAllKeys()) {
                 if (root.contains(key, Tag.TAG_INT_ARRAY)) {
@@ -197,7 +203,10 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
         }
         Path file = mfix$dimensionPath.resolve(CACHE_FILENAME);
         try {
+            //? if forge
             NbtIo.writeCompressed(root, file.toFile());
+            //? else
+            //NbtIo.writeCompressed(root, file);
         } catch (Exception e) {
             ModernFix.LOGGER.warn("Failed to write stronghold cache", e);
         }

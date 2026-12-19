@@ -11,7 +11,6 @@ import net.minecraft.server.level.ChunkMap;
 import net.minecraft.util.thread.BlockableEventLoop;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.ChunkStatus;
 import org.embeddedt.modernfix.duck.release_protochunks.IClearableChunkHolder;
 import org.embeddedt.modernfix.duck.release_protochunks.ISuspendedHolderTrackingChunkMap;
 import org.spongepowered.asm.mixin.Final;
@@ -25,6 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.function.BooleanSupplier;
+//? if forge
+import net.minecraft.world.level.chunk.ChunkStatus;
 
 @Mixin(ChunkMap.class)
 public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap {
@@ -40,7 +41,10 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
     private BlockableEventLoop<Runnable> mainThreadExecutor;
 
     @Shadow
+    //? if forge
     protected abstract void lambda$scheduleUnload$14(ChunkHolder holder, CompletableFuture<ChunkAccess> chunkToSaveFuture, long chunkPos, ChunkAccess chunk);
+    //? else
+    //protected abstract void lambda$scheduleUnload$12(ChunkHolder holder, long chunkPos);
 
     @Shadow
     @Final
@@ -74,8 +78,12 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
                 continue;
             }
 
+            //? if forge {
             if (!holder.getChunkToSave().isDone() // chunkToSave dependencies have not completed
                 || ((IClearableChunkHolder)holder).mfix$getGenerationRefCount().get() != 0 // chunk is still being referenced by another chunk for generation
+            //?} else {
+            /*if (!holder.isReadyForSaving() // saveSync dependencies have not completed or chunk is still being referenced by another chunk for generation
+            *///?}
             ) {
                 // Not safe to suspend yet, reset timer
                 entry.setValue(mfix$dropTickCounter);
@@ -90,17 +98,22 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
             // All generation work done, so we can suspend and remove from set
             dropIterator.remove();
 
+            //? if forge
             var chunkToSaveFuture = holder.getChunkToSave();
 
             // Execute the logic inside scheduleUnload() inline, without delegating to a queue
             // When this returns it is safe to release any data the ChunkHolder holds
             this.pendingUnloads.put(pos, holder);
+            //? if forge
             this.lambda$scheduleUnload$14(holder, chunkToSaveFuture, pos, chunkToSaveFuture.getNow(null));
+            //? else
+            //this.lambda$scheduleUnload$12(holder, pos);
 
             ((IClearableChunkHolder)holder).mfix$resetProtoChunkFutures();
 
             suspended++;
         }
+    //? if forge {
     }
 
     /**
@@ -143,6 +156,7 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
                 }
             }
         }, this.mainThreadExecutor);
+    //?}
     }
 
     @Override

@@ -32,7 +32,10 @@ public class ModernFixConfig {
 
     public static Set<ResourceLocation> getJeiPluginBlacklist() {
         if(jeiPluginBlacklist == null) {
+            //? if forge
             jeiPluginBlacklist = BLACKLIST_ASYNC_JEI_PLUGINS.get().stream().map(ResourceLocation::new).collect(Collectors.toSet());
+            //? else
+            //jeiPluginBlacklist = BLACKLIST_ASYNC_JEI_PLUGINS.get().stream().map(ResourceLocation::parse).collect(Collectors.toSet());
         }
         return jeiPluginBlacklist;
     }

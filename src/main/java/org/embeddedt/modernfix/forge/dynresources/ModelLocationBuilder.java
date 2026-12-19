@@ -20,7 +20,10 @@ public class ModelLocationBuilder {
 
     private record PropertyData(ImmutableList<String> nameValuePairs, int maxPairLength) {}
 
+    //? if forge
     public void generateForBlock(Set<ResourceLocation> destinationSet, Block block, ResourceLocation baseLocation) {
+    //? else
+    //public void generateForBlock(Set<ModelResourceLocation> destinationSet, Block block, ResourceLocation baseLocation) {
         // Make sure to iterate over the properties in the order of the getValues() map rather than using
         // StateDefinition.getProperties(), to match the logic in BlockModelShaper.statePropertiesToString.
         // In vanilla, these have the same order, because the backing implementation of getValues() is a map

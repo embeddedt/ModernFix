@@ -1,6 +1,7 @@
 package org.embeddedt.modernfix.common.mixin.perf.attribute_supplier_dedup;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -19,7 +20,10 @@ public class AttributeSupplierMixin {
     @Shadow
     @Final
     @Mutable
+    //? if forge
     private Map<Attribute, AttributeInstance> instances;
+    //? else
+    //private Map<Holder<Attribute>, AttributeInstance> instances;
 
     /**
      * @author embeddedt
@@ -27,7 +31,10 @@ public class AttributeSupplierMixin {
      * care about insertion order in this context
      */
     @Inject(method = "<init>", at = @At("RETURN"))
+    //? if forge
     private void useCompactJavaMap(Map<Attribute, AttributeInstance> instances, CallbackInfo ci) {
+    //? else
+    //private void useCompactJavaMap(Map<Holder<Attribute>, AttributeInstance> instances, CallbackInfo ci) {
         this.instances = new Object2ObjectOpenHashMap<>(this.instances);
     }
 }

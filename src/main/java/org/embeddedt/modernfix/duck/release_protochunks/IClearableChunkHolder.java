@@ -13,5 +13,6 @@ public interface IClearableChunkHolder {
 
     void mfix$resetProtoChunkFutures();
 
+    //? if forge
     AtomicInteger mfix$getGenerationRefCount();
 }

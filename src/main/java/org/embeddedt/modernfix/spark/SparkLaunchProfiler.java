@@ -13,7 +13,6 @@ import me.lucko.spark.common.sampler.ThreadGrouper;
 import me.lucko.spark.common.sampler.async.AsyncSampler;
 import me.lucko.spark.common.sampler.async.SampleCollector;
 import me.lucko.spark.common.sampler.java.JavaSampler;
-import me.lucko.spark.common.sampler.node.MergeMode;
 import me.lucko.spark.common.util.MediaTypes;
 import me.lucko.spark.common.util.MethodDisambiguator;
 import me.lucko.spark.lib.adventure.text.Component;
@@ -30,6 +29,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.logging.Level;
 import java.util.stream.Stream;
+//? if forge
+import me.lucko.spark.common.sampler.node.MergeMode;
+//? if neoforge
+//import me.lucko.spark.common.sampler.java.MergeStrategy;
 
 /* Inspired by CensoredASM */
 public class SparkLaunchProfiler {
@@ -63,14 +66,20 @@ public class SparkLaunchProfiler {
         }
         if (!ongoingSamplers.containsKey(key)) {
             Sampler sampler;
+            //? if forge
             SamplerSettings settings = new SamplerSettings(SAMPLING_INTERVAL, ThreadDumper.ALL, ThreadGrouper.parseConfigSetting(THREAD_GROUPER), -1, false);
+            //? else
+            //SamplerSettings settings = new SamplerSettings(SAMPLING_INTERVAL, ThreadDumper.ALL, ThreadGrouper.parseConfigSetting(THREAD_GROUPER).get(), -1, false, true);
             try {
                 if(USE_JAVA_SAMPLER_FOR_LAUNCH) {
                     throw new UnsupportedOperationException();
                 }
                 sampler = new AsyncSampler(platform, settings, new SampleCollector.Execution(SAMPLING_INTERVAL));
             } catch (UnsupportedOperationException e) {
+                //? if forge
                 sampler = new JavaSampler(platform, settings, true, true);
+                //? else
+                //sampler = new JavaSampler(platform, settings);
             }
             ongoingSamplers.put(key, sampler);
             ModernFixMixinPlugin.instance.logger.warn("Profiler has started for stage [{}]...", key);
@@ -98,7 +107,10 @@ public class SparkLaunchProfiler {
             SparkSamplerProtos.SamplerData output = sampler.toProto(platform, new Sampler.ExportProps()
                     .creator(new CommandSender.Data(commandSender.getName(), commandSender.getUniqueId()))
                     .comment("Stage: " + key)
+                    //? if forge
                     .mergeMode(() -> MergeMode.sameMethod(new MethodDisambiguator()))
+                    //? else
+                    //.mergeStrategy(MergeStrategy.SAME_METHOD)
                     .classSourceLookup(platform::createClassSourceLookup));
             if (!SAVE_TO_FILE) {
                 try {
@@ -135,6 +147,13 @@ public class SparkLaunchProfiler {
         @Override
         public String getName() {
             return ModernFixPlatformHooks.INSTANCE.getPlatformName();
+        //? if neoforge {
+        /*}
+
+        @Override
+        public String getBrand() {
+            return this.getName();
+        *///?}
         }
 
         @Override
@@ -212,6 +231,13 @@ public class SparkLaunchProfiler {
         }
 
         @Override
+        //? if neoforge {
+        /*public void log(Level level, String s, Throwable t) {
+            ModernFixMixinPlugin.instance.logger.warn(s, t);
+        }
+
+        @Override
+        *///?}
         public PlatformInfo getPlatformInfo() {
             return platformInfo;
         }

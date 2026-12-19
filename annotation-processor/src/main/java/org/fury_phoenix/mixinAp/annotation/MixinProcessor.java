@@ -4,6 +4,7 @@ import com.google.auto.service.AutoService;
 import com.google.common.base.Throwables;
 
 import java.util.List;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -111,9 +112,10 @@ public class MixinProcessor extends AbstractProcessor {
     }
 
     private void finalizeMixinConfig() {
-        // relativize class names
+        // relativize class names, sorted so the config doesn't depend on the order javac visits the sources in
         for(var list : mixinConfigList.values()) {
             list.replaceAll(className -> className.split("(?<=mixin.)")[1]);
+            Collections.sort(list);
         }
     }
 }

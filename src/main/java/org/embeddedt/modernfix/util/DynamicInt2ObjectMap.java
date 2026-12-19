@@ -13,7 +13,10 @@ import java.util.function.Function;
 
 public class DynamicInt2ObjectMap<V> extends DynamicMap<Integer, V> implements Int2ObjectMap<V> {
     public DynamicInt2ObjectMap(Function<Integer, V> function) {
+        //? if forge
         super(function);
+        //? else
+        //super(Integer.class, function);
     }
 
     @Override

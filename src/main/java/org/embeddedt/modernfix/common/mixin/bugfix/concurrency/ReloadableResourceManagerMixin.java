@@ -8,14 +8,16 @@ import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.ModLoadingStage;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.embeddedt.modernfix.forge.init.ModernFixForge;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+//? if forge {
+import net.minecraftforge.fml.ModLoadingStage;
+import net.minecraftforge.registries.ForgeRegistries;
+//?}
 
 @Mixin(ReloadableResourceManager.class)
 @ClientOnlyMixin

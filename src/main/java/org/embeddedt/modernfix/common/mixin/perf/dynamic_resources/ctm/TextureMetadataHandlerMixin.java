@@ -44,18 +44,30 @@ public abstract class TextureMetadataHandlerMixin implements ModernFixClientInte
         ModernFixClient.CLIENT_INTEGRATIONS.add(this);
     }
 
+    //? if forge
     @Inject(method = { "onModelBake(Lnet/minecraftforge/client/event/ModelEvent$ModifyBakingResult;)V", "onModelBake(Lnet/minecraftforge/client/event/ModelEvent$BakingCompleted;)V" }, at = @At("HEAD"), cancellable = true, remap = false)
+    //? else
+    //@Inject(method = { "onModelBake(Lnet/minecraftforge/client/event/ModelEvent$BakingCompleted;)V", "onModelBake(Lnet/minecraftforge/client/event/ModelEvent$ModifyBakingResult;)V" }, at = @At("HEAD"), cancellable = true, remap = false)
     private void noIteration(CallbackInfo ci) {
         ci.cancel();
     }
 
     @Override
+    //? if forge {
     public BakedModel onBakedModelLoad(ResourceLocation rl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, Function<Material, TextureAtlasSprite> textureGetter) {
         if (rl instanceof ModelResourceLocation && !(baked instanceof AbstractCTMBakedModel) && !baked.isCustomRenderer()) {
             Deque<ResourceLocation> dependencies = new ArrayDeque<>();
             Set<ResourceLocation> seenModels = new HashSet<>();
             dependencies.push(rl);
             seenModels.add(rl);
+    //?} else {
+    /*public BakedModel onBakedModelLoad(ModelResourceLocation mrl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, ModelBakery.TextureGetter getter) {
+        if (!(baked instanceof AbstractCTMBakedModel) && !baked.isCustomRenderer()) {
+            Deque<ResourceLocation> dependencies = new ArrayDeque<>();
+            Set<ResourceLocation> seenModels = new HashSet<>();
+            dependencies.push(mrl.id());
+            seenModels.add(mrl.id());
+    *///?}
             boolean shouldWrap = false;
             Set<Pair<String, String>> errors = new HashSet<>();
             // Breadth-first loop through dependencies, exiting as soon as a CTM texture is found, and skipping duplicates/cycles
@@ -63,7 +75,10 @@ public abstract class TextureMetadataHandlerMixin implements ModernFixClientInte
                 ResourceLocation dep = dependencies.pop();
                 UnbakedModel model;
                 try {
+                    //? if forge
                     model = dep == rl ? rootModel : bakery.getModel(dep);
+                    //? else
+                    //model = dep == mrl.id() ? rootModel : bakery.getModel(dep);
                 } catch (Exception e) {
                     continue;
                 }
@@ -91,29 +106,44 @@ public abstract class TextureMetadataHandlerMixin implements ModernFixClientInte
             if (shouldWrap) {
                 try {
                     baked = wrap(rootModel, baked);
+                    //? if forge {
                     handleInit(rl, baked, bakery, textureGetter);
                     dependencies.clear();
                 } catch (IOException e) {
                     CTM.logger.error("Could not wrap model " + rl + ". Aborting...", e);
+                    //?} else {
+                    /*handleInit(mrl, baked, bakery, getter);
+                    dependencies.clear();
+                } catch (IOException e) {
+                    CTM.logger.error("Could not wrap model " + mrl + ". Aborting...", e);
+                    *///?}
                 }
             }
         }
         return baked;
     }
 
+    //? if forge
     private void handleInit(ResourceLocation key, BakedModel wrappedModel, ModelBakery bakery, Function<Material, TextureAtlasSprite> spriteGetter) {
+    //? else
+    //private void handleInit(ModelResourceLocation key, BakedModel wrappedModel, ModelBakery bakery, ModelBakery.TextureGetter spriteGetter) {
         if(wrappedModel instanceof AbstractCTMBakedModel baked) {
             IModelCTM var10 = baked.getModel();
             if (var10 instanceof ModelCTM ctmModel) {
                 if (!ctmModel.isInitialized()) {
                     // Clear the baked cache as upstream CTM does
                     ((CTMModelBakeryAccessor)bakery).mfix$getBakedCache().clear();
+                    //? if forge {
                     ModelBakery.ModelBakerImpl baker = bakery.new ModelBakerImpl(($, m) -> {
                         return spriteGetter.apply(m);
                     }, key);
                     // bypass bakedCache so that dependent models get re-baked and thus retrieve their sprites again
                     ((IModelBakerImpl)baker).mfix$ignoreCache();
                     ctmModel.bake(baker, spriteGetter, BlockModelRotation.X0_Y0, key);
+                    //?} else {
+                    /*ModelBakery.ModelBakerImpl baker = bakery.new ModelBakerImpl(spriteGetter, key);
+                    ctmModel.bake(baker, m -> spriteGetter.get(key, m), BlockModelRotation.X0_Y0);
+                    *///?}
                 }
             }
         }

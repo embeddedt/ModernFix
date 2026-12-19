@@ -13,7 +13,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
+//? if forge
 @Mixin(SkinManager.class)
+//? else
+//@Mixin(targets = {"net/minecraft/client/resources/SkinManager$TextureCache" })
 @ClientOnlyMixin
 public class SkinManagerMixin {
     @Unique
@@ -22,7 +25,10 @@ public class SkinManagerMixin {
             .concurrencyLevel(1)
             .build();
 
+    //? if forge
     @Redirect(method = "registerTexture(Lcom/mojang/authlib/minecraft/MinecraftProfileTexture;Lcom/mojang/authlib/minecraft/MinecraftProfileTexture$Type;Lnet/minecraft/client/resources/SkinManager$SkinTextureCallback;)Lnet/minecraft/resources/ResourceLocation;",
+    //? else
+    //@Redirect(method = { "getOrLoad", "registerTexture" },
         at = @At(value = "INVOKE", target = "Lcom/mojang/authlib/minecraft/MinecraftProfileTexture;getHash()Ljava/lang/String;", remap = false))
     private String useCachedHash(MinecraftProfileTexture texture) {
         // avoid lambda allocation for common case

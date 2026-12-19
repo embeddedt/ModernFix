@@ -28,6 +28,153 @@ version = gitVersion.get()
 
 base.archivesName = "modernfix-$loader"
 
+stonecutter {
+    constants.match(loader, "forge", "neoforge")
+
+    // Sources are written against the active version; these rename Forge APIs to their NeoForge equivalents.
+    replacements.string(loader == "neoforge") {
+        include("**/*.java")
+        // These match Forge class names at runtime, which must keep their spelling on every loader.
+        exclude(
+            "org/embeddedt/modernfix/common/mixin/feature/measure_time/ProfiledReloadInstanceMixin.java",
+            "org/embeddedt/modernfix/core/launchplugin/",
+        )
+        replace("net.minecraftforge.fml.", "net.neoforged.fml.")
+        replace("net.minecraftforge.eventbus.api.", "net.neoforged.bus.api.")
+        replace("net.minecraftforge.forgespi.", "net.neoforged.neoforgespi.")
+        replace("net.minecraftforge.api.distmarker.", "net.neoforged.api.distmarker.")
+        replace("net.minecraftforge.", "net.neoforged.neoforge.")
+        replace("net/minecraftforge/fml/", "net/neoforged/fml/")
+        replace("net/minecraftforge/eventbus/api/", "net/neoforged/bus/api/")
+        replace("net/minecraftforge/forgespi/", "net/neoforged/neoforgespi/")
+        replace("net/minecraftforge/api/distmarker/", "net/neoforged/api/distmarker/")
+        replace("net/minecraftforge/", "net/neoforged/neoforge/")
+        replace("ForgeConfigSpec", "ModConfigSpec")
+        replace("MinecraftForge.EVENT_BUS", "NeoForge.EVENT_BUS")
+        replace("common.MinecraftForge", "common.NeoForge")
+    }
+
+    // registry_event_progress can only show progress on NeoForge; on Forge it also keeps the window responsive.
+    replacements.string(loader == "neoforge") {
+        include("assets/modernfix/lang/en_us.json")
+        replace(
+            "Keeps the early loading screen responsive while mods register their content, and shows which mod is currently registering. Without it, the window can freeze or be reported as \\\"Not Responding\\\" during this step in large modpacks.",
+            "Shows which mod is currently registering its content on the early loading screen, with a progress bar for each registry.",
+        )
+    }
+
+    files.disable(
+        loader != "forge",
+        "org/embeddedt/modernfix/benchmark/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/buffer_builder_leak/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/ChunkMapLoadMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/ServerChunkCache_CurrentLoadingMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/ServerLevel_ExistingBlockEntityMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/ForgeRegistryTagManagerMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/MappedRegistryMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/NamespacedWrapperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/forge_path_node_offset/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/forge_vehicle_packets/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/model_data_manager_cme/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/paper_chunk_patches/ChunkMapMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/registry_ops_cme/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/removed_dimensions/",
+        "org/embeddedt/modernfix/common/mixin/core/CrashReportAnalyserMixin.java",
+        "org/embeddedt/modernfix/common/mixin/core/NetworkHooksMixin.java",
+        "org/embeddedt/modernfix/common/mixin/devenv/GameDataMixin.java",
+        "org/embeddedt/modernfix/common/mixin/feature/integrated_server_lockstep/",
+        "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/GameDataMixin.java",
+        "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/package-info.java",
+        "org/embeddedt/modernfix/common/mixin/perf/blast_search_trees/",
+        "org/embeddedt/modernfix/common/mixin/perf/cache_upgraded_structures/",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_dfu/BlockEntityTypeMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_dfu/EntityTypeBuilderMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ForgeHooksClientMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ItemOverridesForgeMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ItemOverridesMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakerImplMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakeryMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/supermartijncore/",
+        "org/embeddedt/modernfix/common/mixin/perf/fast_forge_dummies/",
+        "org/embeddedt/modernfix/common/mixin/perf/fast_registry_validation/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_capabilities/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_ingredients/CofhIngredientWithCountMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_ingredients/ForgeHooksMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_loot_loading/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_structure_location/",
+        "org/embeddedt/modernfix/common/mixin/perf/fix_handshake_stall/",
+        "org/embeddedt/modernfix/common/mixin/perf/forge_cap_retrieval/",
+        "org/embeddedt/modernfix/common/mixin/perf/forge_registry_alloc/DelegateHolderMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/forge_registry_alloc/ForgeRegistryMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/forge_registry_lambda/",
+        "org/embeddedt/modernfix/common/mixin/perf/kubejs/",
+        "org/embeddedt/modernfix/common/mixin/perf/lazy_search_tree_registry/SearchRegistryMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/mojang_registry_size/MappedRegistryMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/mojang_registry_size/NamespacedWrapperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/object_holder_cleanup/",
+        "org/embeddedt/modernfix/common/mixin/perf/potential_spawns_alloc/",
+        "org/embeddedt/modernfix/common/mixin/perf/release_protochunks/ChunkHolderMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/remove_spawn_chunks/",
+        "org/embeddedt/modernfix/common/mixin/perf/resourcefullib_highlight_deduplication/",
+        "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/ForgePathPackResourcesMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/MinecraftServerMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/smart_ingredient_sync/ClientPacketListenerMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/smart_ingredient_sync/IngredientMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/smart_ingredient_sync/PlayerListMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/suspend_integrated_server_during_load/ClientPacketListenerMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/ticking_chunk_alloc/ChunkHolderMixin.java",
+        "org/embeddedt/modernfix/dfu/LazyDataFixer.java",
+        "org/embeddedt/modernfix/duck/IBatchingCapEvent.java",
+        "org/embeddedt/modernfix/duck/IExtendedModelBaker.java",
+        "org/embeddedt/modernfix/duck/ITickSyncedServer.java",
+        "org/embeddedt/modernfix/dynamicresources/DynamicBakedModelProvider.java",
+        "org/embeddedt/modernfix/forge/capability/",
+        "org/embeddedt/modernfix/forge/classloading/ATInjector.java",
+        "org/embeddedt/modernfix/forge/classloading/FastAccessTransformerList.java",
+        "org/embeddedt/modernfix/forge/config/",
+        "org/embeddedt/modernfix/forge/dynresources/ModelBakeEventHelper.java",
+        "org/embeddedt/modernfix/forge/load/ModFileScanDataCompactor.java",
+        "org/embeddedt/modernfix/forge/load/ModWorkManagerQueue.java",
+        "org/embeddedt/modernfix/forge/packet/NetworkUtils.java",
+        "org/embeddedt/modernfix/forge/packet/PacketHandler.java",
+        "org/embeddedt/modernfix/forge/recipe/DeferredTagEventHolder.java",
+        "org/embeddedt/modernfix/forge/registry/",
+        "org/embeddedt/modernfix/render/UnsafeBufferHelper.java",
+        "org/embeddedt/modernfix/searchtree/",
+        "org/embeddedt/modernfix/structure/",
+        "META-INF/mods.toml"
+    )
+    files.disable(
+        loader != "neoforge",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/ChunkMapLoadMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/ServerChunkCacheAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/sprite_borders/",
+        "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/GameDataMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/capability_list_compaction/",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockStateModelLoaderMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ForgeHooksClientMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MinecraftMixin_ModelTicking.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakerImplMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakeryMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/encoder_cache_leak/",
+        "org/embeddedt/modernfix/common/mixin/perf/ingredient_item_deduplication/PatchedDataComponentMapAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/perf/lazy_search_tree_registry/SessionSearchTreesMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/reduce_blockstate_cache_rebuilds/BlockBehaviourInvoker.java",
+        "org/embeddedt/modernfix/common/mixin/perf/release_protochunks/ChunkHolderMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/PathPackResourcesMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/resourcepacks/SharedZipFileAccessAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/perf/smart_ingredient_sync/IngredientMixin_NeoForge.java",
+        "org/embeddedt/modernfix/duck/IBlockStateModelLoader.java",
+        "org/embeddedt/modernfix/duck/IExtendedModelManager.java",
+        "org/embeddedt/modernfix/forge/caps/",
+        "org/embeddedt/modernfix/forge/dynresources/ModelBakeEventHelper_NeoForge.java",
+        "org/embeddedt/modernfix/forge/packet/ClientLoadFinishedPayload.java",
+        "org/embeddedt/modernfix/forge/packet/SmartIngredientSyncPayload.java",
+        "org/embeddedt/modernfix/util/LRUMap.java",
+        "META-INF/neoforge.mods.toml"
+    )
+}
+
 val modDev: ModDevExtension = if (isForge) {
     apply(plugin = "net.neoforged.moddev.legacyforge")
     extensions.getByType<LegacyForgeExtension>().apply {
@@ -72,6 +219,11 @@ modDev.apply {
             sourceSet(sourceSets.main.get())
         }
     }
+}
+
+// The access transformer is read from the version's processed resources.
+tasks.named("createMinecraftArtifacts") {
+    dependsOn("stonecutterGenerate")
 }
 
 // Forge 1.20.1 runs on SRG names, so its mixins need a refmap and must be declared in the manifest.

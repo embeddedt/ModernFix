@@ -9,7 +9,6 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.duck.IProfilingServerFunctionManager;
-import org.embeddedt.modernfix.structure.CachingStructureManager;
 
 import java.io.InputStream;
 import java.util.Map;
@@ -17,10 +16,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static net.minecraft.commands.Commands.literal;
+//? if forge
+import org.embeddedt.modernfix.structure.CachingStructureManager;
 
 public class ModernFixCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(literal("modernfix")
+                        //? if forge {
                         .then(literal("upgradeStructures")
                         .requires(source -> source.hasPermission(3))
                         .executes(context -> {
@@ -55,6 +57,7 @@ public class ModernFixCommands {
 
                             return 1;
                         }))
+                        //?}
                 .then(literal("mcfunctions").requires(source -> source.hasPermission(3))
                         .executes(context -> {
                             ServerLevel level = context.getSource().getLevel();

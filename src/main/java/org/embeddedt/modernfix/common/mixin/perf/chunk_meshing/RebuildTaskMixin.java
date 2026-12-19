@@ -10,8 +10,13 @@ import org.embeddedt.modernfix.util.blockpos.SectionBlockPosIterator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+//? if neoforge
+//import net.minecraft.client.renderer.chunk.SectionCompiler;
 
+//? if forge
 @Mixin(targets = { "net/minecraft/client/renderer/chunk/ChunkRenderDispatcher$RenderChunk$RebuildTask"}, priority = 2000)
+//? else
+//@Mixin(value = SectionCompiler.class, priority = 2000)
 @ClientOnlyMixin
 @RequiresMod("!fluidlogged")
 public class RebuildTaskMixin {
@@ -24,6 +29,7 @@ public class RebuildTaskMixin {
         return () -> new SectionBlockPosIterator(firstPos);
     }
 
+    //? if forge {
     /**
      * @author embeddedt
      * @reason RenderChunkRegion.getBlockState is expensive, avoid calling it multiple times for the same position
@@ -31,5 +37,7 @@ public class RebuildTaskMixin {
     @Redirect(method = "compile", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/chunk/RenderChunkRegion;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", ordinal = 1), require = 0)
     private BlockState useExistingBlockState(RenderChunkRegion instance, BlockPos pos, @Local(ordinal = 0) BlockState state) {
         return state;
+    //?}
     }
+//? if forge
 }

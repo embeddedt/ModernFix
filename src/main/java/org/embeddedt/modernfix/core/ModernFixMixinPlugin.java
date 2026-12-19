@@ -124,7 +124,10 @@ public class ModernFixMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public String getRefMapperConfig() {
+        //? if forge
         return "modernfix.refmap.json";
+        //? else
+        //return null;
     }
 
     @Override

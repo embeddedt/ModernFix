@@ -68,15 +68,6 @@ stonecutter {
         replace("Minecraft.getInstance().tell(", "Minecraft.getInstance().schedule(")
     }
 
-    // registry_event_progress can only show progress on NeoForge; on Forge it also keeps the window responsive.
-    replacements.string(loader == "neoforge") {
-        include("assets/modernfix/lang/en_us.json")
-        replace(
-            "Keeps the early loading screen responsive while mods register their content, and shows which mod is currently registering. Without it, the window can freeze or be reported as \\\"Not Responding\\\" during this step in large modpacks.",
-            "Shows which mod is currently registering its content on the early loading screen, with a progress bar for each registry.",
-        )
-    }
-
     files.disable(
         loader != "forge",
         "org/embeddedt/modernfix/benchmark/",
@@ -87,6 +78,7 @@ stonecutter {
         "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/ForgeRegistryTagManagerMixin.java",
         "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/MappedRegistryMixin.java",
         "org/embeddedt/modernfix/common/mixin/bugfix/concurrency/NamespacedWrapperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/forge_at_inject_error/",
         "org/embeddedt/modernfix/common/mixin/bugfix/forge_path_node_offset/",
         "org/embeddedt/modernfix/common/mixin/bugfix/forge_vehicle_packets/",
         "org/embeddedt/modernfix/common/mixin/bugfix/model_data_manager_cme/",
@@ -97,7 +89,6 @@ stonecutter {
         "org/embeddedt/modernfix/common/mixin/core/NetworkHooksMixin.java",
         "org/embeddedt/modernfix/common/mixin/devenv/GameDataMixin.java",
         "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/GameDataMixin.java",
-        "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/package-info.java",
         "org/embeddedt/modernfix/common/mixin/perf/blast_search_trees/",
         "org/embeddedt/modernfix/common/mixin/perf/cache_upgraded_structures/",
         "org/embeddedt/modernfix/common/mixin/perf/dynamic_dfu/BlockEntityTypeMixin.java",
@@ -445,13 +436,15 @@ val checkDanglingMixinPackageInfo by tasks.registering {
                 val dir = pkgInfo.parentFile
                 val hasOtherJava = dir.listFiles { f -> f.name != "package-info.java" && f.extension == "java" }?.isNotEmpty() == true
                 val hasSubpackage = dir.listFiles { f -> f.isDirectory }?.isNotEmpty() == true
-                if (!hasOtherJava && !hasSubpackage) {
+                // A package holding only a package-info.java declares an option that has no mixins.
+                val declaresOption = pkgInfo.readText().contains("@ModOption")
+                if (!hasOtherJava && !hasSubpackage && !declaresOption) {
                     dangling += pkgInfo
                 }
             }
         if (dangling.isNotEmpty()) {
             throw GradleException(
-                "Dangling package-info.java files found (no sibling classes or subpackages):\n" +
+                "Dangling package-info.java files found (no sibling classes, subpackages or @ModOption):\n" +
                 dangling.joinToString("\n") { "  ${it.relativeTo(rootDir)}" }
             )
         }
@@ -467,7 +460,9 @@ tasks.withType<JavaCompile>().configureEach {
             listOf(
                 "-ArootProject.name=${rootProject.name}",
                 "-Aproject.name=${rootProject.name}",
-                "-Amixin.compatibilityLevel=$mixinCompatibilityLevel"
+                "-Amixin.compatibilityLevel=$mixinCompatibilityLevel",
+                // Only package-info classes with annotations read at runtime are needed; @ModOption is source-only.
+                "-Xpkginfo:nonempty"
             )
         )
     }
@@ -488,6 +483,25 @@ tasks.named<ProcessResources>("processResources") {
 
     filesMatching(listOf("META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
         expand("version" to project.version)
+    }
+
+    // Option names and descriptions come from the @ModOption annotations, via the annotation processor.
+    val optionLang = layout.buildDirectory.file("generated/sources/annotationProcessor/java/main/option_lang.json")
+    inputs.file(optionLang)
+    doLast {
+        val langFile = destinationDir.resolve("assets/modernfix/lang/en_us.json")
+        val slurper = groovy.json.JsonSlurper()
+        @Suppress("UNCHECKED_CAST")
+        val generated = slurper.parse(optionLang.get().asFile) as Map<String, String>
+        @Suppress("UNCHECKED_CAST")
+        val duplicated = (slurper.parse(langFile) as Map<String, String>).keys.filter { it in generated }
+        if (duplicated.isNotEmpty()) {
+            throw GradleException("en_us.json defines keys generated from @ModOption: $duplicated")
+        }
+        val generatedLines = generated.entries.joinToString(",\n") { (key, value) ->
+            "  ${groovy.json.JsonOutput.toJson(key)}: ${groovy.json.JsonOutput.toJson(value)}"
+        }
+        langFile.writeText(langFile.readText().trimEnd().removeSuffix("}").trimEnd() + ",\n" + generatedLines + "\n}\n")
     }
 }
 

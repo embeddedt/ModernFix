@@ -23,11 +23,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: true
-      # Each version's sources only exist while it is the active Stonecutter version.
+      # The option list and descriptions are generated from @ModOption annotations while compiling.
       - name: Generate Markdown Patch-Lists
         run: |
+          ./gradlew processResources -q
           for version in $(ls versions); do
-            ./gradlew "Set active project to $version" -q
             python3 scripts/gen-markdown-patchlist.py --name "$version"
           done
       - name: Upload generated files to wiki

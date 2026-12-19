@@ -4,7 +4,6 @@ import com.google.common.base.Splitter;
 import com.google.common.collect.*;
 import com.google.gson.*;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.apache.commons.lang3.SystemUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,7 +27,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
-import java.util.function.BooleanSupplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -78,7 +76,6 @@ public class ModernFixEarlyConfig {
         return PLATFORM_PREFIX.matcher(mixinClassName).replaceFirst("");
     }
 
-    private final Set<String> mixinOptions = new ObjectOpenHashSet<>();
     private final Map<String, String> mixinsMissingMods = new Object2ObjectOpenHashMap<>();
 
     private final Map<String, FeatureLevel> mixinsRequiringLowerStability = new Object2ObjectOpenHashMap<>();
@@ -221,9 +218,6 @@ public class ModernFixEarlyConfig {
                     if (requiredLevel != FeatureLevel.GA) {
                         mixinsRequiringLowerStability.put(mixinClassName, requiredLevel);
                     }
-
-                    String mixinCategoryName = "mixin." + mixinClassName.substring(0, mixinClassName.lastIndexOf('.'));
-                    mixinOptions.add(mixinCategoryName);
                 }
             } catch(IOException e) {
                 LOGGER.error("Error scanning file " + mixinPath, e);
@@ -233,65 +227,42 @@ public class ModernFixEarlyConfig {
 
     private static final boolean isDevEnv = ModernFixPlatformHooks.INSTANCE.isDevEnv();
 
-    private static class DefaultSettingMapBuilder extends ImmutableMap.Builder<String, Boolean> {
-        public DefaultSettingMapBuilder putConditionally(BooleanSupplier condition, String k, Boolean v) {
-            if(condition.getAsBoolean())
-                put(k, v);
-            return this;
-        }
-
-        @Override
-        public DefaultSettingMapBuilder put(String key, Boolean value) {
-            super.put(key, value);
-            return this;
-        }
+    private static class DeclaredOption {
+        boolean defaultEnabled = true;
+        boolean enabledInDev;
+        List<String> disabledWithMods = List.of();
     }
 
-    private static final ImmutableMap<String, Boolean> DEFAULT_SETTING_OVERRIDES = new DefaultSettingMapBuilder()
-            .put("mixin.perf.dynamic_resources", false)
-            .put("mixin.feature.direct_stack_trace", false)
-            .put("mixin.feature.stalled_chunk_load_detection", false)
-            //? if forge
-            .put("mixin.perf.blast_search_trees.force", false)
-            .put("mixin.bugfix.restore_old_dragon_movement", false)
-            .put("mixin.feature.cause_lag_by_disabling_threads", false)
-            .put("mixin.bugfix.missing_block_entities", false)
-            .put("mixin.feature.blockentity_incorrect_thread", false)
-            .put("mixin.perf.clear_mixin_classinfo", false)
-            .put("mixin.perf.deduplicate_climate_parameters", false)
-            .put("mixin.bugfix.packet_leak", false)
-            .put("mixin.perf.deduplicate_location", false)
-            .put("mixin.perf.dynamic_entity_renderers", false)
-            .put("mixin.feature.integrated_server_watchdog", true)
-            .put("mixin.feature.integrated_server_lockstep", false)
-            .put("mixin.perf.faster_item_rendering", false)
-            .put("mixin.feature.spam_thread_dump", false)
-            .put("mixin.feature.remove_chat_signing", false)
-            .put("mixin.bugfix.skip_redundant_saves", false)
-            .put("mixin.feature.snapshot_easter_egg", true)
-            .put("mixin.feature.warn_missing_perf_mods", true)
-            .put("mixin.feature.spark_profile_launch", false)
-            .put("mixin.feature.spark_profile_world_join", false)
-            .put("mixin.feature.log_stdout_in_log_files", true)
-            .put("mixin.devenv", isDevEnv)
-            //? if forge
-            .put("mixin.perf.remove_spawn_chunks", isDevEnv)
-            .putConditionally(() -> !isFabric, "mixin.bugfix.fix_config_crashes", true)
-            //? if forge
-            .putConditionally(() -> !isFabric, "mixin.bugfix.forge_at_inject_error", true)
-            //? else
-            //.putConditionally(() -> !isFabric, "mixin.feature.registry_event_progress", true)
-            .build();
+    private final Map<String, Boolean> defaultValues = new HashMap<>();
+
+    private static Map<String, DeclaredOption> loadDeclaredOptions() {
+        try(InputStream stream = ModernFixEarlyConfig.class.getResourceAsStream("/modernfix/options.json")) {
+            if(stream == null)
+                throw new FileNotFoundException("options.json");
+            Map<String, DeclaredOption> declared = new LinkedHashMap<>();
+            JsonObject object = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            Gson gson = new Gson();
+            for(Map.Entry<String, JsonElement> entry : object.entrySet()) {
+                declared.put(entry.getKey(), gson.fromJson(entry.getValue(), DeclaredOption.class));
+            }
+            return declared;
+        } catch(IOException | RuntimeException e) {
+            throw new IllegalStateException("Could not load ModernFix option declarations", e);
+        }
+    }
 
     private ModernFixEarlyConfig(File file) {
         this.configFile = file;
         OptionCategories.load();
         this.scanForAndBuildMixinOptions();
-        mixinOptions.addAll(DEFAULT_SETTING_OVERRIDES.keySet());
-        for(String optionName : mixinOptions) {
-            boolean defaultEnabled = DEFAULT_SETTING_OVERRIDES.getOrDefault(optionName, true);
+        Map<String, DeclaredOption> declaredOptions = loadDeclaredOptions();
+        for(Map.Entry<String, DeclaredOption> entry : declaredOptions.entrySet()) {
+            String optionName = entry.getKey();
+            DeclaredOption declared = entry.getValue();
+            boolean defaultEnabled = declared.defaultEnabled || (declared.enabledInDev && isDevEnv);
+            this.defaultValues.put(optionName, defaultEnabled);
             Option<Boolean> option = new Option<>(optionName, OptionType.BOOLEAN, defaultEnabled, false);
-            this.options.putIfAbsent(optionName, option);
+            this.options.put(optionName, option);
             this.optionsByCategory.put(OptionCategories.getCategoryForOption(optionName), option);
         }
         this.addBuiltInOptions();
@@ -305,38 +276,8 @@ public class ModernFixEarlyConfig {
                 entry.getValue().setParent(potentialParent);
             }
         }
-        // Defines the default rules which can be configured by the user or other mods.
-        // You must manually add a rule for any new mixins not covered by an existing package rule.
-        this.addMixinRule("launch.class_search_cache", true);
-
-        /* Mod compat */
-        disableIfModPresent("mixin.perf.thread_priorities", "smoothboot", "threadtweak");
-        disableIfModPresent("mixin.perf.boost_worker_count", "smoothboot", "threadtweak");
-        disableIfModPresent("mixin.perf.compress_biome_container", "chocolate", "betterendforge" ,"skyblockbuilder", "modern_beta", "worldedit");
-        disableIfModPresent("mixin.bugfix.mc218112", "performant");
-        disableIfModPresent("mixin.bugfix.remove_block_chunkloading", "performant");
-        disableIfModPresent("mixin.bugfix.paper_chunk_patches", "c2me");
-        disableIfModPresent("mixin.bugfix.preserve_early_window_pos", "better_loading_screen");
-        disableIfModPresent("mixin.perf.dynamic_dfu", "litematica");
-        disableIfModPresent("mixin.perf.cache_strongholds", "littletiles");
-        // content overlap
-        disableIfModPresent("mixin.perf.deduplicate_wall_shapes", "dashloader");
-        disableIfModPresent("mixin.perf.nbt_memory_usage", "c2me");
-        disableIfModPresent("mixin.bugfix.item_cache_flag", "lithium", "canary", "radium");
-        // DimThread makes changes to the server chunk manager (understandably), C2ME probably does the same
-        disableIfModPresent("mixin.bugfix.chunk_deadlock", "c2me", "dimthread");
-        disableIfModPresent("mixin.perf.release_protochunks", "c2me", "moonrise");
-        disableIfModPresent("mixin.launch.class_search_cache", "optifine");
-        disableIfModPresent("mixin.perf.faster_texture_stitching", "optifine");
-        disableIfModPresent("mixin.bugfix.entity_pose_stack", "optifine");
-        disableIfModPresent("mixin.perf.datapack_reload_exceptions", "cyanide");
-        disableIfModPresent("mixin.bugfix.buffer_builder_leak", "isometric-renders", "witherstormmod");
-        disableIfModPresent("mixin.feature.remove_chat_signing", "nochatreports");
-        disableIfModPresent("mixin.perf.faster_texture_loading", "stitch", "optifine", "changed");
-        disableIfModPresent("mixin.perf.faster_ingredients", "vmp", "prefab");
-        disableIfModPresent("mixin.perf.smart_ingredient_sync", "crafttweaker");
-        if(isFabric) {
-            disableIfModPresent("mixin.bugfix.packet_leak", "memoryleakfix");
+        for(Map.Entry<String, DeclaredOption> entry : declaredOptions.entrySet()) {
+            disableIfModPresent(entry.getKey(), entry.getValue().disabledWithMods);
         }
 
         checkBlockstateCacheRebuilds();
@@ -369,7 +310,7 @@ public class ModernFixEarlyConfig {
         }
     }
 
-    private void disableIfModPresent(String configName, String... ids) {
+    private void disableIfModPresent(String configName, List<String> ids) {
         for(String id : ids) {
             if(!ModernFixPlatformHooks.INSTANCE.isEarlyLoadingNormally() || modPresent(id)) {
                 Option<?> option = this.options.get(configName);
@@ -385,20 +326,6 @@ public class ModernFixEarlyConfig {
 
     private void addBuiltInOptions() {
         this.addBuiltInOption(BuiltInOptions.STABILITY_LEVEL, OptionType.enumType(FeatureLevel.class), FeatureLevel.GA);
-    }
-
-    /**
-     * Defines a Mixin rule which can be configured by users and other mods.
-     * @throws IllegalStateException If a rule with that name already exists
-     * @param mixin The name of the mixin package which will be controlled by this rule
-     * @param enabled True if the rule will be enabled by default, otherwise false
-     */
-    private void addMixinRule(String mixin, boolean enabled) {
-        String name = getMixinRuleName(mixin);
-
-        if (this.options.putIfAbsent(name, new Option<>(name, OptionType.BOOLEAN, enabled, false)) != null) {
-            throw new IllegalStateException("Mixin rule already defined: " + mixin);
-        }
     }
 
     private void readJVMProperties() {
@@ -583,7 +510,7 @@ public class ModernFixEarlyConfig {
                         if(!option.isUserDefined())
                             extraContext = "=" + option.getSerializedValue() + " # " + (option.isModDefined() ? "(overridden for mod compat)" : "(default)");
                         else {
-                            boolean defaultEnabled = DEFAULT_SETTING_OVERRIDES.getOrDefault(line, true);
+                            boolean defaultEnabled = defaultValues.getOrDefault(line, true);
                             extraContext = "=" + defaultEnabled + " # (default)";
                         }
                     }

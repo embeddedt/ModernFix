@@ -1,1 +1,2 @@
 org.fury_phoenix.mixinAp.annotation.MixinProcessor,aggregating
+org.fury_phoenix.mixinAp.annotation.OptionProcessor,aggregating

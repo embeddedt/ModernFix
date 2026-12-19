@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 //~ if neoforge 'ForgeItemModelShaper' -> 'RegistryAwareItemModelShaper', 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
@@ -117,3 +118,4 @@ public abstract class ItemModelMesherForgeMixin extends ItemModelShaper {
         this.mfix$modelCache.clear();
     }
 }
+//?}

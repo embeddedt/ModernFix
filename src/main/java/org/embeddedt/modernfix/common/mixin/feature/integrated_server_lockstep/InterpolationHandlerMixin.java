@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.feature.integrated_server_lockstep;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.feature.integrated_server_lockstep;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.Minecraft;
@@ -30,4 +30,4 @@ public class InterpolationHandlerMixin {
         return listener != null && listener.getConnection().isMemoryConnection() && ITickSyncedServer.shouldTrackEveryTick(this.entity.getType()) ? 1 : steps;
     }
 }
-*/
+*///?}

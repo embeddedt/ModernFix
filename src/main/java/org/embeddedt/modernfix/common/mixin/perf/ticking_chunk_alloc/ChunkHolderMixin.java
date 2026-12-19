@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.ticking_chunk_alloc;
 
 import com.mojang.datafixers.util.Either;
@@ -38,3 +39,4 @@ public abstract class ChunkHolderMixin {
         return either == null ? null : EitherUtil.leftOrNull(either);
     }
 }
+//?}

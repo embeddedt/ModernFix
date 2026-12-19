@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.smart_ingredient_sync;
 
 import com.llamalad7.mixinextras.sugar.Local;
@@ -48,3 +49,4 @@ public class PlayerListMixin {
         }
     }
 }
+//?}

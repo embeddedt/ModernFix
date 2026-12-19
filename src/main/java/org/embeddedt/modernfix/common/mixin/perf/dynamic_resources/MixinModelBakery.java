@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
@@ -62,4 +62,4 @@ public class MixinModelBakery {
         return "Unable to bake model: '{}'";
     }
 }
-*/
+*///?}

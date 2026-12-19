@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.packet;
 
 import net.minecraft.resources.ResourceLocation;
@@ -34,3 +35,4 @@ public class PacketHandler {
     public static void register() {
     }
 }
+//?}

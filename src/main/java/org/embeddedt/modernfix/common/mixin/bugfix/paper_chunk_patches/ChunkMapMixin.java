@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -50,3 +51,4 @@ public abstract class ChunkMapMixin {
         return original.call(map, holder, status);
     }
 }
+//?}

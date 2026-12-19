@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.resourcepacks;
 
 import net.minecraft.resources.ResourceLocation;
@@ -105,3 +106,4 @@ public abstract class ForgePathPackResourcesMixin implements ICachingResourcePac
         this.generateResourceCache().collectResources(type, namespace, PackResourcesCacheEngine.decomposeCached(path), Integer.MAX_VALUE, resourceOutput);
     }
 }
+//?}

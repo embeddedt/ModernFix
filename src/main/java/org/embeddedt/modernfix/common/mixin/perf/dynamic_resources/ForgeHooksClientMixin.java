@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.google.common.base.Stopwatch;
@@ -96,3 +97,4 @@ public class ForgeHooksClientMixin {
         });
     }
 }
+//?}

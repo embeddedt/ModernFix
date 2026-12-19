@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if neoforge && <26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.google.common.base.Stopwatch;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -110,4 +110,4 @@ public class ForgeHooksClientMixin_NeoForge {
         }
     }
 }
-*/
+*///?}

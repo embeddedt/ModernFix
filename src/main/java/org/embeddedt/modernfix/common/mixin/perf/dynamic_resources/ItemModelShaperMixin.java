@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 //~ if neoforge && <26.1 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
@@ -91,3 +92,4 @@ public abstract class ItemModelShaperMixin {
         this.mfix$itemModelCache.clear();
     }
 }
+//?}

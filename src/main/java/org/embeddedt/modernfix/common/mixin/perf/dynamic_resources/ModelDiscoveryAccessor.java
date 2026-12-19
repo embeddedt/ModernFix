@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import net.minecraft.client.resources.model.ModelDiscovery;
@@ -14,4 +14,4 @@ public interface ModelDiscoveryAccessor {
     @Accessor("modelWrappers")
     Object2ObjectMap<ResourceLocation, ModelDiscovery.ModelWrapper> mfix$getModelWrappers();
 }
-*/
+*///?}

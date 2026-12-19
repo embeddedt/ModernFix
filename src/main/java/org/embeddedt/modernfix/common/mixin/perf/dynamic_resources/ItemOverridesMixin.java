@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -24,3 +25,4 @@ public class ItemOverridesMixin {
         }
     }
 }
+//?}

@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.feature.registry_event_progress;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.feature.registry_event_progress;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -49,4 +49,4 @@ public class BlockCallbacksMixin {
         meter.get().complete();
     }
 }
-*/
+*///?}

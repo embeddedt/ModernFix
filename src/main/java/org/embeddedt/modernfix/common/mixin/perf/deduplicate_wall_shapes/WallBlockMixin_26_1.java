@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.deduplicate_wall_shapes;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.deduplicate_wall_shapes;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -53,4 +53,4 @@ public class WallBlockMixin_26_1 {
         return OR_CACHE.computeIfAbsent(Pair.of(one, two), l -> original.call(one, two));
     }
 }
-*/
+*///?}

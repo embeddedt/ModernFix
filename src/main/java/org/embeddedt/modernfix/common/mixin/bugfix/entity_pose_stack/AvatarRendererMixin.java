@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.bugfix.entity_pose_stack;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.bugfix.entity_pose_stack;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -28,4 +28,4 @@ public class AvatarRendererMixin {
         return event;
     }
 }
-*/
+*///?}

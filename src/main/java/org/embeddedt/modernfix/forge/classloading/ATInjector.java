@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.classloading;
 
 import cpw.mods.jarhandling.SecureJar;
@@ -119,3 +120,4 @@ public class ATInjector {
         }
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.core;
 
 import net.minecraft.network.Connection;
@@ -20,3 +21,4 @@ public abstract class NetworkHooksMixin {
         NetworkUtils.isCurrentlyVanilla = isVanillaConnection(manager);
     }
 }
+//?}

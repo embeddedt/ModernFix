@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.reduce_blockstate_cache_rebuilds;
 
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,4 +14,4 @@ public interface BlockBehaviourInvoker {
     @Invoker
     boolean invokeIsRandomlyTicking(BlockState blockState);
 }
-*/
+*///?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.forge_registry_alloc;
 
 import it.unimi.dsi.fastutil.Hash;
@@ -97,3 +98,4 @@ public abstract class ForgeRegistryMixin<V> {
         return holder;
     }
 }
+//?}

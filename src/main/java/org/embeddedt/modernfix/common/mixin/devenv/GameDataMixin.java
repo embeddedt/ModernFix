@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.devenv;
 
 import net.minecraft.resources.ResourceLocation;
@@ -14,3 +15,4 @@ public class GameDataMixin {
     private static void noDump(ForgeRegistry<?> reg, ResourceLocation id) {
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.faster_ingredients;
 
 import net.minecraft.world.item.crafting.Ingredient;
@@ -21,3 +22,4 @@ public class ForgeHooksMixin {
         }
     }
 }
+//?}

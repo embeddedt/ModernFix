@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.forge.dynresources;
+//? if neoforge {
+/*package org.embeddedt.modernfix.forge.dynresources;
 
 import com.google.common.collect.ForwardingMap;
 import com.google.common.collect.ImmutableMap;
@@ -337,4 +337,4 @@ public class ModelBakeEventHelper_NeoForge {
         }
     }
 }
-*/
+*///?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.smart_ingredient_sync;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -61,3 +62,4 @@ public abstract class IngredientMixin {
         cir.setReturnValue(Ingredient.of(TagKey.create(Registries.ITEM, tag)));
     }
 }
+//?}

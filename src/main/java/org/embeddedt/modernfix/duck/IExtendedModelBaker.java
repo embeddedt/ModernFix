@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.duck;
 
 public interface IExtendedModelBaker {
@@ -7,3 +8,4 @@ public interface IExtendedModelBaker {
      */
     boolean throwOnMissingModel(boolean flag);
 }
+//?}

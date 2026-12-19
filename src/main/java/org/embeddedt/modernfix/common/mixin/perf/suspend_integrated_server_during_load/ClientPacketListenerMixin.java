@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.suspend_integrated_server_during_load;
 
 import net.minecraft.client.Minecraft;
@@ -34,3 +35,4 @@ public class ClientPacketListenerMixin {
         }
     }
 }
+//?}

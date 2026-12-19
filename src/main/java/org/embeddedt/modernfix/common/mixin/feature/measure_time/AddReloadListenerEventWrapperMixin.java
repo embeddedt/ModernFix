@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.feature.measure_time;
 
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -18,3 +19,4 @@ public abstract class AddReloadListenerEventWrapperMixin implements PreparableRe
         return this.wrapped.getClass().getName();
     }
 }
+//?}

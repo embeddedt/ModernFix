@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if neoforge && <26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
@@ -116,4 +116,4 @@ public abstract class BlockStateModelLoaderMixin implements IBlockStateModelLoad
         }
     }
 }
-*/
+*///?}

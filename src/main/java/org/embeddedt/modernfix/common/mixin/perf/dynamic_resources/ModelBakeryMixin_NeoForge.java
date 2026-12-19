@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if neoforge && <26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -342,4 +342,4 @@ public abstract class ModelBakeryMixin_NeoForge implements IExtendedModelBakery 
         return this.modelBakeryLock;
     }
 }
-*/
+*///?}

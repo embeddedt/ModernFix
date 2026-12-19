@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation;
 
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,3 +33,4 @@ public class MaterialRuleListMixin {
         return state;
     }
 }
+//?}

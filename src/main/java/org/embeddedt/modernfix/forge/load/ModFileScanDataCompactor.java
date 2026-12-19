@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.load;
 
 import com.google.common.collect.ImmutableSet;
@@ -91,3 +92,4 @@ public class ModFileScanDataCompactor {
         }
     }
 }
+//?}

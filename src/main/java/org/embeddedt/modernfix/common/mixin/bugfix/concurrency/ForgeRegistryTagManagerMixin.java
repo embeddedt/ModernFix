@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.concurrency;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -29,3 +30,4 @@ public class ForgeRegistryTagManagerMixin<V> {
         return tag;
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.forge.recipe;
 
 import it.unimi.dsi.fastutil.Hash;
@@ -111,3 +112,4 @@ public class IngredientValueDeduplicator {
         }
     }
 }
+//?}

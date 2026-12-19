@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.core;
 
 import net.minecraftforge.forgespi.language.IModInfo;
@@ -29,3 +30,4 @@ public class CrashReportAnalyserMixin {
     }
 
 }
+//?}

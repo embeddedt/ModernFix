@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.resourcepacks;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
@@ -28,3 +29,4 @@ public class MinecraftServerMixin {
         return MFIX$INJECTED_REPOSITORIES.add(resourcePacks);
     }
 }
+//?}

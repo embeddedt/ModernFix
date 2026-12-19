@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if neoforge && <26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.ModelManager;
@@ -21,4 +21,4 @@ public abstract class MinecraftMixin_ModelTicking {
         ((IExtendedModelManager)this.getModelManager()).mfix$tick();
     }
 }
-*/
+*///?}

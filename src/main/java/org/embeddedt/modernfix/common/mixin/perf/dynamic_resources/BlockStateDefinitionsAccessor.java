@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.resources.model.BlockStateDefinitions;
 import net.minecraft.resources.ResourceLocation;
@@ -19,4 +19,5 @@ public interface BlockStateDefinitionsAccessor {
     static Map<ResourceLocation, StateDefinition<Block, BlockState>> getStaticDefinitions() {
         throw new AssertionError();
     }
-}*/
+}
+*///?}

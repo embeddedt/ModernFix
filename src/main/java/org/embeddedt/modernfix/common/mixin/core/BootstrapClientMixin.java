@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.core;
 
 import net.minecraft.client.renderer.RenderType;
@@ -20,3 +21,4 @@ public class BootstrapClientMixin {
         RenderType.solid();
     }
 }
+//?}

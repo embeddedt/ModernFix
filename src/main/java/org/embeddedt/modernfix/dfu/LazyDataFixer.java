@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.dfu;
 
 import com.mojang.datafixers.DSL;
@@ -43,3 +44,4 @@ public class LazyDataFixer implements DataFixer {
         return getDataFixer().getSchema(key);
     }
 }
+//?}

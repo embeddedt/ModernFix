@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.util;
+//? if neoforge {
+/*package org.embeddedt.modernfix.util;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import org.embeddedt.modernfix.ModernFix;
@@ -49,4 +49,4 @@ public class LRUMap<K, V> extends Object2ObjectLinkedOpenHashMap<K, V> {
         }
     }
 }
-*/
+*///?}

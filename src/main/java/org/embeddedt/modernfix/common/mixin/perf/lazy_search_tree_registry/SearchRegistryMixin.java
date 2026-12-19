@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.lazy_search_tree_registry;
 
 import net.minecraft.client.searchtree.SearchRegistry;
@@ -15,3 +16,4 @@ public class SearchRegistryMixin {
         return LazySearchTree.decorate(supplier);
     }
 }
+//?}

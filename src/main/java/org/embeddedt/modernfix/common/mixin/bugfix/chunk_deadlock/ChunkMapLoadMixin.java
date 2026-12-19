@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -161,3 +162,4 @@ public abstract class ChunkMapLoadMixin {
         }
     }
 }
+//?}

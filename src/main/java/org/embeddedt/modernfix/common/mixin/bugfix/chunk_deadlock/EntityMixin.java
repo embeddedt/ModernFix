@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
@@ -35,3 +36,4 @@ public class EntityMixin {
         }
     }
 }
+//?}

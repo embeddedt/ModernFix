@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.forge;
 
 import com.google.common.collect.ImmutableList;
@@ -40,3 +41,4 @@ public class ModernFixConfig {
         return jeiPluginBlacklist;
     }
 }
+//?}

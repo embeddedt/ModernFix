@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.dynresources;
 
 import com.google.common.collect.ForwardingMap;
@@ -323,3 +324,4 @@ public class ModelBakeEventHelper {
         }
     }
 }
+//?}

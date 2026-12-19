@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.google.common.cache.Cache;
@@ -410,3 +411,4 @@ public abstract class ModelBakeryMixin implements IExtendedModelBakery {
         loadedBakedModels.invalidateAll();
     }
 }
+//?}

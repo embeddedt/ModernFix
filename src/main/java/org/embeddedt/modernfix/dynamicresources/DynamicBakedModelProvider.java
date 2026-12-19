@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.dynamicresources;
 
 import com.google.common.collect.ImmutableSet;
@@ -293,3 +294,4 @@ public class DynamicBakedModelProvider implements Map<ResourceLocation, BakedMod
                 });
     }
 }
+//?}

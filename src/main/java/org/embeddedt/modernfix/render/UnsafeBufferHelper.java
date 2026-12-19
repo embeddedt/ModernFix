@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.render;
 
 import org.embeddedt.modernfix.ModernFix;
@@ -49,3 +50,4 @@ public class UnsafeBufferHelper {
         }
     }
 }
+//?}

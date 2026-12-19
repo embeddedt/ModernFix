@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.forge_registry_alloc;
 
 import net.minecraft.core.Holder;
@@ -28,3 +29,4 @@ public class DelegateHolderMixin<T> implements DelegateHolder<T> {
         this.mfix$key = registryKey;
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.classloading;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -132,3 +133,4 @@ public class FastAccessTransformerList extends AccessTransformerList {
         }
     }
 }
+//?}

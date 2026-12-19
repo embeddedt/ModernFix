@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.ModelManager;
@@ -16,4 +16,4 @@ public interface ModelManagerAccessor {
     @Accessor("bakedItemStackModels")
     Map<ResourceLocation, ItemModel> mfix$getBakedItemModels();
 }
-*/
+*///?}

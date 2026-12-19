@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -24,3 +25,4 @@ public class BlockStateBaseMixin implements IModelHoldingBlockState {
         mfix$model = model != null ? new SoftReference<>(model) : null;
     }
 }
+//?}

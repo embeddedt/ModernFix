@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.faster_ingredients;
 
 import cofh.lib.util.crafting.IngredientWithCount;
@@ -43,3 +44,4 @@ public class CofhIngredientWithCountMixin extends Ingredient {
         return this.mfix$itemStacksWithAdjustedCount;
     }
 }
+//?}

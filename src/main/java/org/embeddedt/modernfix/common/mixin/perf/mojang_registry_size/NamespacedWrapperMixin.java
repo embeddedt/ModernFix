@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.mojang_registry_size;
 
 import it.unimi.dsi.fastutil.objects.ObjectList;
@@ -21,3 +22,4 @@ public class NamespacedWrapperMixin {
         RegistryListUtil.setSizeSmart(list, size);
     }
 }
+//?}

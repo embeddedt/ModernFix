@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.forge.init;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -182,3 +183,4 @@ public class ModernFixClientForge {
         commonMod.onTagsUpdated();
     }
 }
+//?}

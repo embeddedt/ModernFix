@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -25,4 +25,4 @@ public class MixinBlockState implements IModelHoldingBlockState {
         mfix$model = model != null ? new SoftReference<>(model) : null;
     }
 }
-*/
+*///?}

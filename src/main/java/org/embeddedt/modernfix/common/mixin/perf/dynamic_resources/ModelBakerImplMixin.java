@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -100,3 +101,4 @@ public abstract class ModelBakerImplMixin implements IModelBakerImpl, IExtendedM
         return model;
     }
 }
+//?}

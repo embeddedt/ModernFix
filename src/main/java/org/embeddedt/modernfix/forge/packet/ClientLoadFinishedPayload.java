@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.forge.packet;
+//? if neoforge {
+/*package org.embeddedt.modernfix.forge.packet;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -17,4 +17,4 @@ public enum ClientLoadFinishedPayload implements CustomPacketPayload {
         return TYPE;
     }
 }
-*/
+*///?}

@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.ingredient_item_deduplication;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.ingredient_item_deduplication;
 
 import it.unimi.dsi.fastutil.objects.Reference2ObjectMap;
 import net.minecraft.core.component.DataComponentMap;
@@ -17,4 +17,4 @@ public interface PatchedDataComponentMapAccessor {
     @Accessor("patch")
     Reference2ObjectMap<DataComponentType<?>, Optional<?>> mfix$getPatch();
 }
-*/
+*///?}

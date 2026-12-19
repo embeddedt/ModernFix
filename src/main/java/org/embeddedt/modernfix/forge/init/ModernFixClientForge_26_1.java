@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.forge.init;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.forge.init;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
@@ -89,4 +89,4 @@ public class ModernFixClientForge_26_1 {
         commonMod.onTagsUpdated();
     }
 }
-*/
+*///?}

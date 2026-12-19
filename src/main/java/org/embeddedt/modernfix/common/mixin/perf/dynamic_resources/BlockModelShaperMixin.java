@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -75,3 +76,4 @@ public class BlockModelShaperMixin {
         }
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.safety;
 
 import net.minecraft.client.color.item.ItemColors;
@@ -23,3 +24,4 @@ public class ItemColorsMixin {
         mapLock.unlock();
     }
 }
+//?}

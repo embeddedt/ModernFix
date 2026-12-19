@@ -12,7 +12,7 @@ The only supported loader is Forge on 1.20.1 and NeoForge on newer versions, so 
   1. Renames shared by many files (Forge to NeoForge packages, Minecraft renames in 26.1) are global replacements in `build.gradle.kts`.
   2. A rename confined to one file is a local replacement after the package line (`//~ if >=26.1 'old' -> 'new' as _`).
   3. Otherwise use a `//? if` conditional around whole statements, methods or annotations, never part of one. Use the `forge`/`neoforge` constants for loader differences and version predicates (`<26.1`) for Minecraft changes.
-  4. A file rewritten for one version is split into `<Class>_NeoForge` or `<Class>_26_1`, and each copy is added to the right `files.disable` list in `build.gradle.kts`. Files that exist in only some versions go in those lists too.
+  4. A file rewritten for one version is split into `<Class>_NeoForge` or `<Class>_26_1`. A file that exists in only some versions, including each split copy, is wrapped whole: `//? if neoforge {` as its first line and `//?}` as its last. A package that exists in only some versions goes in the matching `files.disable` list in `build.gradle.kts` instead.
 - Replacements must be reversible: the replacement text must not already occur in the files they apply to, or switching the active version back corrupts them.
 - Unused imports fail the build in every version, so an import needed by only some versions goes in a conditional group after the shared imports.
 - `./gradlew build` builds and checks all versions; run it before pushing.

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.feature.registry_event_progress;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -86,3 +87,4 @@ public class GameDataMixin {
         }
     }
 }
+//?}

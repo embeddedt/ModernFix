@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.model_optimizations;
 
 import net.minecraft.world.level.block.Block;
@@ -29,3 +30,4 @@ public class SelectorMixin {
         this.predicateCache.put(pState, cir.getReturnValue());
     }
 }
+//?}

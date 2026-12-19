@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.lazy_search_tree_registry;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.lazy_search_tree_registry;
 
 import com.google.common.base.Stopwatch;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -46,4 +46,4 @@ public class SessionSearchTreesMixin {
         }
     }
 }
-*/
+*///?}

@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.concurrency;
 
 import net.minecraft.core.HolderSet;
@@ -37,3 +38,4 @@ public abstract class NamespacedWrapperMixin<T> {
         return named;
     }
 }
+//?}

@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
 
 import net.minecraft.server.level.ServerChunkCache;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,4 +10,4 @@ public interface ServerChunkCacheAccessor {
     @Accessor("mainThreadProcessor")
     ServerChunkCache.MainThreadExecutor mfix$getMainThreadProcessor();
 }
-*/
+*///?}

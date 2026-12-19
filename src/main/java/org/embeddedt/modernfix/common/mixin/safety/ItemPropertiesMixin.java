@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.safety;
 
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -28,3 +29,4 @@ public class ItemPropertiesMixin {
         PROPERTIES = Collections.synchronizedMap(PROPERTIES);
     }
 }
+//?}

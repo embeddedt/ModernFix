@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.resourcepacks;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.resourcepacks;
 
 import net.minecraft.server.packs.FilePackResources;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,4 +17,4 @@ public interface SharedZipFileAccessAccessor {
     @Accessor("file")
     File mfix$getFile();
 }
-*/
+*///?}

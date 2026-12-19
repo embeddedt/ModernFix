@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 //~ if neoforge 'ModelBakery.LoadedJson' -> 'BlockStateModelLoader.LoadedJson' as _
@@ -159,3 +160,4 @@ public class ModelManagerMixin {
     }
     *///?}
 }
+//?}

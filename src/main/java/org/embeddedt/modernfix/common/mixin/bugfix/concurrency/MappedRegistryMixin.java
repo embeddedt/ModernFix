@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.concurrency;
 
 import net.minecraft.core.HolderSet;
@@ -38,3 +39,4 @@ public abstract class MappedRegistryMixin<T> {
         return named;
     }
 }
+//?}

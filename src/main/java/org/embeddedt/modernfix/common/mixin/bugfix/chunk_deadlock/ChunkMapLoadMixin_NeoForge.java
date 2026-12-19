@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.CrashReport;
@@ -97,4 +97,4 @@ public abstract class ChunkMapLoadMixin_NeoForge {
         }
     }
 }
-*/
+*///?}

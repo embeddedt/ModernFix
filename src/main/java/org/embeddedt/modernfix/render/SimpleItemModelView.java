@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.render;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -92,3 +93,4 @@ public class SimpleItemModelView implements BakedModel {
         return wrappedItem.getOverrides();
     }
 }
+//?}

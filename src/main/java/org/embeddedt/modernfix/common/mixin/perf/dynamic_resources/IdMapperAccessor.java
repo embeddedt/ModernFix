@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import net.minecraft.core.IdMapper;
@@ -11,4 +11,4 @@ public interface IdMapperAccessor<T> {
     @Accessor("tToId")
     Reference2IntMap<T> getReferenceMap();
 }
-*/
+*///?}

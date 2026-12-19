@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.model_optimizations;
 
 import com.google.common.collect.ImmutableSet;
@@ -17,3 +18,4 @@ public class BooleanPropertyMixin {
         return true;
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.bugfix.entity_pose_stack;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -44,3 +45,4 @@ public class PlayerRendererMixin {
     }
     *///?}
 }
+//?}

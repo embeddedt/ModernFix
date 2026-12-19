@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.smart_ingredient_sync;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.smart_ingredient_sync;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -53,4 +53,4 @@ public abstract class IngredientMixin_NeoForge {
         }
     }
 }
-*/
+*///?}

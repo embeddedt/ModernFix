@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.forge.load;
 
 import net.minecraftforge.fml.ModWorkManager;
@@ -43,3 +44,4 @@ public class ModWorkManagerQueue extends ConcurrentLinkedDeque<Runnable> {
         }
     }
 }
+//?}

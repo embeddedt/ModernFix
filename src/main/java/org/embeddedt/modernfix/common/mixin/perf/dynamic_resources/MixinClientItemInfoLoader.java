@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
+//? if >=26.1 {
+/*package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.resources.model.ClientItemInfoLoader;
@@ -40,4 +40,4 @@ public abstract class MixinClientItemInfoLoader {
         }));
     }
 }
-*/
+*///?}

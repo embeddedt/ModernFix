@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.forge.packet;
+//? if neoforge && <26.1 {
+/*package org.embeddedt.modernfix.forge.packet;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -19,4 +19,5 @@ public enum SmartIngredientSyncPayload implements CustomPacketPayload {
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
-}*/
+}
+*///?}

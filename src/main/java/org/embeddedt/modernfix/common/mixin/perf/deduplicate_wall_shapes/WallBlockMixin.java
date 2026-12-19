@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.deduplicate_wall_shapes;
 
 import com.google.common.collect.ImmutableList;
@@ -73,3 +74,4 @@ public abstract class WallBlockMixin extends Block {
         }
     }
 }
+//?}

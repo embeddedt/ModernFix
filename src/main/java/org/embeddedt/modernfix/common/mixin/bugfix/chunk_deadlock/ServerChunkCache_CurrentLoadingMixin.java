@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.bugfix.chunk_deadlock;
 
 import net.minecraft.server.level.ChunkHolder;
@@ -55,3 +56,4 @@ public abstract class ServerChunkCache_CurrentLoadingMixin {
         }
     }
 }
+//?}

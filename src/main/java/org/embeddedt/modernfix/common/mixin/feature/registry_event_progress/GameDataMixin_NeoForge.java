@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.feature.registry_event_progress;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.feature.registry_event_progress;
 
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -48,4 +48,4 @@ public class GameDataMixin_NeoForge {
 
     }
 }
-*/
+*///?}

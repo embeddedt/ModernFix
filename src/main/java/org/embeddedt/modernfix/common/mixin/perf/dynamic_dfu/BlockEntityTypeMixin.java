@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_dfu;
 
 import com.mojang.datafixers.DSL;
@@ -17,3 +18,4 @@ public class BlockEntityTypeMixin {
         return null;
     }
 }
+//?}

@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.util;
 
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -81,3 +82,4 @@ public class ItemMesherMap<K> implements Map<K, ModelResourceLocation> {
         throw new UnsupportedOperationException();
     }
 }
+//?}

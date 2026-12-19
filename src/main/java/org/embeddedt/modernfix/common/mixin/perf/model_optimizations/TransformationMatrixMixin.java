@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.model_optimizations;
 
 import com.mojang.math.Transformation;
@@ -31,3 +32,4 @@ public class TransformationMatrixMixin {
         return hash;
     }
 }
+//?}

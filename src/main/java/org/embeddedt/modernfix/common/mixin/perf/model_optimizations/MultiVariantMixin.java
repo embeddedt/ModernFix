@@ -1,3 +1,4 @@
+//? if <26.1 {
 package org.embeddedt.modernfix.common.mixin.perf.model_optimizations;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -39,3 +40,4 @@ public abstract class MultiVariantMixin {
         }
     }
 }
+//?}

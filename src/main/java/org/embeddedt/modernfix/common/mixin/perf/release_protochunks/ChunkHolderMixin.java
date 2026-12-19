@@ -1,3 +1,4 @@
+//? if forge {
 package org.embeddedt.modernfix.common.mixin.perf.release_protochunks;
 
 import com.mojang.datafixers.util.Either;
@@ -94,3 +95,4 @@ public class ChunkHolderMixin implements IClearableChunkHolder {
         }
     }
 }
+//?}

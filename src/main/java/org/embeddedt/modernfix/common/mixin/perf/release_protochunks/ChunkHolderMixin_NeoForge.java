@@ -1,5 +1,5 @@
-/*!stonecutter-disabled
-package org.embeddedt.modernfix.common.mixin.perf.release_protochunks;
+//? if neoforge {
+/*package org.embeddedt.modernfix.common.mixin.perf.release_protochunks;
 
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkLevel;
@@ -79,4 +79,4 @@ public abstract class ChunkHolderMixin_NeoForge extends GenerationChunkHolder im
         }
     }
 }
-*/
+*///?}

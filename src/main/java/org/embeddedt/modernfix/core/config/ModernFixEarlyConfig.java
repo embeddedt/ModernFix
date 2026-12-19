@@ -259,6 +259,7 @@ public class ModernFixEarlyConfig {
             .put("mixin.perf.deduplicate_location", false)
             .put("mixin.perf.dynamic_entity_renderers", false)
             .put("mixin.feature.integrated_server_watchdog", true)
+            .put("mixin.feature.integrated_server_lockstep", false)
             .put("mixin.perf.faster_item_rendering", false)
             .put("mixin.feature.spam_thread_dump", false)
             .put("mixin.feature.remove_chat_signing", false)

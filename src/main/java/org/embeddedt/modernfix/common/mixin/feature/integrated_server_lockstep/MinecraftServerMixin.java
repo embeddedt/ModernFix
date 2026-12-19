@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.common.mixin.feature.integrated_server_lockstep;
+//~ if neoforge 'nextTickTime' -> 'nextTickTimeNanos' as _
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -26,9 +27,15 @@ public abstract class MinecraftServerMixin extends ReentrantBlockableEventLoop<T
     @Unique
     private boolean mfix$waitingForClientTick;
 
+    //? if <26.1 {
     protected MinecraftServerMixin(String name) {
         super(name);
     }
+    //?} else {
+    /*protected MinecraftServerMixin(String name, boolean propagatesCrashes) {
+        super(name, propagatesCrashes);
+    }
+    *///?}
 
     @WrapOperation(method = "runServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;waitUntilNextTick()V"))
     private void mfix$waitForClientTick(MinecraftServer instance, Operation<Void> original) {
@@ -54,14 +61,20 @@ public abstract class MinecraftServerMixin extends ReentrantBlockableEventLoop<T
                     return true;
                 }
                 long now = Util.getMillis();
+                //? if forge
                 return sync.mfix$isClientStalled(now) && now >= scheduledTickTime;
+                //? else
+                //return sync.mfix$isClientStalled(now) && Util.getNanos() >= scheduledTickTime;
             });
         } finally {
             this.mfix$waitingForClientTick = false;
         }
         if (clientTicked[0]) {
             // Re-anchor the server's schedule to the client's tick so the next tick gets a normal time budget.
+            //? if forge
             this.nextTickTime = Util.getMillis();
+            //? else
+            //this.nextTickTime = Util.getNanos();
             // Pick up the input packets the client sent during the tick that released us.
             this.runAllTasks();
         } else if (this.isRunning()) {

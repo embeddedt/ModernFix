@@ -96,7 +96,6 @@ stonecutter {
         "org/embeddedt/modernfix/common/mixin/core/CrashReportAnalyserMixin.java",
         "org/embeddedt/modernfix/common/mixin/core/NetworkHooksMixin.java",
         "org/embeddedt/modernfix/common/mixin/devenv/GameDataMixin.java",
-        "org/embeddedt/modernfix/common/mixin/feature/integrated_server_lockstep/",
         "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/GameDataMixin.java",
         "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/package-info.java",
         "org/embeddedt/modernfix/common/mixin/perf/blast_search_trees/",
@@ -140,7 +139,6 @@ stonecutter {
         "org/embeddedt/modernfix/dfu/LazyDataFixer.java",
         "org/embeddedt/modernfix/duck/IBatchingCapEvent.java",
         "org/embeddedt/modernfix/duck/IExtendedModelBaker.java",
-        "org/embeddedt/modernfix/duck/ITickSyncedServer.java",
         "org/embeddedt/modernfix/dynamicresources/DynamicBakedModelProvider.java",
         "org/embeddedt/modernfix/forge/capability/",
         "org/embeddedt/modernfix/forge/classloading/ATInjector.java",
@@ -244,6 +242,7 @@ stonecutter {
     files.disable(
         !isAtLeast26_1,
         "org/embeddedt/modernfix/common/mixin/bugfix/entity_pose_stack/AvatarRendererMixin.java",
+        "org/embeddedt/modernfix/common/mixin/feature/integrated_server_lockstep/InterpolationHandlerMixin.java",
         "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/BlockCallbacksMixin.java",
         "org/embeddedt/modernfix/common/mixin/perf/deduplicate_wall_shapes/WallBlockMixin_26_1.java",
         "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockStateDefinitionsAccessor.java",

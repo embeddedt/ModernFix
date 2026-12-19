@@ -3,7 +3,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version("2.1.1")
 }
 
-val minecraft_version = rootProject.properties["minecraft_version"].toString()
+val minecraft_version = stonecutter.current.version
 
 group = "org.embeddedt"
 
@@ -20,11 +20,11 @@ base.archivesName = "modernfix-forge"
 
 legacyForge {
     enable {
-        forgeVersion = rootProject.properties["forge_version"].toString()
+        forgeVersion = property("forge_version").toString()
         isDisableRecompilation = System.getenv("CI") == "true"
     }
 
-    rootProject.properties["parchment_version"]?.let { parchmentVer ->
+    findProperty("parchment_version")?.let { parchmentVer ->
         parchment {
             minecraftVersion = minecraft_version
             mappingsVersion = parchmentVer.toString()
@@ -60,7 +60,7 @@ tasks.named<Jar>("jar") {
     manifest.attributes(mapOf(
         "MixinConfigs" to "modernfix-modernfix.mixins.json",
         "Specification-Version" to "1",
-        "Implementation-Title" to project.name,
+        "Implementation-Title" to rootProject.name,
         "Implementation-Version" to version
     ))
 }
@@ -112,18 +112,18 @@ dependencies {
     "additionalRuntimeClasspath"(project(":annotations"))
     annotationProcessor(project(path = ":annotation-processor", configuration = "shadow"))
 
-    val mixinextrasVersion = rootProject.properties["mixinextras_version"].toString()
+    val mixinextrasVersion = property("mixinextras_version").toString()
     implementation("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
     annotationProcessor("net.fabricmc:sponge-mixin:0.12.5+mixin.0.8.5")
     annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
     implementation("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
     "jarJar"("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
 
-    val jei_version = rootProject.properties["jei_version"].toString()
+    val jei_version = property("jei_version").toString()
     modCompileOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
-    modCompileOnly("curse.maven:spark-361579:${rootProject.properties["spark_version"].toString()}")
-    modCompileOnly("curse.maven:ctm-267602:${rootProject.properties["ctm_version"].toString()}")
-    modCompileOnly("curse.maven:ldlib-626676:${rootProject.properties["ldlib_version"].toString()}")
+    modCompileOnly("curse.maven:spark-361579:${property("spark_version")}")
+    modCompileOnly("curse.maven:ctm-267602:${property("ctm_version")}")
+    modCompileOnly("curse.maven:ldlib-626676:${property("ldlib_version")}")
     modCompileOnly("curse.maven:supermartijncore-454372:4455391")
     modCompileOnly("curse.maven:patchouli-306770:6164575")
     modCompileOnly("curse.maven:cofhcore-69162:5374122")
@@ -137,7 +137,7 @@ tasks.named<Jar>("jar") {
 }
 
 val checkDanglingMixinPackageInfo by tasks.registering {
-    val mixinDir = file("src/main/java/org/embeddedt/modernfix/common/mixin")
+    val mixinDir = rootProject.file("src/main/java/org/embeddedt/modernfix/common/mixin")
     inputs.dir(mixinDir)
     doLast {
         val dangling = mutableListOf<File>()
@@ -154,20 +154,21 @@ val checkDanglingMixinPackageInfo by tasks.registering {
         if (dangling.isNotEmpty()) {
             throw GradleException(
                 "Dangling package-info.java files found (no sibling classes or subpackages):\n" +
-                dangling.joinToString("\n") { "  ${it.relativeTo(projectDir)}" }
+                dangling.joinToString("\n") { "  ${it.relativeTo(rootDir)}" }
             )
         }
     }
 }
 
-// For the AP
+// The AP names the mixin config "<rootProject.name>-<project.name>.mixins.json", which must stay
+// "modernfix-modernfix.mixins.json" whichever version project is compiling.
 tasks.withType<JavaCompile>().configureEach {
     if (!name.lowercase().contains("test")) {
         dependsOn(checkDanglingMixinPackageInfo)
         options.compilerArgs.addAll(
             listOf(
                 "-ArootProject.name=${rootProject.name}",
-                "-Aproject.name=${project.name}"
+                "-Aproject.name=${rootProject.name}"
             )
         )
     }

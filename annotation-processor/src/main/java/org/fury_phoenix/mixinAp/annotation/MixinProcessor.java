@@ -24,7 +24,7 @@ import javax.tools.Diagnostic;
 import org.fury_phoenix.mixinAp.config.MixinConfig;
 
 @SupportedAnnotationTypes({"org.spongepowered.asm.mixin.Mixin", "org.embeddedt.modernfix.annotation.ClientOnlyMixin"})
-@SupportedOptions({"rootProject.name", "project.name", "org.fury_phoenix.mixinAp.validator.debug"})
+@SupportedOptions({"rootProject.name", "project.name", "mixin.compatibilityLevel", "org.fury_phoenix.mixinAp.validator.debug"})
 @AutoService(Processor.class)
 public class MixinProcessor extends AbstractProcessor {
 
@@ -52,6 +52,7 @@ public class MixinProcessor extends AbstractProcessor {
                 .get(0).split("(?<=mixin)")[0];
                 finalizeMixinConfig();
                 new MixinConfig(packageName,
+                    processingEnv.getOptions().get("mixin.compatibilityLevel"),
                     mixinConfigList.get("mixins"),
                     mixinConfigList.get("client")
                 ).generateMixinConfig(processingEnv);

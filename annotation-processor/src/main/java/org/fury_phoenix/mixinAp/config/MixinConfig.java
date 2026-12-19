@@ -6,6 +6,7 @@ import com.google.gson.annotations.SerializedName;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.processing.ProcessingEnvironment;
@@ -24,8 +25,9 @@ public record MixinConfig(
     List<String> clientMixins,
     InjectorOptions injectors, OverwriteOptions overwrites
     ) {
-    public MixinConfig(String packageName, List<String> commonMixins, List<String> clientMixins) {
-        this(true, "0.8", packageName, "org.embeddedt.modernfix.core.ModernFixMixinPlugin", "JAVA_17",
+    public MixinConfig(String packageName, String compatibilityLevel, List<String> commonMixins, List<String> clientMixins) {
+        this(true, "0.8", packageName, "org.embeddedt.modernfix.core.ModernFixMixinPlugin",
+        Objects.requireNonNull(compatibilityLevel, "The mixin.compatibilityLevel option must be set"),
         commonMixins, clientMixins, InjectorOptions.DEFAULT, OverwriteOptions.DEFAULT);
     }
     public record InjectorOptions(int defaultRequire) {

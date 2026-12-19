@@ -1,9 +1,19 @@
+import net.neoforged.moddevgradle.dsl.ModDevExtension
+import net.neoforged.moddevgradle.dsl.NeoForgeExtension
+import net.neoforged.moddevgradle.legacyforge.dsl.LegacyForgeExtension
+import net.neoforged.moddevgradle.legacyforge.dsl.MixinExtension
+
 plugins {
-    id("net.neoforged.moddev.legacyforge") version("2.0.148")
+    `java-library`
+    id("net.neoforged.moddev") version("2.0.148") apply false
+    id("net.neoforged.moddev.legacyforge") version("2.0.148") apply false
     id("me.modmuss50.mod-publish-plugin") version("2.1.1")
 }
 
 val minecraft_version = stonecutter.current.version
+val loader = property("mod_loader").toString()
+val isForge = loader == "forge"
+val mixinCompatibilityLevel = property("mixin_compatibility_level").toString()
 
 group = "org.embeddedt"
 
@@ -16,14 +26,27 @@ val gitVersion = providers.of(GitVersionSource::class) {
 
 version = gitVersion.get()
 
-base.archivesName = "modernfix-forge"
+base.archivesName = "modernfix-$loader"
 
-legacyForge {
-    enable {
-        forgeVersion = property("forge_version").toString()
-        isDisableRecompilation = System.getenv("CI") == "true"
+val modDev: ModDevExtension = if (isForge) {
+    apply(plugin = "net.neoforged.moddev.legacyforge")
+    extensions.getByType<LegacyForgeExtension>().apply {
+        enable {
+            forgeVersion = property("forge_version").toString()
+            isDisableRecompilation = System.getenv("CI") == "true"
+        }
     }
+} else {
+    apply(plugin = "net.neoforged.moddev")
+    extensions.getByType<NeoForgeExtension>().apply {
+        enable {
+            version = property("forge_version").toString()
+            isDisableRecompilation = System.getenv("CI") == "true"
+        }
+    }
+}
 
+modDev.apply {
     findProperty("parchment_version")?.let { parchmentVer ->
         parchment {
             minecraftVersion = minecraft_version
@@ -51,14 +74,19 @@ legacyForge {
     }
 }
 
-mixin {
-    add(sourceSets.main.get(), "modernfix.refmap.json")
-    config("modernfix-modernfix.mixins.json")
+// Forge 1.20.1 runs on SRG names, so its mixins need a refmap and must be declared in the manifest.
+if (isForge) {
+    extensions.getByType<MixinExtension>().apply {
+        add(sourceSets.main.get(), "modernfix.refmap.json")
+        config("modernfix-modernfix.mixins.json")
+    }
 }
 
 tasks.named<Jar>("jar") {
+    if (isForge) {
+        manifest.attributes("MixinConfigs" to "modernfix-modernfix.mixins.json")
+    }
     manifest.attributes(mapOf(
-        "MixinConfigs" to "modernfix-modernfix.mixins.json",
         "Specification-Version" to "1",
         "Implementation-Title" to rootProject.name,
         "Implementation-Version" to version
@@ -66,7 +94,7 @@ tasks.named<Jar>("jar") {
 }
 
 java {
-    val curSourceCompatLevel = JavaVersion.VERSION_17
+    val curSourceCompatLevel = JavaVersion.toVersion(property("java_version").toString())
     sourceCompatibility = curSourceCompatLevel
     targetCompatibility = curSourceCompatLevel
 }
@@ -112,15 +140,19 @@ dependencies {
     "additionalRuntimeClasspath"(project(":annotations"))
     annotationProcessor(project(path = ":annotation-processor", configuration = "shadow"))
 
-    val mixinextrasVersion = property("mixinextras_version").toString()
-    implementation("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
-    annotationProcessor("net.fabricmc:sponge-mixin:0.12.5+mixin.0.8.5")
-    annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
-    implementation("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
-    "jarJar"("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
+    if (isForge) {
+        val mixinextrasVersion = property("mixinextras_version").toString()
+        implementation("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
+        annotationProcessor("net.fabricmc:sponge-mixin:0.12.5+mixin.0.8.5")
+        annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextrasVersion}")
+        implementation("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
+        "jarJar"("io.github.llamalad7:mixinextras-forge:${mixinextrasVersion}")
+    }
 
+    // Legacy Forge deobfuscates mod dependencies through its own configuration.
+    val modCompileOnly = if (isForge) "modCompileOnly" else "compileOnly"
     val jei_version = property("jei_version").toString()
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    modCompileOnly("mezz.jei:jei-${minecraft_version}-${loader}:${jei_version}")
     modCompileOnly("curse.maven:spark-361579:${property("spark_version")}")
     modCompileOnly("curse.maven:ctm-267602:${property("ctm_version")}")
     modCompileOnly("curse.maven:ldlib-626676:${property("ldlib_version")}")
@@ -129,7 +161,7 @@ dependencies {
     modCompileOnly("curse.maven:cofhcore-69162:5374122")
     modCompileOnly("curse.maven:resourcefullib-570073:5659871")
     modCompileOnly("curse.maven:kubejs-238086:5853326")
-    modCompileOnly("curse.maven:terrablender-563928:6290448")
+    modCompileOnly(property("terrablender_dependency").toString())
 }
 
 tasks.named<Jar>("jar") {
@@ -168,7 +200,8 @@ tasks.withType<JavaCompile>().configureEach {
         options.compilerArgs.addAll(
             listOf(
                 "-ArootProject.name=${rootProject.name}",
-                "-Aproject.name=${rootProject.name}"
+                "-Aproject.name=${rootProject.name}",
+                "-Amixin.compatibilityLevel=$mixinCompatibilityLevel"
             )
         )
     }
@@ -187,12 +220,13 @@ tasks.named<ProcessResources>("processResources") {
 
     inputs.property("version", project.version)
 
-    filesMatching("META-INF/mods.toml") {
+    filesMatching(listOf("META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
         expand("version" to project.version)
     }
 }
 
-val finalJarTask = "reobfJar"
+// The jar a player installs: Legacy Forge needs the SRG-named reobfJar, NeoForge runs Mojang names directly.
+val finalJarTask = if (isForge) "reobfJar" else "jar"
 
 tasks.register<Copy>("copyJarNameConsistent") {
     from(tasks.named<Jar>(finalJarTask).get().outputs.files)
@@ -216,7 +250,7 @@ publishMods {
     changelog = "Please check the [GitHub wiki](https://github.com/embeddedt/ModernFix/wiki/Changelog) for major changes."
     type = STABLE
 
-    modLoaders.add("forge")
+    modLoaders.add(loader)
 
     curseforge {
         projectId = "790626"

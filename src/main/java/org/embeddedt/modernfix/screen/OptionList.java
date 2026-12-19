@@ -20,7 +20,7 @@ import net.minecraft.network.chat.Style;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.core.config.Option;
-import org.embeddedt.modernfix.core.config.OptionCategories;
+import org.embeddedt.modernfix.core.config.OptionGroups;
 import org.embeddedt.modernfix.core.config.OptionType;
 import org.embeddedt.modernfix.platform.ModernFixPlatformHooks;
 
@@ -83,32 +83,36 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
 
         this.mainScreen = arg;
 
-        Multimap<String, Option<?>> optionsByCategory = ModernFixMixinPlugin.instance.config.getOptionCategoryMap();
-        List<String> theCategories = OptionCategories.getCategoriesInOrder();
-        for(String category : theCategories) {
-            String categoryTranslationKey = "modernfix.option.category." + category;
-            this.addEntry(new CategoryEntry(Component.translatable(categoryTranslationKey)
-                    .withStyle(Style.EMPTY.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable(categoryTranslationKey + ".description"))))
-            ));
-            optionsByCategory.get(category).stream().filter(key -> {
+        Multimap<String, Option<?>> optionsByGroup = ModernFixMixinPlugin.instance.config.getOptionGroupMap();
+        for(String group : OptionGroups.sort(optionsByGroup.keySet())) {
+            // Options directly under the mixin root (mixin.core, mixin.devenv, ...) aren't shown
+            List<Option<?>> shown = optionsByGroup.get(group).stream().filter(key -> {
                 int dotCount = 0;
                 for(char c : key.getName().toCharArray()) {
                     if(c == '.')
                         dotCount++;
                 }
                 return dotCount >= 2;
-            }).sorted(Comparator.comparing(Option::getName)).forEach(this::addOption);
+            }).sorted(Comparator.comparing(Option::getName)).toList();
+            if(shown.isEmpty())
+                continue;
+            String titleKey = OptionGroups.getTitleKey(group);
+            Component title = I18n.exists(titleKey) ? Component.translatable(titleKey) : Component.literal(group);
+            if(I18n.exists(titleKey + ".description"))
+                title = title.copy().withStyle(Style.EMPTY.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable(titleKey + ".description"))));
+            this.addEntry(new CategoryEntry(title));
+            shown.forEach(this::addOption);
         }
     }
 
     //? if <26.1 {
     protected int getScrollbarPosition() {
-        return super.getScrollbarPosition() + 15 + 20;
+        return super.getScrollbarPosition() + 15 + 20 + 22;
     }
     //?}
 
     public int getRowWidth() {
-        return super.getRowWidth() + 32;
+        return super.getRowWidth() + 54;
     }
 
     class CategoryEntry extends Entry {
@@ -165,31 +169,33 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
 
         private final Button toggleButton;
         private final Button helpButton;
+        private final Button resetButton;
         private final Option<Boolean> option;
 
         public OptionEntry(String optionName, Option<?> option) {
             this.name = optionName;
             this.option = option.asBoolean();
             Tooltip toggleTooltip = null;
-            if(this.option.isModDefined()) {
-                String disablingMods = String.join(", ", this.option.getDefiningMods());
+            Option.Layer overridingLayer = this.option.getLayerOverridingFile();
+            if(overridingLayer != null) {
+                Component source = switch (overridingLayer) {
+                    case MOD -> Component.translatable("modernfix.option.mod_override", String.join(", ", this.option.getDefiningMods()));
+                    case GLOBAL -> Component.translatable("modernfix.option.global_override");
+                    default -> Component.translatable("modernfix.option.jvm_override");
+                };
                 toggleTooltip = Tooltip.create(Component.translatable("modernfix.option." + (this.option.getValue() ? "enabled" : "disabled"))
-                        .append(Component.translatable("modernfix.option.mod_override", disablingMods)));
+                        .append(source));
             }
             this.toggleButton = new Button.Builder(Component.literal(""), (arg) -> {
-                this.option.setValue(!this.option.getValue(), !this.option.isUserDefined());
-                try {
-                    ModernFixMixinPlugin.instance.config.save();
-                    if(!OptionList.this.mainScreen.madeChanges) {
-                        OptionList.this.mainScreen.madeChanges = true;
-                    }
-                } catch(IOException e) {
-                    // revert
-                    this.option.setValue(!this.option.getValue(), !this.option.isUserDefined());
-                    ModernFix.LOGGER.error("Unable to save config", e);
-                }
-                OptionList.this.updateOptionEntryStatuses();
+                Boolean previous = this.option.getValue(Option.Layer.FILE);
+                ModernFixMixinPlugin.instance.config.setFileValue(this.option, !this.option.getValue());
+                saveOrRevert(previous);
             }).tooltip(toggleTooltip).pos(0, 0).size(55, 20).build();
+            this.resetButton = new Button.Builder(Component.literal("\u21BA"), (arg) -> {
+                Boolean previous = this.option.getValue(Option.Layer.FILE);
+                ModernFixMixinPlugin.instance.config.resetFileValue(this.option);
+                saveOrRevert(previous);
+            }).tooltip(Tooltip.create(Component.translatable("modernfix.option.reset"))).pos(97, 0).size(20, 20).build();
             updateStatus();
             this.helpButton = new Button.Builder(Component.literal("?"), (arg) -> {
                 //? if <26.1
@@ -205,8 +211,26 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             }
         }
 
+        private void saveOrRevert(Boolean previousFileValue) {
+            try {
+                ModernFixMixinPlugin.instance.config.save();
+                if(!OptionList.this.mainScreen.madeChanges) {
+                    OptionList.this.mainScreen.madeChanges = true;
+                }
+            } catch(IOException e) {
+                if(previousFileValue == null)
+                    ModernFixMixinPlugin.instance.config.resetFileValue(this.option);
+                else
+                    ModernFixMixinPlugin.instance.config.setFileValue(this.option, previousFileValue);
+                ModernFix.LOGGER.error("Unable to save config", e);
+            }
+            OptionList.this.updateOptionEntryStatuses();
+        }
+
         void updateStatus() {
-            this.toggleButton.active = !(this.option.isModDefined() || this.option.isEffectivelyDisabledByParent());
+            // The config file can't change the value while the global file, a JVM argument or a mod override decides it
+            this.toggleButton.active = this.option.getLayerOverridingFile() == null && !this.option.isEffectivelyDisabledByParent();
+            this.resetButton.active = this.option.isUserDefined();
         }
 
         //? if <26.1 {
@@ -223,6 +247,8 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             this.toggleButton.render(guiGraphics, mouseX, mouseY, partialTicks);
             this.helpButton.setPosition(left + 175 + 55, top);
             this.helpButton.render(guiGraphics, mouseX, mouseY, partialTicks);
+            this.resetButton.setPosition(left + 175 + 55 + 22, top);
+            this.resetButton.render(guiGraphics, mouseX, mouseY, partialTicks);
             /*
             if(mouseX >= textX && mouseY >= textY && mouseX <= (textX + OptionList.this.maxNameWidth) && mouseY <= (textY + OptionList.this.minecraft.font.lineHeight))
                 OptionList.this.mainScreen.renderComponentHoverEffect(matrixStack, nameComponent.getStyle(), mouseX, mouseY);
@@ -244,6 +270,8 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             this.toggleButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
             this.helpButton.setPosition(left + 175 + 55, top);
             this.helpButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            this.resetButton.setPosition(left + 175 + 55 + 22, top);
+            this.resetButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
             /^
             if(mouseX >= textX && mouseY >= textY && mouseX <= (textX + OptionList.this.maxNameWidth) && mouseY <= (textY + OptionList.this.minecraft.font.lineHeight))
                 OptionList.this.mainScreen.renderComponentHoverEffect(matrixStack, nameComponent.getStyle(), mouseX, mouseY);
@@ -258,7 +286,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
 
         @Override
         public List<? extends GuiEventListener> children() {
-            return ImmutableList.of(this.toggleButton, this.helpButton);
+            return ImmutableList.of(this.toggleButton, this.helpButton, this.resetButton);
         }
 
         //? if <26.1 {

@@ -1,5 +1,7 @@
 package org.embeddedt.modernfix.core.config;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -37,6 +39,13 @@ public abstract class OptionType<T> {
     public abstract T parse(String s) throws IllegalArgumentException;
     public abstract String serialize(T value);
 
+    /**
+     * The values this type accepts, for documenting the option; null if they can't be listed.
+     */
+    public List<String> allowedValues() {
+        return null;
+    }
+
     private static <T extends Enum<T>> OptionType<T> createEnumType(Class<T> enumClass) {
         return new OptionType<>() {
             @Override
@@ -52,6 +61,11 @@ public abstract class OptionType<T> {
             @Override
             public Class<T> type() {
                 return enumClass;
+            }
+
+            @Override
+            public List<String> allowedValues() {
+                return Arrays.stream(enumClass.getEnumConstants()).map(Enum::name).toList();
             }
         };
     }

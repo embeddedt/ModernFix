@@ -51,16 +51,16 @@ public class ModernFixMixinPlugin implements IMixinConfigPlugin {
             }
 
             config.getOptionMap().values().forEach(option -> {
-                if (option.isOverridden()) {
-                    String source = "[unknown]";
-
-                    if (option.isUserDefined()) {
-                        source = "user configuration";
-                    } else if (!ModernFixPlatformHooks.INSTANCE.isEarlyLoadingNormally()) {
-                        source = "load error";
-                    } else if (option.isModDefined()) {
-                        source = "mods [" + String.join(", ", option.getDefiningMods()) + "]";
-                    }
+                Option.Layer layer = option.getWinningLayer();
+                if (layer != null) {
+                    String source = switch (layer) {
+                        case FILE -> "user configuration";
+                        case GLOBAL -> "global configuration";
+                        case JVM -> "JVM property";
+                        case MOD -> ModernFixPlatformHooks.INSTANCE.isEarlyLoadingNormally()
+                                ? "mods [" + String.join(", ", option.getDefiningMods()) + "]"
+                                : "load error";
+                    };
                     this.logger.warn("Option '{}' overriden (by {}) to '{}'", option.getName(),
                            source, option.getValue());
                 }

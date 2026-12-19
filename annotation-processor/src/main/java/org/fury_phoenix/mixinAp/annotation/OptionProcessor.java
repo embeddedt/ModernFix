@@ -104,7 +104,7 @@ public class OptionProcessor extends AbstractProcessor {
             String name = entry.getKey();
             ModOption option = entry.getValue().getAnnotation(ModOption.class);
             JsonObject json = new JsonObject();
-            json.addProperty("defaultEnabled", option.defaultEnabled());
+            json.addProperty("defaultValue", Boolean.toString(option.defaultEnabled()));
             if (option.enabledInDev()) {
                 json.addProperty("enabledInDev", true);
             }

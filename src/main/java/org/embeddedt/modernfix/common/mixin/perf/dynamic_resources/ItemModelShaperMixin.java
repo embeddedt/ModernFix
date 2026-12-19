@@ -1,6 +1,7 @@
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
-//~ if neoforge 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if neoforge && <26.1 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if >=26.1 'new ResourceLocation(' -> 'Identifier.fromNamespaceAndPath(' as _
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.resources.model.BakedModel;

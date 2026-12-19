@@ -164,7 +164,10 @@ public class SparkLaunchProfiler {
 
         @Override
         public String getMinecraftVersion() {
+            //? if <26.1
             return SharedConstants.getCurrentVersion().getName();
+            //? else
+            //return SharedConstants.getCurrentVersion().name();
         }
 
     }

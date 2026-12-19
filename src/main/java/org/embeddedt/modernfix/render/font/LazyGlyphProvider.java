@@ -1,6 +1,5 @@
 package org.embeddedt.modernfix.render.font;
 
-import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.font.GlyphProvider;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
@@ -13,6 +12,10 @@ import org.jetbrains.annotations.Nullable;
 import java.io.IOException;
 import java.lang.ref.SoftReference;
 import java.util.function.Function;
+//? if <26.1
+import com.mojang.blaze3d.font.GlyphInfo;
+//? if >=26.1
+//import com.mojang.blaze3d.font.UnbakedGlyph;
 
 public class LazyGlyphProvider implements GlyphProvider {
     private final GlyphProviderDefinition.Loader loader;
@@ -48,6 +51,7 @@ public class LazyGlyphProvider implements GlyphProvider {
     }
 
     @Override
+    //? if <26.1 {
     public @Nullable GlyphInfo getGlyph(int character) {
         var prov = getGlyphProvider();
         if (prov != null) {
@@ -56,6 +60,16 @@ public class LazyGlyphProvider implements GlyphProvider {
             return null;
         }
     }
+    //?} else {
+    /*public @Nullable UnbakedGlyph getGlyph(int character) {
+        var prov = getGlyphProvider();
+        if (prov != null) {
+            return prov.getGlyph(character);
+        } else {
+            return null;
+        }
+    }
+    *///?}
 
     @Override
     public IntSet getSupportedGlyphs() {

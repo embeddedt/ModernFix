@@ -27,6 +27,8 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 //?}
+//? if forge || >=26.1
+import java.util.concurrent.CompletableFuture;
 
 @Mixin(ChunkMap.class)
 public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap {
@@ -44,8 +46,10 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
     @Shadow
     //? if forge
     protected abstract void lambda$scheduleUnload$14(ChunkHolder holder, CompletableFuture<ChunkAccess> chunkToSaveFuture, long chunkPos, ChunkAccess chunk);
-    //? else
+    //? elif <26.1
     //protected abstract void lambda$scheduleUnload$12(ChunkHolder holder, long chunkPos);
+    //? else
+    //protected abstract void lambda$scheduleUnload$0(ChunkHolder holder, CompletableFuture<?> future, long chunkPos);
 
     @Shadow
     @Final
@@ -105,8 +109,10 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
             this.pendingUnloads.put(pos, holder);
             //? if forge
             this.lambda$scheduleUnload$14(holder, chunkToSaveFuture, pos, chunkToSaveFuture.getNow(null));
-            //? else
+            //? elif <26.1
             //this.lambda$scheduleUnload$12(holder, pos);
+            //? else
+            //this.lambda$scheduleUnload$0(holder, holder.getSaveSyncFuture(), pos);
 
             ((IClearableChunkHolder)holder).mfix$resetProtoChunkFutures();
 
@@ -160,7 +166,10 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
 
     @Override
     public void mfix$markForSuspensionCheck(ChunkPos pos) {
+        //? if <26.1
         this.mfix$protoChunksToDrop.put(pos.toLong(), this.mfix$dropTickCounter);
+        //? else
+        //this.mfix$protoChunksToDrop.put(pos.pack(), this.mfix$dropTickCounter);
     }
 
     @Override

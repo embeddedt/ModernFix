@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.command;
+//~ if >=26.1 'source.hasPermission(3)' -> 'source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)' as _
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
@@ -18,6 +19,8 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.structure.CachingStructureManager;
 //?}
+//? if >=26.1
+//import net.minecraft.server.permissions.Permissions;
 
 public class ModernFixCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {

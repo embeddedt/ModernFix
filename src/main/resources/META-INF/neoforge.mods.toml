@@ -45,11 +45,15 @@
 ## Does this dependency have to exist - if not, ordering below must be specified
 #type = "required" #mandatory
 ## The version range of the dependency
+##? if <26.1
 #versionRange = "[21.0.111-beta,)" #mandatory
+##? else
+##versionRange = "[26.0,)" #mandatory
 ## An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory
 #ordering = "NONE"
 ## Side this dependency is applied on - BOTH, CLIENT or SERVER
 #side = "BOTH"
+##? if <26.1 {
 ## Here's another dependency
 #[[dependencies.modernfix]]
 #modId = "minecraft"
@@ -58,6 +62,7 @@
 #versionRange = "[1.21, 1.22)"
 #ordering = "NONE"
 #side = "BOTH"
+##?}
 #[[dependencies.modernfix]]
 #modId = "jei"
 #type = "optional"

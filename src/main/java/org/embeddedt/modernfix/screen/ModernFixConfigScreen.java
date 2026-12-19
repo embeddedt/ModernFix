@@ -40,6 +40,7 @@ public class ModernFixConfigScreen extends Screen {
         this.minecraft.setScreen(lastScreen);
     }
 
+    //? if <26.1 {
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         //? if forge
@@ -52,6 +53,15 @@ public class ModernFixConfigScreen extends Screen {
         //? if forge
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }
+    //?} else {
+    /*@Override
+    public void extractRenderState(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        this.optionList.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        guiGraphics.centeredText(this.font, this.title, this.width / 2, 8, -1);
+        this.doneButton.setMessage(madeChanges ? Component.translatable("modernfix.config.done_restart") : CommonComponents.GUI_DONE);
+    }
+    *///?}
 
     public void setLastScrollAmount(double d) {
         this.lastScrollAmount = d;

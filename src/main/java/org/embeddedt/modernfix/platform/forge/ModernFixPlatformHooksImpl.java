@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.platform.forge;
+//~ if >=26.1 'FMLLoader.' -> 'FMLLoader.getCurrent().' as _
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
@@ -15,8 +16,6 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.LoadingModList;
 import net.minecraftforge.fml.loading.TracingPrintStream;
 import net.minecraftforge.fml.loading.moddiscovery.ModInfo;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.embeddedt.modernfix.api.constants.IntegrationConstants;

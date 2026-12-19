@@ -28,7 +28,7 @@ public class LivingEntityRendererMixin {
             return false;
         }
     }
-    //?} else {
+    //?} elif <26.1 {
     /*@Redirect(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraftforge/eventbus/api/IEventBus;post(Lnet/minecraftforge/eventbus/api/Event;)Lnet/minecraftforge/eventbus/api/Event;", ordinal = 0))
     private Event fireCheckingPoseStack(IEventBus instance, Event event) {
         PoseStack stack = ((RenderLivingEvent)event).getPoseStack();
@@ -37,6 +37,20 @@ public class LivingEntityRendererMixin {
         if (((RenderLivingEvent.Pre)event).isCanceled()) {
             // Pop the stack if someone pushed it in the event
             while (((PoseStackAccessor)stack).getPoseStack().size() > size) {
+                stack.popPose();
+            }
+        }
+        return event;
+    }
+    *///?} else {
+    /*@Redirect(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraftforge/eventbus/api/IEventBus;post(Lnet/minecraftforge/eventbus/api/Event;)Lnet/minecraftforge/eventbus/api/Event;", ordinal = 0))
+    private Event fireCheckingPoseStack(IEventBus instance, Event event) {
+        PoseStack stack = ((RenderLivingEvent)event).getPoseStack();
+        int size = ((PoseStackAccessor)stack).mfix$getLastIndex();
+        instance.post(event);
+        if (((RenderLivingEvent.Pre)event).isCanceled()) {
+            // Pop the stack if someone pushed it in the event
+            while (((PoseStackAccessor)stack).mfix$getLastIndex() > size) {
                 stack.popPose();
             }
         }

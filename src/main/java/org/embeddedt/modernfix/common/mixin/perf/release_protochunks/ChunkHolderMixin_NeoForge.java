@@ -6,7 +6,6 @@ import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.GenerationChunkHolder;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.chunk.ChunkAccess;
 import org.embeddedt.modernfix.duck.release_protochunks.IClearableChunkHolder;
 import org.embeddedt.modernfix.duck.release_protochunks.ISuspendedHolderTrackingChunkMap;
 import org.spongepowered.asm.mixin.Final;
@@ -18,11 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+//? if <26.1
+import net.minecraft.world.level.chunk.ChunkAccess;
 
 @Mixin(ChunkHolder.class)
 public abstract class ChunkHolderMixin_NeoForge extends GenerationChunkHolder implements IClearableChunkHolder {
     @Shadow
+    //? if <26.1
     private CompletableFuture<ChunkAccess> saveSync;
+    //? else
+    //private CompletableFuture<?> saveSync;
 
     @Shadow
     private int ticketLevel;

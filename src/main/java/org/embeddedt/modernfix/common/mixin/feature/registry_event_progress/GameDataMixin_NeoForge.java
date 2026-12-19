@@ -26,7 +26,10 @@ public class GameDataMixin_NeoForge {
         }
         RegisterEvent registryEvent = (RegisterEvent)event;
         // We control phases ourselves so we can make a separate progress bar for each phase.
+        //? if <26.1
         String registryName = registryEvent.getRegistryKey().location().toString();
+        //? else
+        //String registryName = registryEvent.getRegistryKey().identifier().toString();
         for(EventPriority phase : EventPriority.values()) {
             // FIXME need to use prepend rather than append for it to be visible for now
             var pb = StartupNotificationManager.prependProgressBar(registryName, ModList.get().size());

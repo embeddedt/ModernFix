@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.screen;
+//~ if >=26.1 'new HoverEvent(HoverEvent.Action.SHOW_TEXT, ' -> 'new HoverEvent.ShowText(' as _
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Multimap;
@@ -25,6 +26,8 @@ import org.embeddedt.modernfix.platform.ModernFixPlatformHooks;
 
 import java.io.IOException;
 import java.util.*;
+//? if >=26.1
+//import net.minecraft.client.input.MouseButtonEvent;
 
 public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
     private int maxNameWidth = 0;
@@ -98,9 +101,11 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
         }
     }
 
+    //? if <26.1 {
     protected int getScrollbarPosition() {
         return super.getScrollbarPosition() + 15 + 20;
     }
+    //?}
 
     public int getRowWidth() {
         return super.getRowWidth() + 32;
@@ -115,6 +120,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             this.width = OptionList.this.minecraft.font.width(this.name);
         }
 
+        //? if <26.1 {
         public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean isMouseOver, float partialTicks) {
             Font var10000 = OptionList.this.minecraft.font;
             float x = (float)(OptionList.this.minecraft.screen.width / 2 - this.width / 2);
@@ -126,6 +132,19 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
 
              */
         }
+        //?} else {
+        /*public void extractContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean isMouseOver, float partialTicks) {
+            Font var10000 = OptionList.this.minecraft.font;
+            float x = (float)(OptionList.this.minecraft.screen.width / 2 - this.width / 2);
+            int y = getY() + getHeight() - 10;
+            guiGraphics.text(var10000, this.name, (int)x, y, -1);
+            /^
+            if(mouseX >= x && mouseY >= y && mouseX <= (x + this.width) && mouseY <= (y + OptionList.this.minecraft.font.lineHeight))
+                OptionList.this.mainScreen.renderComponentHoverEffect(matrixStack, this.name.getStyle(), mouseX, mouseY);
+
+             ^/
+        }
+        *///?}
 
         public boolean changeFocus(boolean focus) {
             return false;
@@ -173,7 +192,10 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             }).tooltip(toggleTooltip).pos(0, 0).size(55, 20).build();
             updateStatus();
             this.helpButton = new Button.Builder(Component.literal("?"), (arg) -> {
+                //? if <26.1
                 mainScreen.setLastScrollAmount(getScrollAmount());
+                //? else
+                //mainScreen.setLastScrollAmount(scrollAmount());
                 Minecraft.getInstance().setScreen(new ModernFixOptionInfoScreen(mainScreen, optionName));
             }).pos(75, 0).size(20, 20).build();
             if(!I18n.exists("modernfix.option." + optionName)) {
@@ -187,6 +209,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             this.toggleButton.active = !(this.option.isModDefined() || this.option.isEffectivelyDisabledByParent());
         }
 
+        //? if <26.1 {
         @Override
         public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean isMouseOver, float partialTicks) {
             MutableComponent nameComponent = getOptionComponent(option);
@@ -206,6 +229,28 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
 
              */
         }
+        //?} else {
+        /*@Override
+        public void extractContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean isHovering, float partialTicks) {
+            int left = getX(), top = getY();
+            MutableComponent nameComponent = getOptionComponent(option);
+            if(this.option.isUserDefined())
+                nameComponent = nameComponent.withStyle(style -> style.withItalic(true)).append(Component.translatable("modernfix.config.not_default"));
+            float textX = (float)(left + DEPTH_OFFSET * option.getDepth() + 160 - OptionList.this.maxNameWidth);
+            float textY = (float)(top + getHeight() / 2 - 4);
+            guiGraphics.text(OptionList.this.minecraft.font, nameComponent, (int)textX, (int)textY, -1);
+            this.toggleButton.setPosition(left + 175, top);
+            this.toggleButton.setMessage(getOptionMessage(this.option));
+            this.toggleButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            this.helpButton.setPosition(left + 175 + 55, top);
+            this.helpButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            /^
+            if(mouseX >= textX && mouseY >= textY && mouseX <= (textX + OptionList.this.maxNameWidth) && mouseY <= (textY + OptionList.this.minecraft.font.lineHeight))
+                OptionList.this.mainScreen.renderComponentHoverEffect(matrixStack, nameComponent.getStyle(), mouseX, mouseY);
+
+             ^/
+        }
+        *///?}
 
         private Component getOptionMessage(Option<Boolean> option) {
             return option.getValue() ? OPTION_ON : OPTION_OFF;
@@ -216,6 +261,7 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             return ImmutableList.of(this.toggleButton, this.helpButton);
         }
 
+        //? if <26.1 {
         public boolean mouseClicked(double mouseX, double mouseY, int button) {
             for(GuiEventListener listener : children()) {
                 if(listener.mouseClicked(mouseX, mouseY, button))
@@ -223,7 +269,17 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             }
             return false;
         }
+        //?} else {
+        /*public boolean mouseClicked(MouseButtonEvent event, boolean isDoubleClick) {
+            for(GuiEventListener listener : children()) {
+                if(listener.mouseClicked(event, isDoubleClick))
+                    return true;
+            }
+            return false;
+        }
+        *///?}
 
+        //? if <26.1 {
         public boolean mouseReleased(double mouseX, double mouseY, int button) {
             for(GuiEventListener listener : children()) {
                 if(listener.mouseReleased(mouseX, mouseY, button))
@@ -231,6 +287,15 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
             }
             return false;
         }
+        //?} else {
+        /*public boolean mouseReleased(MouseButtonEvent event) {
+            for(GuiEventListener listener : children()) {
+                if(listener.mouseReleased(event))
+                    return true;
+            }
+            return false;
+        }
+        *///?}
 
         @Override
         public List<? extends NarratableEntry> narratables() {

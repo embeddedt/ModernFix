@@ -1,8 +1,8 @@
 package org.embeddedt.modernfix;
 
 import net.minecraft.SharedConstants;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.Util;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +15,10 @@ import org.embeddedt.modernfix.resources.ReloadExecutor;
 import org.embeddedt.modernfix.util.ClassInfoManager;
 
 import java.lang.management.ManagementFactory;
+//? if <26.1
 import java.util.concurrent.ExecutorService;
+//? if >=26.1
+//import net.minecraft.TracingExecutor;
 
 // The value here should match an entry in the META-INF/mods.toml file
 public class ModernFix {
@@ -32,19 +35,31 @@ public class ModernFix {
     // Used to skip computing the blockstate caches twice
     public static boolean runningFirstInjection = false;
 
+    //? if <26.1
     private static ExecutorService resourceReloadService = null;
+    //? else
+    //private static TracingExecutor resourceReloadService = null;
 
     static {
         if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.dedicated_reload_executor.ReloadExecutor")) {
+            //? if <26.1
             resourceReloadService = ReloadExecutor.createCustomResourceReloadExecutor();
+            //? else
+            //resourceReloadService = new TracingExecutor(ReloadExecutor.createCustomResourceReloadExecutor());
         } else {
             resourceReloadService = Util.backgroundExecutor();
         }
     }
 
+    //? if <26.1 {
     public static ExecutorService resourceReloadExecutor() {
         return resourceReloadService;
     }
+    //?} else {
+    /*public static TracingExecutor resourceReloadExecutor() {
+        return resourceReloadService;
+    }
+    *///?}
 
     public static void runAuditIfRequested() {
         boolean auditAndExit = Boolean.getBoolean("modernfix.auditAndExit");
@@ -60,7 +75,10 @@ public class ModernFix {
 
     public ModernFix() {
         INSTANCE = this;
+        //? if <26.1
         if(ModernFixMixinPlugin.instance.isOptionEnabled("feature.snapshot_easter_egg.NameChange") && !SharedConstants.getCurrentVersion().isStable())
+        //? else
+        //if(ModernFixMixinPlugin.instance.isOptionEnabled("feature.snapshot_easter_egg.NameChange") && !SharedConstants.getCurrentVersion().stable())
             NAME = "PreemptiveFix";
         ModernFixPlatformHooks.INSTANCE.onServerCommandRegister(ModernFixCommands::register);
     }

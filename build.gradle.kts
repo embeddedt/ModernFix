@@ -15,6 +15,7 @@ val minecraft_version = stonecutter.current.version
 val loader = property("mod_loader").toString()
 val isForge = loader == "forge"
 val mixinCompatibilityLevel = property("mixin_compatibility_level").toString()
+val isAtLeast26_1 = stonecutter.eval(minecraft_version, ">=26.1")
 
 group = "org.embeddedt"
 
@@ -53,6 +54,18 @@ stonecutter {
         replace("ForgeConfigSpec", "ModConfigSpec")
         replace("MinecraftForge.EVENT_BUS", "NeoForge.EVENT_BUS")
         replace("common.MinecraftForge", "common.NeoForge")
+    }
+
+    // Classes Minecraft 26.1 renamed or moved.
+    replacements.string(isAtLeast26_1) {
+        include("**/*.java")
+        // Uses Forge's unrelated getIdentifier(), and is never compiled for 26.1.
+        exclude("org/embeddedt/modernfix/common/mixin/perf/suspend_integrated_server_during_load/ClientPacketListenerMixin.java")
+        replace("ResourceLocation", "Identifier")
+        replace("GuiGraphics", "GuiGraphicsExtractor")
+        replace("net.minecraft.Util;", "net.minecraft.util.Util;")
+        replace("net/minecraft/Util;", "net/minecraft/util/Util;")
+        replace("Minecraft.getInstance().tell(", "Minecraft.getInstance().schedule(")
     }
 
     // registry_event_progress can only show progress on NeoForge; on Forge it also keeps the window responsive.
@@ -174,6 +187,79 @@ stonecutter {
         "org/embeddedt/modernfix/util/LRUMap.java",
         "META-INF/neoforge.mods.toml"
     )
+    files.disable(
+        isAtLeast26_1,
+        "org/embeddedt/modernfix/api/helpers/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/chunk_deadlock/EntityMixin.java",
+        "org/embeddedt/modernfix/common/mixin/bugfix/ender_dragon_leak/",
+        "org/embeddedt/modernfix/common/mixin/bugfix/entity_pose_stack/PlayerRendererMixin.java",
+        "org/embeddedt/modernfix/common/mixin/core/BootstrapClientMixin.java",
+        "org/embeddedt/modernfix/common/mixin/feature/measure_time/AddReloadListenerEventWrapperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/deduplicate_wall_shapes/WallBlockMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockModelShaperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockStateBaseMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockStateModelLoaderMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ForgeHooksClientMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ItemModelMesherForgeMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ItemModelShaperMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ItemRendererMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MinecraftMixin_ModelTicking.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakerImplMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelBakeryMixin_NeoForge.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelManagerMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ctm/",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ldlib/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_ingredients/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_item_rendering/",
+        "org/embeddedt/modernfix/common/mixin/perf/faster_texture_stitching/",
+        "org/embeddedt/modernfix/common/mixin/perf/fix_loop_spin_waiting/",
+        "org/embeddedt/modernfix/common/mixin/perf/ingredient_item_deduplication/",
+        "org/embeddedt/modernfix/common/mixin/perf/model_optimizations/BooleanPropertyMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/model_optimizations/MultiVariantMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/model_optimizations/SelectorMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/model_optimizations/TransformationMatrixMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/mojang_registry_size/",
+        "org/embeddedt/modernfix/common/mixin/perf/patchouli_deduplicate_books/",
+        "org/embeddedt/modernfix/common/mixin/perf/reduce_blockstate_cache_rebuilds/",
+        "org/embeddedt/modernfix/common/mixin/perf/remove_biome_temperature_cache/",
+        "org/embeddedt/modernfix/common/mixin/perf/smart_ingredient_sync/",
+        "org/embeddedt/modernfix/common/mixin/perf/state_definition_construct/",
+        "org/embeddedt/modernfix/common/mixin/perf/suspend_integrated_server_during_load/MinecraftMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/worldgen_allocation/MaterialRuleListMixin.java",
+        "org/embeddedt/modernfix/common/mixin/safety/ItemColorsMixin.java",
+        "org/embeddedt/modernfix/common/mixin/safety/ItemPropertiesMixin.java",
+        "org/embeddedt/modernfix/core/launchplugin/",
+        "org/embeddedt/modernfix/duck/IBlockStateModelLoader.java",
+        "org/embeddedt/modernfix/duck/IExtendedModelBakery.java",
+        "org/embeddedt/modernfix/dynamicresources/",
+        "org/embeddedt/modernfix/forge/ModernFixConfig.java",
+        "org/embeddedt/modernfix/forge/classloading/",
+        "org/embeddedt/modernfix/forge/dynresources/",
+        "org/embeddedt/modernfix/forge/init/ModernFixClientForge.java",
+        "org/embeddedt/modernfix/forge/packet/SmartIngredientSyncPayload.java",
+        "org/embeddedt/modernfix/forge/recipe/IngredientValueDeduplicator.java",
+        "org/embeddedt/modernfix/render/SimpleItemModelView.java",
+        "org/embeddedt/modernfix/util/ItemMesherMap.java"
+    )
+    files.disable(
+        !isAtLeast26_1,
+        "org/embeddedt/modernfix/common/mixin/bugfix/entity_pose_stack/AvatarRendererMixin.java",
+        "org/embeddedt/modernfix/common/mixin/feature/registry_event_progress/BlockCallbacksMixin.java",
+        "org/embeddedt/modernfix/common/mixin/perf/deduplicate_wall_shapes/WallBlockMixin_26_1.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/BlockStateDefinitionsAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/IdMapperAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinBlockState.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinBlockStateModelLoader.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinClientHooks.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinClientItemInfoLoader.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinClientNeoForgeMod.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinModelBakery.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/MixinModelManager.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelDiscoveryAccessor.java",
+        "org/embeddedt/modernfix/common/mixin/perf/dynamic_resources/ModelManagerAccessor.java",
+        "org/embeddedt/modernfix/dynresources/",
+        "org/embeddedt/modernfix/forge/init/ModernFixClientForge_26_1.java"
+    )
 }
 
 val modDev: ModDevExtension = if (isForge) {
@@ -197,7 +283,7 @@ val modDev: ModDevExtension = if (isForge) {
 modDev.apply {
     findProperty("parchment_version")?.let { parchmentVer ->
         parchment {
-            minecraftVersion = minecraft_version
+            minecraftVersion = findProperty("parchment_mc_version")?.toString() ?: minecraft_version
             mappingsVersion = parchmentVer.toString()
         }
     }
@@ -206,6 +292,9 @@ modDev.apply {
         // Runs Checkstyle before launching, from Gradle or the IDE (but not during IDE sync).
         configureEach {
             taskBefore(tasks.named("checkstyleMain"))
+            if (isAtLeast26_1) {
+                systemProperty("modernfix.auditMixinsAtStart", "true")
+            }
         }
         create("client") {
             client()
@@ -310,7 +399,9 @@ val embed by configurations.creating {
 dependencies {
     implementation(project(":annotations"))
     embed(project(":annotations"))
-    "additionalRuntimeClasspath"(project(":annotations"))
+    if (!isAtLeast26_1) {
+        "additionalRuntimeClasspath"(project(":annotations"))
+    }
     annotationProcessor(project(path = ":annotation-processor", configuration = "shadow"))
 
     if (isForge) {
@@ -325,12 +416,15 @@ dependencies {
     // Legacy Forge deobfuscates mod dependencies through its own configuration.
     val modCompileOnly = if (isForge) "modCompileOnly" else "compileOnly"
     val jei_version = property("jei_version").toString()
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-${loader}:${jei_version}")
+    val jei_minecraft_version = findProperty("jei_minecraft_version")?.toString() ?: minecraft_version
+    modCompileOnly("mezz.jei:jei-${jei_minecraft_version}-${loader}:${jei_version}")
     modCompileOnly("curse.maven:spark-361579:${property("spark_version")}")
     modCompileOnly("curse.maven:ctm-267602:${property("ctm_version")}")
     modCompileOnly("curse.maven:ldlib-626676:${property("ldlib_version")}")
     modCompileOnly("curse.maven:supermartijncore-454372:4455391")
-    modCompileOnly("curse.maven:patchouli-306770:6164575")
+    if (!isAtLeast26_1) {
+        modCompileOnly("curse.maven:patchouli-306770:6164575")
+    }
     modCompileOnly("curse.maven:cofhcore-69162:5374122")
     modCompileOnly("curse.maven:resourcefullib-570073:5659871")
     modCompileOnly("curse.maven:kubejs-238086:5853326")

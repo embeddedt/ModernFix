@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.common.mixin.perf.optimize_surface_rules;
+//~ if >=26.1 '.location().getNamespace()' -> '.identifier().getNamespace()' as _
 
 import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.sugar.Share;

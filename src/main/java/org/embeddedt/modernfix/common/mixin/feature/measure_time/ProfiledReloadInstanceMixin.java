@@ -39,7 +39,10 @@ public class ProfiledReloadInstanceMixin {
     @ModifyVariable(method = "finish", ordinal = 0, argsOnly = true, at = @At("HEAD"))
     private List<ProfiledReloadInstance.State> sortStates(List<ProfiledReloadInstance.State> datapoints) {
         datapoints = new ArrayList<>(datapoints);
+        //? if <26.1
         datapoints.sort(Comparator.<ProfiledReloadInstance.State>comparingLong(s -> s.preparationNanos.get() + s.reloadNanos.get()).reversed());
+        //? else
+        //datapoints.sort(Comparator.<ProfiledReloadInstance.State>comparingLong(s -> s.preparationNanos().get() + s.reloadNanos().get()).reversed());
         return datapoints;
     }
 }

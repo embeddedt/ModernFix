@@ -11,7 +11,10 @@ import oshi.SystemInfo;
 @Mixin(GLX.class)
 @ClientOnlyMixin
 public class GLXMixin {
+    //? if <26.1
     @Redirect(method = "_init", at = @At(value = "NEW", target = "oshi/SystemInfo", remap = false))
+    //? else
+    //@Redirect(method = "_getCpuInfo", at = @At(value = "NEW", target = "oshi/SystemInfo", remap = false))
     private static SystemInfo useSharedSystemInfo() {
         return SharedSystemInfo.get();
     }

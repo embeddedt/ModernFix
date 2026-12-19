@@ -1,3 +1,4 @@
+//~ if >=26.1 'FMLEnvironment.dist ' -> 'FMLEnvironment.getDist() ', 'FMLLoader.isProduction()' -> 'FMLLoader.getCurrent().isProduction()', 'new ModernFixClientForge(' -> 'new ModernFixClientForge_26_1(' as _
 //? if forge {
 package org.embeddedt.modernfix.forge.init;
 
@@ -162,6 +163,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.*;
 import net.minecraftforge.fml.common.Mod;
+//? if <26.1
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -177,8 +179,10 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.duck.suspend_integrated_server_during_load.IDeferrableIntegratedServer;
+//? if <26.1
 import org.embeddedt.modernfix.forge.ModernFixConfig;
 import org.embeddedt.modernfix.forge.packet.ClientLoadFinishedPayload;
+//? if <26.1
 import org.embeddedt.modernfix.forge.packet.SmartIngredientSyncPayload;
 
 import java.util.List;
@@ -199,6 +203,7 @@ public class ModernFixForge {
         if(FMLEnvironment.dist == Dist.CLIENT) {
             MinecraftForge.EVENT_BUS.register(new ModernFixClientForge(modContainer, modBus));
         }
+        //? if <26.1
         modContainer.registerConfig(ModConfig.Type.COMMON, ModernFixConfig.COMMON_CONFIG);
     }
 
@@ -237,6 +242,7 @@ public class ModernFixForge {
 
     private void registerNetworkChannel(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1").executesOn(HandlerThread.MAIN).optional();
+        //? if <26.1 {
         if (ModernFixMixinPlugin.instance.isOptionEnabled("perf.smart_ingredient_sync.Channel")) {
             registrar.playToClient(
                     SmartIngredientSyncPayload.TYPE,
@@ -244,6 +250,7 @@ public class ModernFixForge {
                     (payload, ctx) -> {}
             );
         }
+        //?}
         registrar.playToClient(
                 ClientLoadFinishedPayload.TYPE,
                 ClientLoadFinishedPayload.STREAM_CODEC,

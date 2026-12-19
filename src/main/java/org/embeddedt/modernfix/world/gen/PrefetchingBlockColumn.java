@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.world.gen;
+//~ if >=26.1 'getMinBuildHeight()' -> 'getMinY()', 'chunk.getPos().x,' -> 'chunk.getPos().x(),', 'chunk.getPos().z,' -> 'chunk.getPos().z(),' as _
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;

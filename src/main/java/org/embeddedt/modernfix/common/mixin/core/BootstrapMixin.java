@@ -1,7 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.core;
 
 import net.minecraft.server.Bootstrap;
-import org.embeddedt.modernfix.forge.classloading.ManifestCompactor;
 import org.slf4j.Logger;
 import org.embeddedt.modernfix.util.TimeFormatter;
 import org.spongepowered.asm.mixin.Final;
@@ -16,6 +15,10 @@ import java.lang.management.ManagementFactory;
 import net.minecraftforge.network.NetworkConstants;
 import org.embeddedt.modernfix.forge.load.ModWorkManagerQueue;
 //?}
+//? if <26.1
+import org.embeddedt.modernfix.forge.classloading.ManifestCompactor;
+//? if >=26.1
+//import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 
 @Mixin(Bootstrap.class)
 public class BootstrapMixin {
@@ -29,7 +32,13 @@ public class BootstrapMixin {
             LOGGER.info("ModernFix reached bootstrap stage ({} after launch)", TimeFormatter.formatNanos(ManagementFactory.getRuntimeMXBean().getUptime() * 1000L * 1000L));
             //? if forge
             ModWorkManagerQueue.replace();
+            //? if <26.1 {
             ManifestCompactor.compactManifests();
+            //?} else {
+            /*if (Boolean.getBoolean("modernfix.auditMixinsAtStart")) {
+                ModernFixMixinPlugin.auditMixins();
+            }
+            *///?}
         }
     }
 

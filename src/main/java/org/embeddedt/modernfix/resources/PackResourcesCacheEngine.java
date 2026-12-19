@@ -1,6 +1,7 @@
 package org.embeddedt.modernfix.resources;
 
-//~ if neoforge 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if neoforge && <26.1 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if >=26.1 'new ResourceLocation(' -> 'Identifier.fromNamespaceAndPath(' as _
 import com.google.common.base.Joiner;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ImmutableList;

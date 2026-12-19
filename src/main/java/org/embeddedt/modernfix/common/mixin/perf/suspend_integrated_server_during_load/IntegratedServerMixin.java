@@ -9,7 +9,6 @@ import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.Services;
 import net.minecraft.server.WorldStem;
-import net.minecraft.server.level.progress.ChunkProgressListenerFactory;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
@@ -23,6 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.net.Proxy;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
+//? if <26.1
+import net.minecraft.server.level.progress.ChunkProgressListenerFactory;
+//? if >=26.1 {
+/*import java.util.Optional;
+import net.minecraft.server.level.progress.LevelLoadListener;
+import net.minecraft.world.level.gamerules.GameRules;
+*///?}
 
 @Mixin(IntegratedServer.class)
 @ClientOnlyMixin
@@ -33,9 +39,15 @@ public abstract class IntegratedServerMixin extends MinecraftServer implements I
     private int mfix$numTickServerCalls = 0;
     private final AtomicBoolean mfix$hasPrimaryClientJoined = new AtomicBoolean(false);
 
+    //? if <26.1 {
     public IntegratedServerMixin(Thread serverThread, LevelStorageSource.LevelStorageAccess storageSource, PackRepository packRepository, WorldStem worldStem, Proxy proxy, DataFixer fixerUpper, Services services, ChunkProgressListenerFactory progressListenerFactory) {
         super(serverThread, storageSource, packRepository, worldStem, proxy, fixerUpper, services, progressListenerFactory);
     }
+    //?} else {
+    /*public IntegratedServerMixin(Thread serverThread, LevelStorageSource.LevelStorageAccess storageSource, PackRepository packRepository, WorldStem worldStem, Optional<GameRules> gameRules, Proxy proxy, DataFixer fixerUpper, Services services, LevelLoadListener levelLoadListener, boolean propagatesCrashes) {
+        super(serverThread, storageSource, packRepository, worldStem, gameRules, proxy, fixerUpper, services, levelLoadListener, propagatesCrashes);
+    }
+    *///?}
 
     /**
      * @author embeddedt

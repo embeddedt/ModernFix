@@ -46,7 +46,10 @@ public class ChunkBiomeLookup implements Function<BlockPos, Holder<Biome>> {
     public void prepare(BiomeManager.NoiseBiomeSource source, long biomeZoomSeed, ChunkAccess chunk, BiomeManager fallback) {
         int chunkMinX = chunk.getPos().getMinBlockX();
         int chunkMinZ = chunk.getPos().getMinBlockZ();
+        //? if <26.1
         int minBuildHeight = chunk.getMinBuildHeight();
+        //? else
+        //int minBuildHeight = chunk.getMinY();
         int maxBuildHeight = minBuildHeight + chunk.getHeight(); // exclusive
 
         // BiomeManager.getBiome subtracts a 2-block offset before converting to quart coords,

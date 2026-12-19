@@ -1,6 +1,7 @@
 package org.embeddedt.modernfix.duck.suspend_integrated_server_during_load;
 
-//~ if neoforge 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if neoforge && <26.1 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
+//~ if >=26.1 'new ResourceLocation(' -> 'Identifier.fromNamespaceAndPath(' as _
 import net.minecraft.resources.ResourceLocation;
 import org.embeddedt.modernfix.ModernFix;
 

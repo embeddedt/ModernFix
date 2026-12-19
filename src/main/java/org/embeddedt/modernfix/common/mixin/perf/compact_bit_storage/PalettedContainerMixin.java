@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
+//? if >=26.1
+//import net.minecraft.world.level.chunk.PaletteResize;
 
 @Mixin(PalettedContainer.class)
 public abstract class PalettedContainerMixin<T> {
@@ -40,7 +42,10 @@ public abstract class PalettedContainerMixin<T> {
                 return;
             }
             this.data = this.createOrReuseData(null, 0);
+            //? if <26.1
             this.data.palette().idFor(value);
+            //? else
+            //this.data.palette().idFor(value, (PaletteResize<T>)this);
         }
     }
 }

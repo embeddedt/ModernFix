@@ -1,8 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.compact_mojang_registries;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.datafix.fixes.BlockStateData;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,14 +8,18 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
+//? if <26.1 {
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import java.util.Map;
+import net.minecraft.nbt.CompoundTag;
+//?}
 
 @Mixin(value = BlockStateData.class, priority = 2000)
 public class BlockStateDataMixin {
     @Unique
     private static ObjectOpenHashSet<Tag> TAG_INTERNER;
 
+    //? if <26.1 {
     /**
      * @author embeddedt
      * @reason Reduce memory use of these constant CompoundTags via aggressive interning.
@@ -39,6 +41,7 @@ public class BlockStateDataMixin {
         }
         return new CompoundTag(Map.ofEntries(entries));
     }
+    //?}
 
     @Inject(method = "<clinit>", at = @At("RETURN"))
     private static void clearInterner(CallbackInfo ci) {

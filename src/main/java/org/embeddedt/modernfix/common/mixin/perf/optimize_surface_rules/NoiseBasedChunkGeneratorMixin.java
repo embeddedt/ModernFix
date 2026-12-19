@@ -39,6 +39,7 @@ public class NoiseBasedChunkGeneratorMixin {
 
     private static Set<ResourceKey<Biome>> mfix$obtainBiomes(WorldGenRegion region, ChunkPos center, int chunkRadius) {
         Set<ResourceKey<Biome>> chunkBiomes = new ReferenceOpenHashSet<>();
+        //? if <26.1 {
         for (int z = center.z - chunkRadius; z <= center.z + chunkRadius; z++) {
             for (int x = center.x - chunkRadius; x <= center.x + chunkRadius; x++) {
                 var chunk = region.getChunk(x, z);
@@ -47,6 +48,16 @@ public class NoiseBasedChunkGeneratorMixin {
                 }
             }
         }
+        //?} else {
+        /*for (int z = center.z() - chunkRadius; z <= center.z() + chunkRadius; z++) {
+            for (int x = center.x() - chunkRadius; x <= center.x() + chunkRadius; x++) {
+                var chunk = region.getChunk(x, z);
+                for (var section : chunk.getSections()) {
+                    mfix$accumulate(chunkBiomes, section);
+                }
+            }
+        }
+        *///?}
         return chunkBiomes;
     }
 

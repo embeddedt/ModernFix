@@ -1,4 +1,5 @@
 package org.embeddedt.modernfix.common.mixin.perf.cache_strongholds;
+//~ if >=26.1 'LocalRef<ExecutorService>' -> 'LocalRef<TracingExecutor>' as _
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -35,6 +36,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+//? if >=26.1
+//import net.minecraft.TracingExecutor;
 
 @Mixin(ChunkGeneratorStructureState.class)
 public class ChunkGeneratorMixin implements IChunkGenerator {
@@ -84,7 +87,10 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
 
         var server = this.mfix$server;
         ExecutorService strongholdPool = Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors() - 2));
+        //? if <26.1
         threadPoolRef.set(strongholdPool);
+        //? else
+        //threadPoolRef.set(new TracingExecutor(strongholdPool));
         try {
             return original.call(structureSet, placement).thenApplyAsync(positions -> {
                 // Skip write if server exited before we finished
@@ -104,12 +110,21 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
      * CPU time on the main worker pool and prevent higher priority work from progressing. To fix this we use a
      * dedicated pool.
      */
+    //? if <26.1 {
     @Redirect(method = "generateRingPositions", at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;backgroundExecutor()Ljava/util/concurrent/ExecutorService;"))
     private ExecutorService useDedicatedService(@Share("threadPool") LocalRef<ExecutorService> threadPoolRef) {
         // No dedicated pool is created when the uncached fallback path is taken
         ExecutorService pool = threadPoolRef.get();
         return pool != null ? pool : Util.backgroundExecutor();
     }
+    //?} else {
+    /*@Redirect(method = "generateRingPositions", at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;backgroundExecutor()Lnet/minecraft/TracingExecutor;"))
+    private TracingExecutor useDedicatedService(@Share("threadPool") LocalRef<ExecutorService> threadPoolRef) {
+        // No dedicated pool is created when the uncached fallback path is taken
+        TracingExecutor pool = threadPoolRef.get();
+        return pool != null ? pool : Util.backgroundExecutor();
+    }
+    *///?}
 
     private String mfix$makeCacheKey(ConcentricRingsStructurePlacement placement) {
         RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, this.mfix$server.registryAccess());
@@ -170,6 +185,7 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
             //? else
             //CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
             Map<String, List<ChunkPos>> result = new HashMap<>();
+            //? if <26.1 {
             for (String key : root.getAllKeys()) {
                 if (root.contains(key, Tag.TAG_INT_ARRAY)) {
                     int[] data = root.getIntArray(key);
@@ -182,6 +198,19 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
                     }
                 }
             }
+            //?} else {
+            /*for (String key : root.keySet()) {
+                root.getIntArray(key).ifPresent(data -> {
+                    if (data.length >= 2 && data.length % 2 == 0) {
+                        List<ChunkPos> positions = new ArrayList<>(data.length / 2);
+                        for (int i = 0; i < data.length; i += 2) {
+                            positions.add(new ChunkPos(data[i], data[i + 1]));
+                        }
+                        result.put(key, positions);
+                    }
+                });
+            }
+            *///?}
             return result;
         } catch (Exception e) {
             ModernFix.LOGGER.warn("Failed to read stronghold cache, will recompute", e);
@@ -196,8 +225,13 @@ public class ChunkGeneratorMixin implements IChunkGenerator {
             int[] data = new int[positions.size() * 2];
             for (int i = 0; i < positions.size(); i++) {
                 ChunkPos pos = positions.get(i);
+                //? if <26.1 {
                 data[i * 2] = pos.x;
                 data[i * 2 + 1] = pos.z;
+                //?} else {
+                /*data[i * 2] = pos.x();
+                data[i * 2 + 1] = pos.z();
+                *///?}
             }
             root.putIntArray(entry.getKey(), data);
         }

@@ -1,11 +1,13 @@
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
+//~ if neoforge 'ForgeItemModelShaper' -> 'RegistryAwareItemModelShaper', 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.client.model.ForgeItemModelShaper;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.embeddedt.modernfix.dynamicresources.DynamicModelCache;
 import org.embeddedt.modernfix.dynamicresources.ModelLocationCache;
@@ -19,40 +21,31 @@ import java.util.HashMap;
 import java.util.Map;
 //? if forge {
 import net.minecraft.core.Holder;
-import net.minecraftforge.client.model.ForgeItemModelShaper;
 import net.minecraftforge.registries.ForgeRegistries;
 //?}
-//? if neoforge
-//import net.minecraftforge.client.model.RegistryAwareItemModelShaper;
 
-//? if forge {
 @Mixin(ForgeItemModelShaper.class)
 @ClientOnlyMixin
 public abstract class ItemModelMesherForgeMixin extends ItemModelShaper {
+    //? if forge {
     @Shadow(remap = false) @Final @Mutable private Map<Holder.Reference<Item>, ModelResourceLocation> locations;
 
     private Map<Holder.Reference<Item>, ModelResourceLocation> overrideLocations;
 
     private final DynamicModelCache<Holder.Reference<Item>> mfix$modelCache = new DynamicModelCache<>(k -> this.mfix$getModelSlow((Holder.Reference<Item>)k), true);
-//?} else {
-/*@Mixin(RegistryAwareItemModelShaper.class)
-@ClientOnlyMixin
-public abstract class ItemModelMesherForgeMixin extends ItemModelShaper {
-    @Shadow(remap = false) @Final @Mutable private Map<Item, ModelResourceLocation> locations;
+    //?} else {
+    /*@Shadow(remap = false) @Final @Mutable private Map<Item, ModelResourceLocation> locations;
 
     private Map<Item, ModelResourceLocation> overrideLocations;
 
     private final DynamicModelCache<Item> mfix$modelCache = new DynamicModelCache<>(k -> this.mfix$getModelSlow((Item)k), true);
-*///?}
+    *///?}
 
     public ItemModelMesherForgeMixin(ModelManager arg) {
         super(arg);
     }
 
-    //? if forge
     private static final ModelResourceLocation SENTINEL = new ModelResourceLocation(new ResourceLocation("modernfix", "sentinel"), "sentinel");
-    //? else
-    //private static final ModelResourceLocation SENTINEL = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath("modernfix", "sentinel"), "sentinel");
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void replaceLocationMap(CallbackInfo ci) {

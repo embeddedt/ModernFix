@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.faster_ingredients;
 
+//~ if neoforge 'tagValue.tag' -> 'tagValue.tag()' as _
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntComparators;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -80,10 +81,7 @@ public abstract class IngredientMixin implements ExtendedIngredient {
     @Inject(method = "test(Lnet/minecraft/world/item/ItemStack;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/crafting/Ingredient;getItems()[Lnet/minecraft/world/item/ItemStack;"), cancellable = true)
     private void modernfix$fasterTagIngredientTest(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (this.isVanilla() && this.values.length == 1 && this.values[0] instanceof Ingredient.TagValue tagValue && mfix$areTagsAvailable()) {
-            //? if forge
             cir.setReturnValue(stack.getItemHolder().is(tagValue.tag));
-            //? else
-            //cir.setReturnValue(stack.getItemHolder().is(tagValue.tag()));
         }
     }
 
@@ -91,6 +89,7 @@ public abstract class IngredientMixin implements ExtendedIngredient {
     @Override
     public boolean mfix$hasNoElements() {
         return !this.containsItems();
+    }
     //?} else {
     /*/^*
      * @author embeddedt
@@ -101,8 +100,8 @@ public abstract class IngredientMixin implements ExtendedIngredient {
         if (this.isVanilla()) {
             cir.setReturnValue(!this.containsItems());
         }
-    *///?}
     }
+    *///?}
 
     @Unique
     private boolean isEmptyTagStack(ItemStack item) {
@@ -115,10 +114,7 @@ public abstract class IngredientMixin implements ExtendedIngredient {
             if (value instanceof Ingredient.ItemValue) {
                 return true;
             } else if (value instanceof Ingredient.TagValue tagValue && mfix$areTagsAvailable()) {
-                //? if forge
                 var holderSetOpt = BuiltInRegistries.ITEM.getTag(tagValue.tag);
-                //? else
-                //var holderSetOpt = BuiltInRegistries.ITEM.getTag(tagValue.tag());
                 if (holderSetOpt.isPresent() && holderSetOpt.get().size() > 0) {
                     return true;
                 }
@@ -142,10 +138,7 @@ public abstract class IngredientMixin implements ExtendedIngredient {
     @Inject(method = "getStackingIds", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/crafting/Ingredient;getItems()[Lnet/minecraft/world/item/ItemStack;"), cancellable = true)
     private void modernfix$fasterTagIngredientStacking(CallbackInfoReturnable<IntList> cir) {
         if (this.isVanilla() && this.values.length == 1 && this.values[0] instanceof Ingredient.TagValue tagValue && mfix$areTagsAvailable()) {
-            //? if forge
             var tag = BuiltInRegistries.ITEM.getTag(tagValue.tag);
-            //? else
-            //var tag = BuiltInRegistries.ITEM.getTag(tagValue.tag());
             if (!tag.isPresent() || tag.get().size() == 0) {
                 return;
             }
@@ -191,10 +184,7 @@ public abstract class IngredientMixin implements ExtendedIngredient {
         // Fast path for case with one item
         if (this.values.length == 1) {
             if (this.values[0] instanceof Ingredient.TagValue tagValue && mfix$areTagsAvailable()) {
-                //? if forge
                 var tag = BuiltInRegistries.ITEM.getTag(tagValue.tag);
-                //? else
-                //var tag = BuiltInRegistries.ITEM.getTag(tagValue.tag());
                 if (tag.isPresent() && tag.get().size() > 0) {
                     var holderSet = tag.get();
                     ItemStack[] result = new ItemStack[holderSet.size()];
@@ -226,7 +216,5 @@ public abstract class IngredientMixin implements ExtendedIngredient {
     private void invalidateSoftReference(CallbackInfo ci) {
         mfix$clearReference();
     }
+    //?}
 }
-    //?} else {
-/*}
-    *///?}

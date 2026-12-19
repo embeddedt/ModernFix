@@ -26,11 +26,13 @@ public class SkinManagerMixin {
             .concurrencyLevel(1)
             .build();
 
-    //? if forge
+    //? if forge {
     @Redirect(method = "registerTexture(Lcom/mojang/authlib/minecraft/MinecraftProfileTexture;Lcom/mojang/authlib/minecraft/MinecraftProfileTexture$Type;Lnet/minecraft/client/resources/SkinManager$SkinTextureCallback;)Lnet/minecraft/resources/ResourceLocation;",
-    //? else
-    //@Redirect(method = { "getOrLoad", "registerTexture" },
         at = @At(value = "INVOKE", target = "Lcom/mojang/authlib/minecraft/MinecraftProfileTexture;getHash()Ljava/lang/String;", remap = false))
+    //?} else {
+    /*@Redirect(method = { "getOrLoad", "registerTexture" },
+        at = @At(value = "INVOKE", target = "Lcom/mojang/authlib/minecraft/MinecraftProfileTexture;getHash()Ljava/lang/String;", remap = false))
+    *///?}
     private String useCachedHash(MinecraftProfileTexture texture) {
         // avoid lambda allocation for common case
         String hash = mfix$hashCache.getIfPresent(texture);

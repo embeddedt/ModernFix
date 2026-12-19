@@ -148,14 +148,14 @@ public class SparkLaunchProfiler {
         @Override
         public String getName() {
             return ModernFixPlatformHooks.INSTANCE.getPlatformName();
-        //? if neoforge {
-        /*}
+        }
 
-        @Override
+        //? if neoforge {
+        /*@Override
         public String getBrand() {
             return this.getName();
-        *///?}
         }
+        *///?}
 
         @Override
         public String getVersion() {
@@ -231,14 +231,14 @@ public class SparkLaunchProfiler {
             ModernFixMixinPlugin.instance.logger.warn(s);
         }
 
-        @Override
         //? if neoforge {
-        /*public void log(Level level, String s, Throwable t) {
+        /*@Override
+        public void log(Level level, String s, Throwable t) {
             ModernFixMixinPlugin.instance.logger.warn(s, t);
         }
 
-        @Override
         *///?}
+        @Override
         public PlatformInfo getPlatformInfo() {
             return platformInfo;
         }

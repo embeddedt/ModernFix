@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.ldlib;
 
+//~ if neoforge 'WRAPPED_MODELS.getOrDefault(rl,' -> 'WRAPPED_MODELS.getOrDefault(mrl,', 'WRAPPED_MODELS.put(rl,' -> 'WRAPPED_MODELS.put(mrl,', 'new CustomBakedModelImpl(' -> 'new CustomBakedModel<>(' as _
 import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.client.ClientProxy;
 import com.lowdragmc.lowdraglib.client.model.custommodel.LDLMetadataSection;
@@ -72,16 +73,11 @@ public abstract class ClientProxyImplMixin implements ModernFixClientIntegration
             }
             Deque<ResourceLocation> dependencies = new ArrayDeque<>();
             Set<ResourceLocation> seenModels = new HashSet<>();
-            //? if forge {
+            //? if neoforge
+            //ResourceLocation rl = mrl.id();
             dependencies.push(rl);
             seenModels.add(rl);
             boolean shouldWrap = ClientProxy.WRAPPED_MODELS.getOrDefault(rl, false);
-            //?} else {
-            /*ResourceLocation rl = mrl.id();
-            dependencies.push(rl);
-            seenModels.add(rl);
-            boolean shouldWrap = ClientProxy.WRAPPED_MODELS.getOrDefault(mrl, false);
-            *///?}
             // Breadth-first loop through dependencies, exiting as soon as a CTM texture is found, and skipping duplicates/cycles
             while (!shouldWrap && !dependencies.isEmpty()) {
                 ResourceLocation dep = dependencies.pop();
@@ -112,15 +108,9 @@ public abstract class ClientProxyImplMixin implements ModernFixClientIntegration
                     LDLib.LOGGER.error("Error loading baked dependency {} for baked {}. Skipping...", dep, rl, e);
                 }
             }
-            //? if forge {
             ClientProxy.WRAPPED_MODELS.put(rl, shouldWrap);
             if (shouldWrap) {
                 return new CustomBakedModelImpl(baked);
-            //?} else {
-            /*ClientProxy.WRAPPED_MODELS.put(mrl, shouldWrap);
-            if (shouldWrap) {
-                return new CustomBakedModel<>(baked);
-            *///?}
             }
         }
         return baked;

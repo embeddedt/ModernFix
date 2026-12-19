@@ -57,14 +57,15 @@ public class ModernFixClientForge {
                 ConfigScreenHandler.ConfigScreenFactory.class,
                 () ->  new ConfigScreenHandler.ConfigScreenFactory((mc, screen) -> new ModernFixConfigScreen(screen))
         );
+    }
     //?} else {
     /*public ModernFixClientForge(ModContainer modContainer, IEventBus modBus) {
         commonMod = new ModernFixClient();
         modBus.addListener(this::keyBindRegister);
         modBus.addListener(this::onClientSetup);
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, (mc, screen) -> new ModernFixConfigScreen(screen));
-    *///?}
     }
+    *///?}
 
     private KeyMapping configKey;
 
@@ -79,23 +80,31 @@ public class ModernFixClientForge {
                 && ModList.get().isLoaded("connectedness")) {
             event.enqueueWork(() -> {
                 ModLoader.get().addWarning(new ModLoadingWarning(ModLoadingContext.get().getActiveContainer().getModInfo(), ModLoadingStage.SIDED_SETUP, "modernfix.connectedness_dynresoruces"));
+            });
+        }
         //?} else {
         /*if(false) {
             event.enqueueWork(() -> {
                 ModLoader.addLoadingIssue(ModLoadingIssue.warning("modernfix.connectedness_dynresoruces"));
-        *///?}
             });
         }
+        *///?}
     }
 
     @SubscribeEvent
-    //? if forge {
+    //? if forge
     public void onConfigKey(TickEvent.ClientTickEvent event) {
+    //? else
+    //public void onConfigKey(ClientTickEvent.Pre event) {
+        //? if forge
         if(event.phase == TickEvent.Phase.START && configKey != null && configKey.consumeClick()) {
+        //? else
+        //if(configKey != null && configKey.consumeClick()) {
             Minecraft.getInstance().setScreen(new ModernFixConfigScreen(Minecraft.getInstance().screen));
         }
     }
 
+    //? if forge {
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onClientChat(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(LiteralArgumentBuilder.<CommandSourceStack>literal("mfrc")
@@ -103,13 +112,8 @@ public class ModernFixClientForge {
                     NightConfigFixer.runReloads();
                     return 1;
                 }));
-    //?} else {
-    /*public void onConfigKey(ClientTickEvent.Pre event) {
-        if(configKey != null && configKey.consumeClick()) {
-            Minecraft.getInstance().setScreen(new ModernFixConfigScreen(Minecraft.getInstance().screen));
-        }
-    *///?}
     }
+    //?}
 
     private static final List<String> brandingList = new ArrayList<>();
 
@@ -159,12 +163,12 @@ public class ModernFixClientForge {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    //? if forge {
+    //? if forge
     public void onRenderTickEnd(TickEvent.RenderTickEvent event) {
+    //? else
+    //public void onRenderTickEnd(RenderFrameEvent.Post event) {
+        //? if forge
         if(event.phase == TickEvent.Phase.END)
-    //?} else {
-    /*public void onRenderTickEnd(RenderFrameEvent.Post event) {
-    *///?}
             commonMod.onRenderTickEnd();
     }
 

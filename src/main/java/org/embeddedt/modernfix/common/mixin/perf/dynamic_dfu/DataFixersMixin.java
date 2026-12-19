@@ -35,14 +35,15 @@ public abstract class DataFixersMixin {
         if(lazyDataFixer == null) {
             lazyDataFixer = new LazyDataFixer(() -> createFixerUpper(set));
             cir.setReturnValue(lazyDataFixer);
+        }
+    }
+}
 //?} else {
 /*public class DataFixersMixin {
     @ModifyReturnValue(method = "createFixerUpper", at = @At("RETURN"))
     private static DataFixerBuilder.Result setupMapBlasting(DataFixerBuilder.Result original) {
         DFUBlaster.blastMaps();
         return original;
-*///?}
-        }
     }
-//? if forge
 }
+*///?}

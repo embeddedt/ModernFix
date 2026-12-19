@@ -55,21 +55,23 @@ public abstract class TextureMetadataHandlerMixin implements ModernFixClientInte
     }
 
     @Override
-    //? if forge {
+    //? if forge
     public BakedModel onBakedModelLoad(ResourceLocation rl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, Function<Material, TextureAtlasSprite> textureGetter) {
+    //? else
+    //public BakedModel onBakedModelLoad(ModelResourceLocation mrl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, ModelBakery.TextureGetter getter) {
+        //? if forge
         if (rl instanceof ModelResourceLocation && !(baked instanceof AbstractCTMBakedModel) && !baked.isCustomRenderer()) {
+        //? else
+        //if (!(baked instanceof AbstractCTMBakedModel) && !baked.isCustomRenderer()) {
             Deque<ResourceLocation> dependencies = new ArrayDeque<>();
             Set<ResourceLocation> seenModels = new HashSet<>();
+            //? if forge {
             dependencies.push(rl);
             seenModels.add(rl);
-    //?} else {
-    /*public BakedModel onBakedModelLoad(ModelResourceLocation mrl, UnbakedModel rootModel, BakedModel baked, ModelState state, ModelBakery bakery, ModelBakery.TextureGetter getter) {
-        if (!(baked instanceof AbstractCTMBakedModel) && !baked.isCustomRenderer()) {
-            Deque<ResourceLocation> dependencies = new ArrayDeque<>();
-            Set<ResourceLocation> seenModels = new HashSet<>();
-            dependencies.push(mrl.id());
+            //?} else {
+            /*dependencies.push(mrl.id());
             seenModels.add(mrl.id());
-    *///?}
+            *///?}
             boolean shouldWrap = false;
             Set<Pair<String, String>> errors = new HashSet<>();
             // Breadth-first loop through dependencies, exiting as soon as a CTM texture is found, and skipping duplicates/cycles
@@ -108,17 +110,16 @@ public abstract class TextureMetadataHandlerMixin implements ModernFixClientInte
             if (shouldWrap) {
                 try {
                     baked = wrap(rootModel, baked);
-                    //? if forge {
+                    //? if forge
                     handleInit(rl, baked, bakery, textureGetter);
+                    //? else
+                    //handleInit(mrl, baked, bakery, getter);
                     dependencies.clear();
                 } catch (IOException e) {
+                    //? if forge
                     CTM.logger.error("Could not wrap model " + rl + ". Aborting...", e);
-                    //?} else {
-                    /*handleInit(mrl, baked, bakery, getter);
-                    dependencies.clear();
-                } catch (IOException e) {
-                    CTM.logger.error("Could not wrap model " + mrl + ". Aborting...", e);
-                    *///?}
+                    //? else
+                    //CTM.logger.error("Could not wrap model " + mrl + ". Aborting...", e);
                 }
             }
         }

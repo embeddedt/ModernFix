@@ -18,21 +18,22 @@ import net.minecraft.core.Registry;
 import net.minecraft.world.level.block.state.StateDefinition;
 *///?}
 
-//? if forge {
+//? if forge
 @Mixin(targets = { "net/minecraftforge/registries/GameData$BlockCallbacks" })
+//? else
+//@Mixin(targets = { "net/minecraftforge/registries/NeoForgeRegistryCallbacks$BlockCallbacks" })
 public class BlockCallbacksMixin {
+    //? if forge {
     @Redirect(method = "onBake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;initCache()V"))
     private void skipCache(BlockState instance) {
-//?} else {
-/*@Mixin(targets = { "net/minecraftforge/registries/NeoForgeRegistryCallbacks$BlockCallbacks" })
-public class BlockCallbacksMixin {
-    @Redirect(method = "onBake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/StateDefinition;getPossibleStates()Lcom/google/common/collect/ImmutableList;", ordinal = 0))
+    }
+    //?} else {
+    /*@Redirect(method = "onBake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/StateDefinition;getPossibleStates()Lcom/google/common/collect/ImmutableList;", ordinal = 0))
     private ImmutableList<BlockState> skipCache(StateDefinition<Block, BlockState> definition) {
         // prevent initCache from being called on these blockstates
         return ImmutableList.of();
-*///?}
-
     }
+    *///?}
 
     @Inject(method = "onBake", at = @At(value = "TAIL"), remap = false)
     //? if forge

@@ -275,14 +275,13 @@ public class ModernFixEarlyConfig {
             .put("mixin.feature.spark_profile_world_join", false)
             .put("mixin.feature.log_stdout_in_log_files", true)
             .put("mixin.devenv", isDevEnv)
-            //? if forge {
+            //? if forge
             .put("mixin.perf.remove_spawn_chunks", isDevEnv)
             .putConditionally(() -> !isFabric, "mixin.bugfix.fix_config_crashes", true)
+            //? if forge
             .putConditionally(() -> !isFabric, "mixin.bugfix.forge_at_inject_error", true)
-            //?} else {
-            /*.putConditionally(() -> !isFabric, "mixin.bugfix.fix_config_crashes", true)
-            .putConditionally(() -> !isFabric, "mixin.feature.registry_event_progress", true)
-            *///?}
+            //? else
+            //.putConditionally(() -> !isFabric, "mixin.feature.registry_event_progress", true)
             .build();
 
     private ModernFixEarlyConfig(File file) {

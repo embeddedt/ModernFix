@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.bugfix.world_leaks;
 
+//~ if neoforge 'clearLevel(Lnet/minecraft/client/gui/screens/Screen;)V' -> 'disconnect(Lnet/minecraft/client/gui/screens/Screen;Z)V' as _
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -24,10 +25,7 @@ public class MinecraftMixin {
     /**
      * To mitigate the effect of leaked client worlds, clear most of the data structures that waste memory.
      */
-    //? if forge
     @Inject(method = "clearLevel(Lnet/minecraft/client/gui/screens/Screen;)V", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/Minecraft;level:Lnet/minecraft/client/multiplayer/ClientLevel;"))
-    //? else
-    //@Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;Z)V", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/Minecraft;level:Lnet/minecraft/client/multiplayer/ClientLevel;"))
     private void clearLevelDataForLeaks(CallbackInfo ci) {
         if(this.level != null) {
             try {

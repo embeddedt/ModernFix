@@ -35,6 +35,8 @@ public class ConnectionMixin {
             }
         } else {
             original.call(packet, sendListener, newProtocol, currentProtocol);
+        }
+    }
     //?} else {
     /*private void modernfix$checkClientPresence(Packet<?> packet, PacketSendListener sendListener, boolean flush, Operation<Void> original) {
         if (packet instanceof ClientboundUpdateRecipesPacket && NetworkRegistry.hasChannel((Connection)(Object)this, ConnectionProtocol.PLAY, SmartIngredientSyncPayload.TYPE.id())) {
@@ -46,7 +48,7 @@ public class ConnectionMixin {
             }
         } else {
             original.call(packet, sendListener, flush);
-    *///?}
         }
     }
+    *///?}
 }

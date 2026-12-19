@@ -117,10 +117,8 @@ public class ModelBakeryHelpers {
             @Override
             public BakedModel onBakedModelLoad(ResourceLocation location, UnbakedModel baseModel, BakedModel originalModel, ModelState state, ModelBakery bakery) {
                 return consumer.apply(location, Pair.of(baseModel, originalModel));
-    //?}
             }
-        //? if forge {
         };
     }
+    //?}
 }
-        //?}

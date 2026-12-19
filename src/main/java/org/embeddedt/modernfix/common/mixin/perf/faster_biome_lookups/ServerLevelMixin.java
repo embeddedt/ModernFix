@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.faster_biome_lookups;
 
+//~ if neoforge 'chunk.ChunkStatus;' -> 'chunk.status.ChunkStatus;' as _
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerChunkCache;
@@ -7,13 +8,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-//? if neoforge
-//import net.minecraft.world.level.chunk.status.ChunkStatus;
-//? if forge
-import net.minecraft.world.level.chunk.ChunkStatus;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin implements LevelReader {

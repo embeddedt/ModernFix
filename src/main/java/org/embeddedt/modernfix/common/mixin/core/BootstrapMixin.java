@@ -38,7 +38,6 @@ public class BootstrapMixin {
     @Inject(method = "bootStrap", at = @At("RETURN"))
     private static void doClassloadHack(CallbackInfo ci) {
         NetworkConstants.init();
-    //?}
     }
-//? if forge
+    //?}
 }

@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.resources;
 
+//~ if neoforge 'new ResourceLocation(' -> 'ResourceLocation.fromNamespaceAndPath(' as _
 import com.google.common.base.Joiner;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ImmutableList;
@@ -75,10 +76,7 @@ public class PackResourcesCacheEngine {
         void outputResources(String namespace, Path baseNioPath, String path, PackResources.ResourceOutput output) {
             if (children.isEmpty()) {
                 // This is a terminal node.
-                //? if forge
                 ResourceLocation location = new ResourceLocation(namespace, path);
-                //? else
-                //ResourceLocation location = ResourceLocation.fromNamespaceAndPath(namespace, path);
                 output.accept(location, () -> Files.newInputStream(baseNioPath.resolve(path)));
             } else {
                 for (var entry : children.entrySet()) {

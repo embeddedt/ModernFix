@@ -39,9 +39,11 @@ public class IngredientValueDeduplicator {
                 hash += System.identityHashCode(stack.getComponents());
             }
             return hash;
+            *///?}
         }
 
-        private boolean areComponentsSame(ItemStack a, ItemStack b) {
+        //? if neoforge {
+        /*private boolean areComponentsSame(ItemStack a, ItemStack b) {
             // Compare using stricter logic than vanilla: require the prototype maps to be equal, and require
             // the values in the patch to also be identity-equal. This works around Neo allowing Holder.Reference objects
             // made with the server & client registries to be considered equal.
@@ -84,8 +86,8 @@ public class IngredientValueDeduplicator {
                 return false;
             }
             return a.getCount() == b.getCount();
-            *///?}
         }
+        *///?}
 
         @Override
         public boolean equals(Ingredient.ItemValue a, Ingredient.ItemValue b) {

@@ -59,15 +59,15 @@ public class FilePackResourcesMixin {
                         return null;
                     }
                     try {
-                        //? if forge {
+                        //? if forge
                         mf$packIndex = index = new ZipPackIndex(file.toPath());
+                        //? else
+                        //mf$packIndex = index = new ZipPackIndex(access.mfix$getFile().toPath());
                     } catch (IOException e) {
+                        //? if forge
                         ModernFix.LOGGER.error("Failed to build zip index for {}", file, e);
-                        //?} else {
-                        /*mf$packIndex = index = new ZipPackIndex(access.mfix$getFile().toPath());
-                    } catch (IOException e) {
-                        ModernFix.LOGGER.error("Failed to build zip index for {}", access.mfix$getFile(), e);
-                        *///?}
+                        //? else
+                        //ModernFix.LOGGER.error("Failed to build zip index for {}", access.mfix$getFile(), e);
                     }
                 }
             }

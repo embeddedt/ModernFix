@@ -1,5 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources;
 
+//~ if neoforge 'ModelBakery.LoadedJson' -> 'BlockStateModelLoader.LoadedJson' as _
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -53,16 +54,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ModelManager.class)
 @ClientOnlyMixin
-//? if forge {
+//? if forge
 public class ModelManagerMixin {
-    @Shadow private Map<ResourceLocation, BakedModel> bakedRegistry;
-//?} else {
-/*public class ModelManagerMixin implements IExtendedModelManager {
+//? else
+//public class ModelManagerMixin implements IExtendedModelManager {
     @Shadow private Map<ResourceLocation, BakedModel> bakedRegistry;
 
-    @Unique
+    //? if neoforge {
+    /*@Unique
     private Runnable tickHandler = () -> {};
-*///?}
+    *///?}
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void injectDummyBakedRegistry(CallbackInfo ci) {
@@ -82,16 +83,14 @@ public class ModelManagerMixin {
     }
 
     @Redirect(method = "reload", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/ModelManager;loadBlockStates(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;"))
-    //? if forge {
     private CompletableFuture<Map<ResourceLocation, List<ModelBakery.LoadedJson>>> deferBlockStateLoad(ResourceManager manager, Executor executor) {
         var cache = CacheUtil.<ResourceLocation, List<ModelBakery.LoadedJson>>simpleCacheForLambda(location -> loadSingleBlockState(manager, location), 100L);
+        //? if forge {
         return CompletableFuture.completedFuture(new LambdaMap<>(location -> cache.getUnchecked(location)));
-    //?} else {
-    /*private CompletableFuture<Map<ResourceLocation, List<BlockStateModelLoader.LoadedJson>>> deferBlockStateLoad(ResourceManager manager, Executor executor) {
-        var cache = CacheUtil.<ResourceLocation, List<BlockStateModelLoader.LoadedJson>>simpleCacheForLambda(location -> loadSingleBlockState(manager, location), 100L);
-        var blockStateKeys = Set.copyOf(BlockStateModelLoader.BLOCKSTATE_LISTER.listMatchingResourceStacks(manager).keySet());
+        //?} else {
+        /*var blockStateKeys = Set.copyOf(BlockStateModelLoader.BLOCKSTATE_LISTER.listMatchingResourceStacks(manager).keySet());
         return CompletableFuture.completedFuture(Maps.asMap(blockStateKeys, location -> cache.getUnchecked(location)));
-    *///?}
+        *///?}
     }
 
     @Redirect(method = "loadModels", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/StateDefinition;getPossibleStates()Lcom/google/common/collect/ImmutableList;"))
@@ -132,26 +131,18 @@ public class ModelManagerMixin {
         return model != null ? model : fallbackModel;
     }
 
-    //? if forge {
     private List<ModelBakery.LoadedJson> loadSingleBlockState(ResourceManager manager, ResourceLocation location) {
         return manager.getResourceStack(location).stream().map(resource -> {
             try (BufferedReader reader = resource.openAsReader()) {
                 return new ModelBakery.LoadedJson(resource.sourcePackId(), GsonHelper.parse(reader));
-    //?} else {
-    /*private List<BlockStateModelLoader.LoadedJson> loadSingleBlockState(ResourceManager manager, ResourceLocation location) {
-        return manager.getResourceStack(location).stream().map(resource -> {
-            try (BufferedReader reader = resource.openAsReader()) {
-                return new BlockStateModelLoader.LoadedJson(resource.sourcePackId(), GsonHelper.parse(reader));
-    *///?}
             } catch(Exception e) {
                 ModernFix.LOGGER.error("Couldn't load blockstate {} from pack {}", location, resource.sourcePackId(), e);
                 return null;
             }
         }).filter(Objects::nonNull).collect(Collectors.toList());
     }
-    //? if forge {
-}
-    //?} else {
+
+    //? if neoforge {
     /*@Inject(method = "loadModels", at = @At("RETURN"))
     private void storeTicker(ProfilerFiller profilerFiller, Map<ResourceLocation, AtlasSet.StitchResult> map, ModelBakery modelBakery, CallbackInfoReturnable<?> cir) {
         tickHandler = ((IExtendedModelBakery)modelBakery)::mfix$tick;
@@ -166,5 +157,5 @@ public class ModelManagerMixin {
     public void mfix$tick() {
         tickHandler.run();
     }
-}
     *///?}
+}

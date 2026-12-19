@@ -5,7 +5,6 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.client.event.RenderPlayerEvent;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,6 +19,15 @@ public class PlayerRendererMixin {
         PoseStack stack = ((RenderPlayerEvent)event).getPoseStack();
         int size = ((PoseStackAccessor)stack).getPoseStack().size();
         if (instance.post(event)) {
+            // Pop the stack if someone pushed it in the event
+            while (((PoseStackAccessor)stack).getPoseStack().size() > size) {
+                stack.popPose();
+            }
+            return true;
+        } else {
+            return false;
+        }
+    }
     //?} else {
     /*@Redirect(method = "render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraftforge/eventbus/api/IEventBus;post(Lnet/minecraftforge/eventbus/api/Event;)Lnet/minecraftforge/eventbus/api/Event;", ordinal = 0))
     private Event fireCheckingPoseStack(IEventBus instance, Event event) {
@@ -27,21 +35,12 @@ public class PlayerRendererMixin {
         int size = ((PoseStackAccessor)stack).getPoseStack().size();
         instance.post(event);
         if (((RenderPlayerEvent.Pre)event).isCanceled()) {
-    *///?}
             // Pop the stack if someone pushed it in the event
             while (((PoseStackAccessor)stack).getPoseStack().size() > size) {
                 stack.popPose();
             }
-            //? if forge {
-            return true;
-        } else {
-            return false;
         }
-    }
-}
-            //?} else {
-        /*}
         return event;
     }
+    *///?}
 }
-            *///?}

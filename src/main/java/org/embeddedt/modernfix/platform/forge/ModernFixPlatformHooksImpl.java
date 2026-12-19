@@ -112,11 +112,12 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
     //? if forge {
     public void sendPacket(ServerPlayer player, Object packet) {
         PacketHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
     //?} else {
     /*public void sendPacket(ServerPlayer player, CustomPacketPayload packet) {
         PacketDistributor.sendToPlayer(player, packet);
-    *///?}
     }
+    *///?}
 
     public void injectPlatformSpecificHacks() {
         //? if forge {

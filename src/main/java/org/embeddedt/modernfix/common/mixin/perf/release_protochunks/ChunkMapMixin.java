@@ -79,13 +79,11 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
                 continue;
             }
 
-            //? if forge {
-            if (!holder.getChunkToSave().isDone() // chunkToSave dependencies have not completed
-                || ((IClearableChunkHolder)holder).mfix$getGenerationRefCount().get() != 0 // chunk is still being referenced by another chunk for generation
-            //?} else {
-            /*if (!holder.isReadyForSaving() // saveSync dependencies have not completed or chunk is still being referenced by another chunk for generation
-            *///?}
-            ) {
+            // Skip chunks whose save dependencies have not completed, or that another chunk still references for generation
+            //? if forge
+            if (!holder.getChunkToSave().isDone() || ((IClearableChunkHolder)holder).mfix$getGenerationRefCount().get() != 0) {
+            //? else
+            //if (!holder.isReadyForSaving()) {
                 // Not safe to suspend yet, reset timer
                 entry.setValue(mfix$dropTickCounter);
                 continue;
@@ -114,9 +112,9 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
 
             suspended++;
         }
-    //? if forge {
     }
 
+    //? if forge {
     /**
      * @author embeddedt
      * @reason increment the generation ref count on all neighboring chunk holders within the range when a generation
@@ -157,8 +155,8 @@ public abstract class ChunkMapMixin implements ISuspendedHolderTrackingChunkMap 
                 }
             }
         }, this.mainThreadExecutor);
-    //?}
     }
+    //?}
 
     @Override
     public void mfix$markForSuspensionCheck(ChunkPos pos) {

@@ -47,6 +47,8 @@ public abstract class MinecraftServerMixin extends BlockableEventLoop<Runnable> 
             LockSupport.parkNanos("waiting for tasks", (this.nextTickTime * 1000000L) - Util.getNanos());
         } else {
             super.waitForTasks();
+        }
+    }
     //?} else {
     /*@WrapOperation(method = "waitForTasks", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/thread/ReentrantBlockableEventLoop;waitForTasks()V"))
     private void waitLongerForTasks(MinecraftServer instance, Operation<Void> original) {
@@ -54,7 +56,7 @@ public abstract class MinecraftServerMixin extends BlockableEventLoop<Runnable> 
             LockSupport.parkNanos("waiting for tasks", this.nextTickTimeNanos - Util.getNanos());
         } else {
             original.call(instance);
-    *///?}
         }
     }
+    *///?}
 }

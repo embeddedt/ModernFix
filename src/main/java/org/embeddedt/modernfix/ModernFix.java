@@ -13,7 +13,6 @@ import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.platform.ModernFixPlatformHooks;
 import org.embeddedt.modernfix.resources.ReloadExecutor;
 import org.embeddedt.modernfix.util.ClassInfoManager;
-import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.lang.management.ManagementFactory;
 import java.util.concurrent.ExecutorService;
@@ -50,7 +49,7 @@ public class ModernFix {
     public static void runAuditIfRequested() {
         boolean auditAndExit = Boolean.getBoolean("modernfix.auditAndExit");
         if (auditAndExit || Boolean.getBoolean("modernfix.auditMixinsAtStart")) {
-            MixinEnvironment.getCurrentEnvironment().audit();
+            ModernFixMixinPlugin.auditMixins();
             if (auditAndExit) {
                 // Prevents Crash Assistant from treating mixin audit as a crash
                 Minecraft.getInstance().stop();

@@ -14,6 +14,7 @@ import org.embeddedt.modernfix.world.ThreadDumper;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.*;
+import org.spongepowered.asm.mixin.MixinEnvironment;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
@@ -148,6 +149,22 @@ public class ModernFixMixinPlugin implements IMixinConfigPlugin {
         }
         this.logger.debug("Applying mixin {}", mixin);
         return true;
+    }
+
+    /**
+     * Applies every mixin now. With {@code -Dmodernfix.auditAndExit}, a failure exits with status 1 instead of
+     * crashing into the loader's error screen, which waits for someone to close it.
+     */
+    public static void auditMixins() {
+        try {
+            MixinEnvironment.getCurrentEnvironment().audit();
+        } catch (Throwable t) {
+            if (!Boolean.getBoolean("modernfix.auditAndExit")) {
+                throw t;
+            }
+            instance.logger.fatal("Mixin audit failed", t);
+            System.exit(1);
+        }
     }
 
     public boolean isOptionEnabled(String mixin) {

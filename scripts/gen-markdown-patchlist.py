@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-import argparse, json, os, subprocess, sys
+import argparse, json, os, sys
 # to import other scripts in same folder
 sys.path.append(os.path.dirname(os.path.realpath(__file__)))
 
@@ -9,12 +9,11 @@ from modernfixlib import get_valid_mixin_options
 
 parser = argparse.ArgumentParser(description='Generate ModernFix patch summary Markdown file.')
 parser.add_argument('-p', '--langpath', default='src/main/resources/assets/modernfix/lang/en_us.json')
+parser.add_argument('-n', '--name', required=True, help='Minecraft version the active sources are for, used as the page name')
 
 args = parser.parse_args()
 
-branch_name = subprocess.check_output(['git', 'branch', '--show-current']).decode("utf-8").strip()
-
-with open('doc/generated/' + branch_name + '-Summary-of-Patches.md', 'w') as output_file:
+with open('doc/generated/' + args.name + '-Summary-of-Patches.md', 'w') as output_file:
     all_current_mixin_options = get_valid_mixin_options()
     options_missing_descriptions = set()
     with redirect_stdout(output_file):

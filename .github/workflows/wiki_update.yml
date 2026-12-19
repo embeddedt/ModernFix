@@ -3,8 +3,7 @@ name: Update wiki using WikiGen
 on:
   push:
     branches:
-      # any version branch (e.g. 1.20, 1.21.1, 26.1); keep in sync with scripts/branchlist.sh
-      - '[0-9].**'
+      - stonecutter
 
 jobs:
   wikigen:
@@ -15,12 +14,23 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Generate Markdown Patch-List
-        run: python3 scripts/gen-markdown-patchlist.py
-      - name: Very legitimate hack for wiki push race condition
-        run: sleep $((1 + (RANDOM % 30)))
-        shell: bash
-      - name: Upload generated file to wiki
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 25
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      # Each version's sources only exist while it is the active Stonecutter version.
+      - name: Generate Markdown Patch-Lists
+        run: |
+          for version in $(ls versions); do
+            ./gradlew "Set active project to $version" -q
+            python3 scripts/gen-markdown-patchlist.py --name "$version"
+          done
+      - name: Upload generated files to wiki
         uses: SwiftDocOrg/github-wiki-publish-action@v1
         with:
           path: "doc/generated"

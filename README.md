@@ -9,7 +9,7 @@ is directly derived from Sodium and used under the terms of the LGPL-3.0 license
 - 1.16.5: https://nightly.link/embeddedt/ModernFix/workflows/gradle/1.16/Package.zip
 - 1.18.2: https://nightly.link/embeddedt/ModernFix/workflows/gradle/1.18/Package.zip
 - 1.19.2: https://nightly.link/embeddedt/ModernFix/workflows/gradle/1.19.2/Package.zip
-- 1.20.1: https://nightly.link/embeddedt/ModernFix/workflows/gradle/1.20/Package.zip
+- 1.20.1, 1.21.1 and 26.1.2: https://nightly.link/embeddedt/ModernFix/workflows/gradle/stonecutter/Package.zip
 - 1.20.2: https://nightly.link/embeddedt/ModernFix/workflows/gradle/1.20.2/Package.zip
 
 ------------

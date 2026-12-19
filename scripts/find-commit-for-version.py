@@ -14,7 +14,9 @@ Where:
     - releaseLine = content of release_line.txt (e.g. "5.27")
     - patch = number of first-parent commits from the last commit that touched
               release_line.txt to HEAD
-    - minecraftVersion = the minecraft_version property from gradle.properties
+    - minecraftVersion = the Stonecutter version the jar was built for (one of the
+                         versions in settings.gradle.kts); older single-version
+                         branches used minecraft_version from gradle.properties
 
 This script reverses that mapping to find the exact commit.
 """
@@ -78,9 +80,10 @@ def parse_version(version_str: str) -> dict:
 
 def find_refs_for_mc_version(mc_version: str) -> list[str]:
     """
-    Find local and remote-tracking refs whose gradle.properties contains
-    minecraft_version=<mc_version>. Remote refs are returned as-is
-    (e.g. 'origin/1.20').
+    Find local and remote-tracking refs that build <mc_version>: either a
+    Stonecutter branch listing it in settings.gradle.kts, or an older
+    single-version branch whose gradle.properties has minecraft_version=<mc_version>.
+    Remote refs are returned as-is (e.g. 'origin/1.20').
     """
     candidates = []
     # Local branches then remote-tracking branches
@@ -92,9 +95,13 @@ def find_refs_for_mc_version(mc_version: str) -> list[str]:
             continue
         seen.add(ref)
         props = git("show", f"{ref}:gradle.properties")
+        settings = git("show", f"{ref}:settings.gradle.kts")
         if props and re.search(
             rf"^minecraft_version\s*=\s*{re.escape(mc_version)}\s*$",
             props, re.MULTILINE,
+        ) or settings and re.search(
+            rf"versions\([^)]*\"{re.escape(mc_version)}\"",
+            settings,
         ):
             candidates.append(ref)
     return candidates

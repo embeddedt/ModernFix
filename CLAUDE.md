@@ -1,9 +1,21 @@
-This is the canonical source repository for the ModernFix project. `gradle.properties` contains info on the target MC version, modloader, etc.
+This is the canonical source repository for the ModernFix project. One source tree builds every supported Minecraft version with Stonecutter: `settings.gradle.kts` lists the versions, and `versions/<version>/gradle.properties` holds each version's loader and dependency versions.
 
-Releases are not tagged: every commit pushed to a main version branch (e.g. `1.20`) is a release.
+Releases are not tagged: every commit pushed to the `stonecutter` branch is a release of every version.
 The version is `<release_line.txt>.<first-parent commits since release_line.txt last changed>`. Leave `release_line.txt` alone unless a commit adds a non-bugfix change (e.g. a feature) that isn't gated behind a stability level; then bump its minor version, so that commit becomes `.0`.
 
 The only supported loader is Forge on 1.20.1 and NeoForge on newer versions, so option descriptions don't need loader prefixes like "(Forge)".
+
+## Stonecutter
+
+- `src/` is written for the active version, 1.20.1 (Forge); code for other versions sits in commented-out branches. Commit with 1.20.1 active (`./gradlew "Reset active project"`).
+- Choose the lightest way to express a version difference, in this order:
+  1. Renames shared by many files (Forge to NeoForge packages, Minecraft renames in 26.1) are global replacements in `build.gradle.kts`.
+  2. A rename confined to one file is a local replacement after the package line (`//~ if >=26.1 'old' -> 'new' as _`).
+  3. Otherwise use a `//? if` conditional around whole statements, methods or annotations, never part of one. Use the `forge`/`neoforge` constants for loader differences and version predicates (`<26.1`) for Minecraft changes.
+  4. A file rewritten for one version is split into `<Class>_NeoForge` or `<Class>_26_1`, and each copy is added to the right `files.disable` list in `build.gradle.kts`. Files that exist in only some versions go in those lists too.
+- Replacements must be reversible: the replacement text must not already occur in the files they apply to, or switching the active version back corrupts them.
+- Unused imports fail the build in every version, so an import needed by only some versions goes in a conditional group after the shared imports.
+- `./gradlew build` builds and checks all versions; run it before pushing.
 
 ## Patterns
 

@@ -7,7 +7,8 @@ on:
 
 jobs:
   wikigen:
-    if: github.repository_owner == 'embeddedt'
+    # Paused with releases, so the wiki doesn't describe unreleased options.
+    if: github.repository_owner == 'embeddedt' && vars.PAUSE_RELEASES != 'true'
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout Repository

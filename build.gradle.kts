@@ -5,6 +5,7 @@ import net.neoforged.moddevgradle.legacyforge.dsl.MixinExtension
 
 plugins {
     `java-library`
+    checkstyle
     id("net.neoforged.moddev") version("2.0.148") apply false
     id("net.neoforged.moddev.legacyforge") version("2.0.148") apply false
     id("me.modmuss50.mod-publish-plugin") version("2.1.1")
@@ -202,6 +203,10 @@ modDev.apply {
     }
 
     runs {
+        // Runs Checkstyle before launching, from Gradle or the IDE (but not during IDE sync).
+        configureEach {
+            taskBefore(tasks.named("checkstyleMain"))
+        }
         create("client") {
             client()
         }
@@ -243,6 +248,22 @@ tasks.named<Jar>("jar") {
         "Implementation-Title" to rootProject.name,
         "Implementation-Version" to version
     ))
+}
+
+checkstyle {
+    toolVersion = "14.5.0"
+    configFile = rootProject.file("config/checkstyle/checkstyle.xml")
+    maxWarnings = 0
+}
+
+tasks.named<Checkstyle>("checkstyleMain") {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.named("jar") {
+    dependsOn("checkstyleMain")
 }
 
 java {

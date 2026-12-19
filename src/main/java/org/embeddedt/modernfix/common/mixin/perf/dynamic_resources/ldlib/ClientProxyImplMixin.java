@@ -2,10 +2,8 @@ package org.embeddedt.modernfix.common.mixin.perf.dynamic_resources.ldlib;
 
 import com.lowdragmc.lowdraglib.LDLib;
 import com.lowdragmc.lowdraglib.client.ClientProxy;
-import com.lowdragmc.lowdraglib.client.model.custommodel.CustomBakedModel;
 import com.lowdragmc.lowdraglib.client.model.custommodel.LDLMetadataSection;
 import com.lowdragmc.lowdraglib.client.model.forge.LDLRendererModel;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBakery;
@@ -29,16 +27,18 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 //? if forge {
-import java.util.function.Function;
-//? if forge {
 import com.lowdragmc.lowdraglib.client.forge.ClientProxyImpl;
 import com.lowdragmc.lowdraglib.client.model.forge.CustomBakedModelImpl;
+import java.util.function.Function;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 //?}
+//? if neoforge
+//import com.lowdragmc.lowdraglib.client.model.custommodel.CustomBakedModel;
 
+//? if forge
 @Mixin(ClientProxyImpl.class)
-//?} else {
-/*@Mixin(ClientProxy.class)
-*///?}
+//? else
+//@Mixin(ClientProxy.class)
 @ClientOnlyMixin
 @RequiresMod("ldlib")
 public abstract class ClientProxyImplMixin implements ModernFixClientIntegration {

@@ -3,7 +3,6 @@ package org.embeddedt.modernfix.common.mixin.perf.cache_profile_texture_url;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
-import net.minecraft.client.resources.SkinManager;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -12,6 +11,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+//? if forge
+import net.minecraft.client.resources.SkinManager;
 
 //? if forge
 @Mixin(SkinManager.class)

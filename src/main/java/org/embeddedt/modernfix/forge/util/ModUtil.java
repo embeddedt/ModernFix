@@ -1,18 +1,17 @@
 package org.embeddedt.modernfix.forge.util;
 
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
-import org.embeddedt.modernfix.ModernFix;
-
 import java.util.*;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
-import java.util.function.Supplier;
 //? if forge {
+import java.util.function.Supplier;
 import net.minecraftforge.eventbus.EventBus;
 import net.minecraftforge.eventbus.api.EventListenerHelper;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import org.embeddedt.modernfix.ModernFix;
 //?}
 
 public class ModUtil {

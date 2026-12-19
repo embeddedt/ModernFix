@@ -14,7 +14,6 @@ import me.lucko.spark.common.sampler.async.AsyncSampler;
 import me.lucko.spark.common.sampler.async.SampleCollector;
 import me.lucko.spark.common.sampler.java.JavaSampler;
 import me.lucko.spark.common.util.MediaTypes;
-import me.lucko.spark.common.util.MethodDisambiguator;
 import me.lucko.spark.lib.adventure.text.Component;
 import me.lucko.spark.proto.SparkSamplerProtos;
 import net.minecraft.SharedConstants;
@@ -29,8 +28,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.logging.Level;
 import java.util.stream.Stream;
-//? if forge
+//? if forge {
 import me.lucko.spark.common.sampler.node.MergeMode;
+import me.lucko.spark.common.util.MethodDisambiguator;
+//?}
 //? if neoforge
 //import me.lucko.spark.common.sampler.java.MergeStrategy;
 

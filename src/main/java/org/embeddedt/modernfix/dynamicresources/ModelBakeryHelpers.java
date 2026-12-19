@@ -2,17 +2,19 @@ package org.embeddedt.modernfix.dynamicresources;
 
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.resources.model.*;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.embeddedt.modernfix.api.entrypoint.ModernFixClientIntegration;
 
 import java.util.*;
+//? if forge {
+import com.mojang.datafixers.util.Pair;
 import java.util.function.BiFunction;
+import net.minecraft.resources.ResourceLocation;
+import org.embeddedt.modernfix.api.entrypoint.ModernFixClientIntegration;
+//?}
 
 public class ModelBakeryHelpers {
     /**

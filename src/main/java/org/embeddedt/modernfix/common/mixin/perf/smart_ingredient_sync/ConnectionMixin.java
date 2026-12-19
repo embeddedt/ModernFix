@@ -7,10 +7,11 @@ import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.PacketSendListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-//? if forge
+//? if forge {
 import org.embeddedt.modernfix.forge.packet.PacketHandler;
+import org.jetbrains.annotations.Nullable;
+//?}
 //? if neoforge {
 /*import net.minecraftforge.network.registration.NetworkRegistry;
 import org.embeddedt.modernfix.forge.packet.SmartIngredientSyncPayload;

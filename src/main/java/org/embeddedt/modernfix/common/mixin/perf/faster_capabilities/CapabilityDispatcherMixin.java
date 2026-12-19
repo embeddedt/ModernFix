@@ -3,7 +3,6 @@ package org.embeddedt.modernfix.common.mixin.perf.faster_capabilities;
 import net.minecraft.core.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityDispatcher;
-import net.minecraftforge.common.capabilities.CapabilityProvider;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
 import org.embeddedt.modernfix.forge.capability.CapabilityProviderDispatcherGenerator;

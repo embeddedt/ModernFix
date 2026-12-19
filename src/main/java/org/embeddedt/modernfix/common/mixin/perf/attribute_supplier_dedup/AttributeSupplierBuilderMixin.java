@@ -1,6 +1,5 @@
 package org.embeddedt.modernfix.common.mixin.perf.attribute_supplier_dedup;
 
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -14,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
+//? if neoforge
+//import net.minecraft.core.Holder;
 
 @Mixin(AttributeSupplier.Builder.class)
 public class AttributeSupplierBuilderMixin {

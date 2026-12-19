@@ -5,19 +5,19 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import org.objectweb.asm.tree.ClassNode;
 
 import java.nio.file.Path;
+import java.util.function.Consumer;
+//? if forge {
 import java.util.List;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
-//? if neoforge
-//import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-//? if forge {
 import net.minecraft.client.searchtree.SearchRegistry;
+import net.minecraft.world.item.ItemStack;
 import org.embeddedt.modernfix.searchtree.SearchTreeProviderRegistry;
 //?}
+//? if neoforge
+//import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 public interface ModernFixPlatformHooks {
     ModernFixPlatformHooks INSTANCE = PlatformHookLoader.findInstance();

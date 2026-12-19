@@ -5,7 +5,6 @@ import it.unimi.dsi.fastutil.ints.IntComparators;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackLinkedSet;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.embeddedt.modernfix.forge.load.MinecraftServerReloadTracker;
 import org.embeddedt.modernfix.forge.recipe.ExtendedIngredient;
@@ -18,13 +17,16 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
-//? if neoforge
-//import net.minecraftforge.common.crafting.ICustomIngredient;
+//? if forge
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+//? if neoforge {
+/*import java.util.stream.Collectors;
+import net.minecraft.world.item.ItemStackLinkedSet;
+import net.minecraftforge.common.crafting.ICustomIngredient;
+*///?}
 
 @Mixin(value = Ingredient.class, priority = 700)
 public abstract class IngredientMixin implements ExtendedIngredient {

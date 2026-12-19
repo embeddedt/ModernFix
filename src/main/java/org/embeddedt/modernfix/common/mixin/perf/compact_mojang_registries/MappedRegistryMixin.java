@@ -1,8 +1,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.compact_mojang_registries;
 
-import com.mojang.serialization.Lifecycle;
 import net.minecraft.core.MappedRegistry;
-import net.minecraft.resources.ResourceKey;
 import org.embeddedt.modernfix.annotation.IgnoreOutsideDev;
 import org.embeddedt.modernfix.registry.LifecycleMap;
 import org.spongepowered.asm.mixin.Final;
@@ -14,8 +12,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Map;
-//? if neoforge
-//import net.minecraft.core.RegistrationInfo;
+//? if forge
+import com.mojang.serialization.Lifecycle;
+//? if neoforge {
+/*import net.minecraft.core.RegistrationInfo;
+import net.minecraft.resources.ResourceKey;
+*///?}
 
 @Mixin(MappedRegistry.class)
 @IgnoreOutsideDev

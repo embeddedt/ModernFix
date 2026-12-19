@@ -2,7 +2,6 @@
 package org.embeddedt.modernfix.common.mixin.perf.encoder_cache_leak;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.ReloadableServerResources;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

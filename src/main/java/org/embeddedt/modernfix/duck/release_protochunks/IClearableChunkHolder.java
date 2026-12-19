@@ -2,7 +2,7 @@ package org.embeddedt.modernfix.duck.release_protochunks;
 
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.FullChunkStatus;
-
+//? if forge
 import java.util.concurrent.atomic.AtomicInteger;
 
 public interface IClearableChunkHolder {

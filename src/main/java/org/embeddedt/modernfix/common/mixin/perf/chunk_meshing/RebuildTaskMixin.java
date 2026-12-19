@@ -1,15 +1,17 @@
 package org.embeddedt.modernfix.common.mixin.perf.chunk_meshing;
 
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.renderer.chunk.RenderChunkRegion;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.state.BlockState;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.embeddedt.modernfix.annotation.RequiresMod;
 import org.embeddedt.modernfix.util.blockpos.SectionBlockPosIterator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+//? if forge {
+import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.renderer.chunk.RenderChunkRegion;
+import net.minecraft.world.level.block.state.BlockState;
+//?}
 //? if neoforge
 //import net.minecraft.client.renderer.chunk.SectionCompiler;
 

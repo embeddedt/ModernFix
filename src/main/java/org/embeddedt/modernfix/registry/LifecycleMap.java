@@ -1,10 +1,12 @@
 package org.embeddedt.modernfix.registry;
 
-import com.mojang.serialization.Lifecycle;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
+//? if forge
+import com.mojang.serialization.Lifecycle;
+//? if neoforge {
+/*import net.minecraft.core.RegistrationInfo;
 import net.minecraft.resources.ResourceKey;
-//? if neoforge
-//import net.minecraft.core.RegistrationInfo;
+*///?}
 
 //? if forge
 public class LifecycleMap<T> extends Reference2ReferenceOpenHashMap<T, Lifecycle> {

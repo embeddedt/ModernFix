@@ -1,10 +1,11 @@
 package org.embeddedt.modernfix.api.entrypoint;
 
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.*;
-import net.minecraft.resources.ResourceLocation;
-
+//? if forge {
 import java.util.function.Function;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.resources.ResourceLocation;
+//?}
 
 
 /**

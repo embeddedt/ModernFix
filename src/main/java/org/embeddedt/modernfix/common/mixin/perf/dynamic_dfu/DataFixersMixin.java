@@ -1,20 +1,22 @@
 package org.embeddedt.modernfix.common.mixin.perf.dynamic_dfu;
 
+import net.minecraft.util.datafix.DataFixers;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+//? if forge {
 import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.DataFixer;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.mojang.datafixers.DataFixerBuilder;
-import net.minecraft.util.datafix.DataFixers;
-import org.embeddedt.modernfix.dfu.DFUBlaster;
-import org.spongepowered.asm.mixin.Mixin;
+import java.util.Set;
+import org.embeddedt.modernfix.dfu.LazyDataFixer;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.Set;
-//? if forge
-import org.embeddedt.modernfix.dfu.LazyDataFixer;
+//?}
+//? if neoforge {
+/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.mojang.datafixers.DataFixerBuilder;
+import org.embeddedt.modernfix.dfu.DFUBlaster;
+*///?}
 
 @Mixin(DataFixers.class)
 //? if forge {

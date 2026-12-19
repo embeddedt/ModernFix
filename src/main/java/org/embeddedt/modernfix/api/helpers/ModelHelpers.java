@@ -1,23 +1,24 @@
 package org.embeddedt.modernfix.api.helpers;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import org.embeddedt.modernfix.duck.IExtendedModelBakery;
 import org.embeddedt.modernfix.dynamicresources.ModelBakeryHelpers;
 import org.embeddedt.modernfix.util.DynamicMap;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiFunction;
+//? if forge {
 import java.util.function.Function;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import org.embeddedt.modernfix.duck.IExtendedModelBakery;
+import org.jetbrains.annotations.Nullable;
+//?}
 
 @SuppressWarnings("unused")
 public final class ModelHelpers {

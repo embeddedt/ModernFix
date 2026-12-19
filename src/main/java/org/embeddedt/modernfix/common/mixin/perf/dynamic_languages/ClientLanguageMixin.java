@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.client.resources.language.ClientLanguage;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.Resource;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.embeddedt.modernfix.dynamiclanguages.DynamicLanguageMap;
@@ -17,6 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+//? if neoforge
+//import net.minecraft.network.chat.Component;
 
 /**
  * Modifies the language system to load/unload the contents of language entries based on GC pressure.

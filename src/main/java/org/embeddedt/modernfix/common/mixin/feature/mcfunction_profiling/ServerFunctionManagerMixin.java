@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.ServerFunctionManager;
 import org.embeddedt.modernfix.duck.IProfilingServerFunctionManager;
@@ -23,8 +22,10 @@ import java.util.Comparator;
 import java.util.Map;
 //? if forge
 import net.minecraft.commands.CommandFunction;
-//? if neoforge
-//import net.minecraft.commands.functions.CommandFunction;
+//? if neoforge {
+/*import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.functions.CommandFunction;
+*///?}
 
 @Mixin(ServerFunctionManager.class)
 public class ServerFunctionManagerMixin implements IProfilingServerFunctionManager {

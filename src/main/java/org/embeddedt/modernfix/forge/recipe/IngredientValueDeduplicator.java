@@ -1,14 +1,16 @@
 package org.embeddedt.modernfix.forge.recipe;
 
-import com.google.common.math.IntMath;
 import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
+import net.minecraft.world.item.crafting.Ingredient;
+//? if forge
 import net.minecraft.world.item.ItemStackLinkedSet;
+//? if neoforge {
+/*import com.google.common.math.IntMath;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectMaps;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-//? if neoforge
-//import org.embeddedt.modernfix.common.mixin.perf.ingredient_item_deduplication.PatchedDataComponentMapAccessor;
+import org.embeddedt.modernfix.common.mixin.perf.ingredient_item_deduplication.PatchedDataComponentMapAccessor;
+*///?}
 
 /**
  * @author embeddedt (original inspiration from Uncandango's AllTheLeaks mod)

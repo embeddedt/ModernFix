@@ -95,6 +95,8 @@ public class ModernFix {
 
     @SuppressWarnings("ConstantValue")
     public void onServerDead(MinecraftServer server) {
+        if(!ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.world_leaks.ServerChunkMaps"))
+            return;
         /* Clear as much data from the integrated server as possible, in case a mod holds on to it */
         try {
             for(ServerLevel level : server.getAllLevels()) {

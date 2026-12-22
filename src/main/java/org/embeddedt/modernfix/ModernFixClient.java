@@ -39,8 +39,9 @@ public class ModernFixClient {
 
     public ModernFixClient() {
         INSTANCE = this;
-        // clear reserve as it's not needed
-        MemoryReserve.release();
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.release_memory_reserve.MemoryReserve")) {
+            MemoryReserve.release();
+        }
         if(ModernFixMixinPlugin.instance.isOptionEnabled("feature.branding.F3Screen")) {
             brandingString = ModernFix.NAME + " " + ModernFixPlatformHooks.INSTANCE.getVersionString();
             if (ModernFixMixinPlugin.activeFeatureLevel() != FeatureLevel.GA) {

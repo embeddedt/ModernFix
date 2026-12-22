@@ -56,7 +56,9 @@ public class ModernFixForge {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModernFixConfig.COMMON_CONFIG);
         PacketHandler.register();
         ConfigFixer.replaceConfigHandlers();
-        ModFileScanDataCompactor.compact();
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.compact_mod_scan_data.ModFileScanDataCompactor")) {
+            ModFileScanDataCompactor.compact();
+        }
     }
 
     @SubscribeEvent
@@ -129,8 +131,10 @@ public class ModernFixForge {
                     ModLoader.get().addWarning(new ModLoadingWarning(ModLoadingContext.get().getActiveContainer().getModInfo(), ModLoadingStage.COMMON_SETUP, "modernfix.perf_mod_warning"));
             });
         }
-        ObjectHolderClearer.clearThrowables();
-        event.enqueueWork(ObjectHolderClearer::removeRedundantHolders);
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.object_holder_cleanup.ObjectHolderClearer")) {
+            ObjectHolderClearer.clearThrowables();
+            event.enqueueWork(ObjectHolderClearer::removeRedundantHolders);
+        }
         event.enqueueWork(ModernFix::runAuditIfRequested);
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)

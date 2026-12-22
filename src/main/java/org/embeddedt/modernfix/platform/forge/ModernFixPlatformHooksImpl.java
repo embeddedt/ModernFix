@@ -123,20 +123,24 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
         if(!isEarlyLoadingNormally() && ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.forge_at_inject_error.ATInjector")) {
             ATInjector.injectModATs();
         }
-        FastAccessTransformerList.attemptReplace();
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.fast_access_transformers.FastAccessTransformerList")) {
+            FastAccessTransformerList.attemptReplace();
+        }
 
         /* https://github.com/FabricMC/Mixin/pull/99 */
-        try {
-            Field groupMembersField = InjectorGroupInfo.class.getDeclaredField("members");
-            groupMembersField.setAccessible(true);
-            Field noGroupField = InjectorGroupInfo.Map.class.getDeclaredField("NO_GROUP");
-            noGroupField.setAccessible(true);
-            InjectorGroupInfo noGroup = (InjectorGroupInfo)noGroupField.get(null);
-            groupMembersField.set(noGroup, new DummyList<>());
-        } catch(NoSuchFieldException ignored) {
-            // Connector will replace FML's mixin with one which already has the fix, don't bother logging
-        } catch(RuntimeException | ReflectiveOperationException e) {
-            ModernFixMixinPlugin.instance.logger.error("Failed to patch mixin memory leak", e);
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.mixin_injector_group_leak.InjectorGroupInfo")) {
+            try {
+                Field groupMembersField = InjectorGroupInfo.class.getDeclaredField("members");
+                groupMembersField.setAccessible(true);
+                Field noGroupField = InjectorGroupInfo.Map.class.getDeclaredField("NO_GROUP");
+                noGroupField.setAccessible(true);
+                InjectorGroupInfo noGroup = (InjectorGroupInfo)noGroupField.get(null);
+                groupMembersField.set(noGroup, new DummyList<>());
+            } catch(NoSuchFieldException ignored) {
+                // Connector will replace FML's mixin with one which already has the fix, don't bother logging
+            } catch(RuntimeException | ReflectiveOperationException e) {
+                ModernFixMixinPlugin.instance.logger.error("Failed to patch mixin memory leak", e);
+            }
         }
         //?}
 
@@ -151,7 +155,9 @@ public class ModernFixPlatformHooksImpl implements ModernFixPlatformHooks {
 
         //? if forge {
         NightConfigFixer.monitorFileWatcher();
-        NightConfigWatchThrottler.throttle();
+        if(ModernFixMixinPlugin.instance.isOptionEnabled("perf.throttle_config_watcher.NightConfigWatchThrottler")) {
+            NightConfigWatchThrottler.throttle();
+        }
         //?}
     }
 

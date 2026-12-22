@@ -26,6 +26,7 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.ModernFixClient;
+import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.screen.ModernFixConfigScreen;
 import org.jspecify.annotations.Nullable;
 
@@ -63,7 +64,7 @@ public class ModernFixClientForge_26_1 {
 
     @SubscribeEvent
     public void onDisconnect(LevelEvent.Unload event) {
-        if(event.getLevel().isClientSide()) {
+        if(event.getLevel().isClientSide() && ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.world_leaks.DebugChunkCache")) {
             DebugScreenOverlay overlay = Minecraft.getInstance().getDebugOverlay();
             Minecraft.getInstance().tell(overlay::clearChunkCache);
         }

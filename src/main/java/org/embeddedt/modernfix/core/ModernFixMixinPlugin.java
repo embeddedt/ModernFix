@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
 
 import java.io.File;
 import java.util.*;
-//? if <26.1
+//? if forge
 import org.embeddedt.modernfix.core.launchplugin.CoreLaunchPluginService;
 
 public class ModernFixMixinPlugin implements IMixinConfigPlugin {
@@ -120,8 +120,11 @@ public class ModernFixMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
-        //? if <26.1
-        CoreLaunchPluginService.install();
+        //? if forge {
+        if (isOptionEnabled("perf.faster_capabilities.CapabilityProviderTransformer")) {
+            CoreLaunchPluginService.install();
+        }
+        //?}
     }
 
     @Override

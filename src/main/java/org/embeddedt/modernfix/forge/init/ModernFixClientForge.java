@@ -21,6 +21,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.*;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.embeddedt.modernfix.ModernFixClient;
+import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.screen.ModernFixConfigScreen;
 
 import java.util.ArrayList;
@@ -34,7 +35,6 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
-import org.embeddedt.modernfix.core.ModernFixMixinPlugin;
 import org.embeddedt.modernfix.forge.config.NightConfigFixer;
 //?}
 //? if neoforge {
@@ -145,7 +145,7 @@ public class ModernFixClientForge {
 
     @SubscribeEvent
     public void onDisconnect(LevelEvent.Unload event) {
-        if(event.getLevel().isClientSide()) {
+        if(event.getLevel().isClientSide() && ModernFixMixinPlugin.instance.isOptionEnabled("bugfix.world_leaks.DebugChunkCache")) {
             //? if forge {
             DebugScreenOverlay overlay = ObfuscationReflectionHelper.getPrivateValue(ForgeGui.class, (ForgeGui)Minecraft.getInstance().gui, "debugOverlay");
             if(overlay != null) {

@@ -5,16 +5,15 @@ import net.minecraft.world.inventory.RecipeBookType;
 import org.embeddedt.modernfix.annotation.ClientOnlyMixin;
 import org.spongepowered.asm.mixin.Mixin;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-//? if forge {
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.network.FriendlyByteBuf;
 import org.embeddedt.modernfix.ModernFix;
 import org.embeddedt.modernfix.forge.packet.NetworkUtils;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-//?}
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 
 @Mixin(RecipeBookSettings.class)
 @ClientOnlyMixin
@@ -39,7 +38,6 @@ public class RecipeBookSettingsMixin {
         mfix$maxVanillaOrdinal = ord;
     }
 
-    //? if forge {
     @Redirect(method = "read(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/stats/RecipeBookSettings;", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/FriendlyByteBuf;readBoolean()Z"))
     private static boolean useDefaultBooleanIfVanilla(FriendlyByteBuf buf, @Local(ordinal = 0) RecipeBookType type) {
         if(type.ordinal() >= (mfix$maxVanillaOrdinal + 1) && NetworkUtils.isCurrentlyVanilla) {
@@ -48,5 +46,4 @@ public class RecipeBookSettingsMixin {
         }
         return buf.readBoolean();
     }
-    //?}
 }

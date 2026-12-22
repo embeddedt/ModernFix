@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Small micro-optimization that makes retrieving custom entity data slightly more efficient on Forge.
+        Slightly reduces the cost of mods attaching and reading extra data on entities and items.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.forge_cap_retrieval;
 

@@ -1,9 +1,8 @@
 @ModOption(
     description = """
-        All versions. When JEI is installed, construction of the vanilla search trees for creative searching is
-        disabled, and searching is instead done using JEI's search implementation. This saves several seconds during
-        world loading, and probably also saves some RAM as well (although I have not measured). Only enable this
-        manually if a supported recipe viewer is installed; without one, creative search will return no results.
+        Speeds up world loading by letting an installed recipe viewer (such as JEI) handle creative inventory
+        searching, instead of the game building its own search index. Does nothing if no supported recipe viewer is
+        installed. If creative search behaves oddly or returns wrong results, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.blast_search_trees;
 

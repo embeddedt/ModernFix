@@ -1,6 +1,7 @@
 @ModOption(
     description = """
-        Fixes more oversights in Forge that lead to excessive allocation in hot registry methods.
+        Makes looking up blocks, items and other registered content faster and less wasteful, which can slightly help
+        performance in large modpacks.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.forge_registry_alloc;
 

@@ -1,9 +1,8 @@
 @ModOption(
     disabledWithMods = {"cyanide"},
     description = """
-        All versions. Reduces log spam and possibly slightly improves loading speed by not printing the stacktraces
-        for some commonly thrown exceptions during datapack reload (e.g. missing items in loot tables/recipes). The
-        message is still printed.
+        Reduces log spam when recipes fail to load (for example because they reference a missing item) by printing a
+        short message instead of the full error stacktrace. The error itself is still logged.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.datapack_reload_exceptions;
 

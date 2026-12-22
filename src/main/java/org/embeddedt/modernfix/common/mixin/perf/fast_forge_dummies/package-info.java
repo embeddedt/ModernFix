@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Speeds up Forge registry freezing during launch by using a faster code path
+        Slightly speeds up the end of game startup in modpacks with many blocks and items.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.fast_forge_dummies;
 

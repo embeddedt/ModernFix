@@ -1,7 +1,7 @@
 @ModOption(
     description = """
-        The patches in this group fix concurrency-related issues within Minecraft and/or Forge. Most of them result
-        in rare, hard-to-diagnose crashes during loading.
+        Fixes rare, random crashes during game loading caused by threading problems, such as mods registering resource
+        reload listeners too late.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.concurrency;
 

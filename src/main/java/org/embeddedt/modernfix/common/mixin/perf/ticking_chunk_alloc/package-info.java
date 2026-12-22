@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Optimizes chunk ticking in vanilla to reduce allocations.
+        Reduces lag and memory churn from ticking the chunks around players.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.ticking_chunk_alloc;
 

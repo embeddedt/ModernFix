@@ -1,6 +1,7 @@
 @ModOption(
     description = """
-        Optimizes some world generation logic in vanilla to reduce object allocations.
+        Speeds up world generation and reduces lag while exploring new terrain. If newly generated terrain or biomes
+        look wrong, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.worldgen_allocation;
 

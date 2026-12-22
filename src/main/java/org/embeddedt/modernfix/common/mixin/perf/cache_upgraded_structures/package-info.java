@@ -1,10 +1,8 @@
 @ModOption(
     description = """
-        All versions. Many mods ship outdated structure files, which requires the game to upgrade them using DFU
-        every single time they are loaded. This can be quite slow. This patch adds logic to instead save the
-        upgraded version of the structure, and reuse it on the next load. To handle the case that the mod changes a
-        structure file but not the name, the original file's hash is compared against the cached version, and if
-        they do not match the structure will be upgraded again.
+        Speeds up loading mods that ship structures (such as villages and dungeons) saved in an old format, by saving
+        the upgraded version of each structure and reusing it next time. A structure is upgraded again if its mod
+        changes it. If structures look wrong after updating mods, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.cache_upgraded_structures;
 

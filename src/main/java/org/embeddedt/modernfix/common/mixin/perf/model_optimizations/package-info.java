@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        All versions. Implements optimizations to speed up the model loading process.
+        Speeds up loading block models and blockstates at startup, which shortens launch time in large modpacks.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.model_optimizations;
 

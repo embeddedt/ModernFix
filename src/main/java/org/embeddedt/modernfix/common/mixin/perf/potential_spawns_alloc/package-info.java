@@ -1,7 +1,7 @@
 @ModOption(
     description = """
-        Optimizes the Forge event for finding potential mobs that can spawn. This reduces allocations and the
-        overhead of rebuilding a weighted list when no mods modify the potential spawns.
+        Reduces lag from mob spawning by skipping needless work when no mod changes which mobs can spawn in an area.
+        If mobs stop spawning or the wrong mobs spawn, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.potential_spawns_alloc;
 

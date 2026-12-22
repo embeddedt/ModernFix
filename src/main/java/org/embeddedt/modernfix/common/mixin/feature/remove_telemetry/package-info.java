@@ -1,7 +1,6 @@
 @ModOption(
     description = """
-        Prevents the Minecraft client from sending telemetry to Mojang. The telemetry is generally not relevant to
-        them anyway for a modded instance.
+        Stops the game from sending usage data (telemetry) to Mojang. Gameplay is not affected.
         """)
 package org.embeddedt.modernfix.common.mixin.feature.remove_telemetry;
 

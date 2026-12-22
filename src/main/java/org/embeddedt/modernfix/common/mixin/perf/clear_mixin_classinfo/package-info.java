@@ -1,8 +1,9 @@
 @ModOption(
     defaultEnabled = false,
     description = """
-        Force-loads all mixins when launch finishes and then clears out mixin data structures to remove most of
-        Mixin's memory footprint. Disabled by default for compatibility reasons.
+        Frees memory used by the modding framework's bookkeeping once launch finishes, by applying all mod patches up
+        front. Off by default because it can crash or break some mods; if problems appear after enabling it, disable
+        it again.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.clear_mixin_classinfo;
 

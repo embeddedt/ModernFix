@@ -1,8 +1,7 @@
 @ModOption(
     description = """
-        Fixes a major oversight in Forge's early error handling code that causes some parts of mods to load, but not
-        others, which usually results in the game crashing rather than displaying the intended error screen. This
-        issue was fixed in NeoForge, and eventually fixed in new enough versions of Forge.
+        When mods fail to load, shows the proper error screen explaining what went wrong, instead of half-loading the
+        mods and crashing with a confusing error.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.forge_at_inject_error;
 

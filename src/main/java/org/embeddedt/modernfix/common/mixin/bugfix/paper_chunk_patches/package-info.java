@@ -1,9 +1,8 @@
 @ModOption(
     disabledWithMods = {"c2me"},
     description = """
-        1.18 and newer. **A key optimization.** Ports a patch from Paper that fixes issues on 1.17 with chunkloading
-        requiring huge amounts of memory and generating many `CompletableFuture` instances. 1.18+ are now able to
-        load worlds on only 400MB of memory like 1.16 could.
+        Greatly reduces the memory needed to load and generate worlds, especially when many chunks load at once, such
+        as when joining a world or exploring quickly. If chunks fail to load or stay empty, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.paper_chunk_patches;
 

@@ -1,9 +1,9 @@
 @ModOption(
     defaultEnabled = false,
     description = """
-        Hypixel sends chunks to the client that are missing some block entity data, which makes chests etc. appear
-        invisible. This 'fixes' the problem by creating the needed data on the client. Has no effect for properly
-        behaved servers or in singleplayer.
+        Some servers (Hypixel, for example) send chunks with missing chest and other block data, so those blocks
+        appear invisible. This recreates the missing data on your side. Has no effect in singleplayer or on servers
+        that send complete data.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.missing_block_entities;
 

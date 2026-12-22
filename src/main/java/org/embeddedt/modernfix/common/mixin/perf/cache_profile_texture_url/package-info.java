@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Avoids pointlessly creating a URL object and speeds up skull block rendering.
+        Speeds up rendering player heads and skins.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.cache_profile_texture_url;
 

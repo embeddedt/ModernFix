@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Speeds up uses of tag entries by caching the location object instead of recreating it every time
+        Slightly reduces lag when the game or mods check which blocks, items and other content belong to a tag.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.tag_id_caching;
 

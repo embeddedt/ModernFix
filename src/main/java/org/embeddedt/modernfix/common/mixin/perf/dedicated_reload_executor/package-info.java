@@ -1,8 +1,7 @@
 @ModOption(
     description = """
-        All versions. Moves resource pack and data pack reloading to a dedicated worker pool instead of using the
-        default `Worker-Main` threads. This allows mods to Smooth Boot to still potentially improve singleplayer
-        performance at runtime while not slowing down launch due to a limited thread count.
+        Speeds up game launch and world loading by giving resource and data pack reloading its own set of threads.
+        This also keeps mods that limit the game's thread count, like Smooth Boot, from slowing down loading.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.dedicated_reload_executor;
 

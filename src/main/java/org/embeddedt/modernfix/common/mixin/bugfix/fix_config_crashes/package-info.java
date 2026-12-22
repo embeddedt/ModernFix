@@ -1,6 +1,6 @@
 @ModOption(
     description = """
-        Fixes Forge configs occasionally becoming corrupted when launching the game.
+        Fixes crashes and corrupted config files when mod configs are reloaded while the game is starting.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.fix_config_crashes;
 

@@ -1,6 +1,7 @@
 @ModOption(
     description = """
-        Fixes various ConcurrentModificationExceptions that can occur in content mods when computing block shapes
+        Fixes rare crashes in some content mods when many block shapes are worked out at once, for example while
+        loading a world.
         """)
 package org.embeddedt.modernfix.common.mixin.bugfix.unsafe_modded_shape_caches;
 

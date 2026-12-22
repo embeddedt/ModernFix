@@ -1,7 +1,7 @@
 @ModOption(
     description = """
-        1.16 only. Optimizations to KubeJS to avoid needless `ItemStack` copying, etc., which reduces the time taken
-        to load datapacks.
+        Reduces memory usage when KubeJS recipe scripts are installed by letting go of recipe data once it is no
+        longer needed. If KubeJS recipe scripts misbehave after startup, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.kubejs;
 

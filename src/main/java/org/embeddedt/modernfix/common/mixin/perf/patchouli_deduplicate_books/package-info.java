@@ -1,6 +1,7 @@
 @ModOption(
     description = """
-        Fix Patchouli books storing many empty items with NBT tags, reducing memory usage.
+        Reduces memory usage when Patchouli is installed by removing duplicate placeholder data that its guide books
+        store. If book pages show missing or wrong items, try disabling this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.patchouli_deduplicate_books;
 

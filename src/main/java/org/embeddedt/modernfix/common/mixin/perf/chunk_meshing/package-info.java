@@ -1,7 +1,7 @@
 @ModOption(
     description = """
-        Implements some minor optimizations to the vanilla chunk meshing logic (they will have no effect with a mod
-        that replaces chunk rendering entirely).
+        Slightly speeds up redrawing parts of the world when blocks change or chunks load. Has no effect with mods
+        that replace the game's chunk rendering.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.chunk_meshing;
 

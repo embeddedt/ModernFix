@@ -2,8 +2,9 @@
     defaultEnabled = false,
     disabledWithMods = {"nochatreports"},
     description = """
-        Prevents the Minecraft client from obtaining the keypair for chat signing. This disables the client's
-        ability to sign chat messages (like No Chat Reports, but in a simpler, albeit less user-friendly way).
+        Stops the game from getting chat-signing keys, so your chat messages are sent unsigned and can't be reported
+        by signature, similar to No Chat Reports. Servers that require signed chat may refuse to let you join; if that
+        happens, disable this option.
         """)
 package org.embeddedt.modernfix.common.mixin.feature.remove_chat_signing;
 

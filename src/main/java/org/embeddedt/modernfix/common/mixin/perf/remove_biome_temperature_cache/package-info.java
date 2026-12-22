@@ -1,6 +1,7 @@
 @ModOption(
     description = """
-        All versions. Removes the biome temperature cache as Lithium does on modern versions.
+        Slightly reduces memory use and lag from biome temperature checks, which the game uses for things like snow,
+        ice and rain.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.remove_biome_temperature_cache;
 

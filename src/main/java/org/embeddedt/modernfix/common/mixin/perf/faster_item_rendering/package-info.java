@@ -1,11 +1,9 @@
 @ModOption(
     defaultEnabled = false,
     description = """
-        All versions. Avoids rendering the sides of items in GUIs. (Yes, vanilla appears to do that.)
-
-        This can triple FPS with a mod like REI/JEI installed on weaker GPUs, if enough items are visible. Disabled
-        by default since it's new and not tested much, but should be safe. The most likely issue is items being
-        completely invisible in GUIs, or appearing flat in the world.
+        Speeds up drawing items in inventories and other menus by skipping the sides you can't see. This can
+        noticeably raise FPS on weaker graphics cards when many items are on screen, for example with a recipe viewer
+        open. It is off by default. If items look invisible, flat or wrongly shaded in menus, disable this option.
         """)
 package org.embeddedt.modernfix.common.mixin.perf.faster_item_rendering;
 

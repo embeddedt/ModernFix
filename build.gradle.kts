@@ -413,7 +413,16 @@ tasks.named("build") {
 publishMods {
     file.set(tasks.named<Jar>(finalJarTask).flatMap { it.archiveFile })
     displayName.set(tasks.named<Jar>(finalJarTask).flatMap { it.archiveFileName })
-    changelog = "Please check the [GitHub wiki](https://github.com/embeddedt/ModernFix/wiki/Changelog) for major changes."
+    // Publish the top entry only if it is this release's, so a push without one doesn't repeat the previous notes.
+    val release = gitVersion.get().substringBefore('+')
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG.md")).asText.map { text ->
+        val top = text.split(Regex("^# ", RegexOption.MULTILINE)).getOrNull(1)
+        if (top != null && top.substringBefore('\n').trim() == release) {
+            top.substringAfter('\n').trim()
+        } else {
+            "See the [changelog](https://github.com/embeddedt/ModernFix/blob/stonecutter/CHANGELOG.md) for changes."
+        }
+    }
     type = STABLE
 
     modLoaders.add(loader)

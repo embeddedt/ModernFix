@@ -9,9 +9,6 @@ classes/
 fabric/fabricloader.log
 fabric/test_run
 
-# Changelog
-CHANGELOG.md
-
 # Created by https://www.gitignore.io/api/gradle,intellij,eclipse,windows,osx,linux
 
 ### Gradle ###

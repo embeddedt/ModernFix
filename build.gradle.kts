@@ -36,11 +36,6 @@ stonecutter {
     // Sources are written against the active version; these rename Forge APIs to their NeoForge equivalents.
     replacements.string(loader == "neoforge") {
         include("**/*.java")
-        // These match Forge class names at runtime, which must keep their spelling on every loader.
-        exclude(
-            "org/embeddedt/modernfix/common/mixin/feature/measure_time/ProfiledReloadInstanceMixin.java",
-            "org/embeddedt/modernfix/core/launchplugin/",
-        )
         replace("net.minecraftforge.fml.", "net.neoforged.fml.")
         replace("net.minecraftforge.eventbus.api.", "net.neoforged.bus.api.")
         replace("net.minecraftforge.forgespi.", "net.neoforged.neoforgespi.")
@@ -59,7 +54,7 @@ stonecutter {
     // Classes Minecraft 26.1 renamed or moved.
     replacements.string(isAtLeast26_1) {
         include("**/*.java")
-        // Uses Forge's unrelated getIdentifier(), and is never compiled for 26.1.
+        // Reverting the ResourceLocation rename would turn Forge's getIdentifier() into getResourceLocation().
         exclude("org/embeddedt/modernfix/common/mixin/perf/suspend_integrated_server_during_load/ClientPacketListenerMixin.java")
         replace("ResourceLocation", "Identifier")
         replace("GuiGraphics", "GuiGraphicsExtractor")
@@ -265,7 +260,7 @@ repositories {
     }
 }
 
-val embed by configurations.creating {
+val embed = configurations.create("embed") {
     isCanBeConsumed = false
     isCanBeResolved = true
     isTransitive = true
@@ -310,7 +305,7 @@ tasks.named<Jar>("jar") {
     from(embed.map { if (it.isDirectory) it else zipTree(it) })
 }
 
-val checkDanglingMixinPackageInfo by tasks.registering {
+val checkDanglingMixinPackageInfo = tasks.register("checkDanglingMixinPackageInfo") {
     val mixinDir = rootProject.file("src/main/java/org/embeddedt/modernfix/common/mixin")
     inputs.dir(mixinDir)
     doLast {

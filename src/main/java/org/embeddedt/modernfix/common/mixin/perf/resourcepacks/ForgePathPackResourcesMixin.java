@@ -102,8 +102,11 @@ public abstract class ForgePathPackResourcesMixin implements ICachingResourcePac
     {
         if(!PackTypeHelper.isVanillaPackType(type))
             return;
+        String[] components = PackResourcesCacheEngine.decomposeCached(path);
+        if(components == null)
+            return;
         ci.cancel();
-        this.generateResourceCache().collectResources(type, namespace, PackResourcesCacheEngine.decomposeCached(path), Integer.MAX_VALUE, resourceOutput);
+        this.generateResourceCache().collectResources(type, namespace, components, Integer.MAX_VALUE, resourceOutput);
     }
 }
 //?}

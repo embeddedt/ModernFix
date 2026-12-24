@@ -66,8 +66,11 @@ public abstract class PathPackResourcesMixin implements ICachingResourcePack {
     {
         if(!PackTypeHelper.isVanillaPackType(type))
             return;
+        String[] components = PackResourcesCacheEngine.decomposeCached(path);
+        if(components == null)
+            return;
         ci.cancel();
-        this.generateResourceCache().collectResources(type, namespace, path.split("/"), Integer.MAX_VALUE, resourceOutput);
+        this.generateResourceCache().collectResources(type, namespace, components, Integer.MAX_VALUE, resourceOutput);
     }
 
      ^/

@@ -53,17 +53,7 @@ public class PackResourcesCacheEngine {
                 return;
             }
             if (curIndex < pathComponents.length) {
-                String component;
-                do {
-                    component = pathComponents[curIndex];
-                    if (!component.isEmpty()) {
-                        break;
-                    }
-                    curIndex++;
-                    maxDepth++;
-                } while(true);
-
-                Node n = getChild(component);
+                Node n = getChild(pathComponents[curIndex]);
                 if (n != null) {
                     n.collectResources(namespace, baseNioPath, pathComponents, curIndex + 1, maxDepth, output);
                 }
@@ -222,14 +212,26 @@ public class PackResourcesCacheEngine {
         node.collectResources(resourceNamespace, this.rootPathsByType.get(type).resolve(resourceNamespace), components, 0, maxDepth, output);
     }
 
+    @Nullable
     private static String[] decompose(String path) {
         String[] components = path.split("/");
+        if (components.length == 0) {
+            return null;
+        }
         for (int i = 0; i < components.length; i++) {
+            if (components[i].isEmpty()) {
+                return null;
+            }
             components[i] = PATH_COMPONENT_INTERNER.computeIfAbsent(components[i], Function.identity());
         }
         return components;
     }
 
+    /**
+     * Returns null if the path has empty components. Vanilla rejects such paths with a logged error, so callers
+     * should fall through to the original implementation.
+     */
+    @Nullable
     public static String[] decomposeCached(String path) {
         return CACHED_SPLIT_PATHS.computeIfAbsent(path, PackResourcesCacheEngine::decompose);
     }

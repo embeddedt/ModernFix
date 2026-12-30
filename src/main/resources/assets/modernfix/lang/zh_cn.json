@@ -79,5 +79,13 @@
   "modernfix.option.mixin.bugfix.unsafe_modded_shape_caches": "修复内容型模组在计算方块形状时可能发生的并发修改异常（ConcurrentModificationException）",
   "modernfix.option.mixin.perf.fix_loop_spin_waiting": "修复Minecraft内置的wait函数（方法）消耗过量CPU资源的问题。",
   "modernfix.option.mixin.perf.forge_cap_retrieval": "微优化，让Forge在获取自定义实体数据上更有效率一点。",
-  "modernfix.option.mixin.perf.forge_registry_lambda": "修复Forge注册系统的一些疏漏，其会使得其中的热点方法产生过量的内存分配需求。"
+  "modernfix.option.mixin.perf.forge_registry_lambda": "修复Forge注册系统的一些疏漏，其会使得其中的热点方法产生过量的内存分配需求。",
+  "modernfix.redirector_installed": "ModernFix 检测到已安装 Redirector。Redirector 已知会引发许多奇怪且难以排查的问题，强烈建议将其移除。",
+  "modernfix.option.global_override": " 由全局配置文件",
+  "modernfix.option.jvm_override": " 由 JVM 参数",
+  "modernfix.option.reset": "重置为默认值",
+  "modernfix.option.group.feature": "功能",
+  "modernfix.option.group.feature.description": "可选功能，包括用于诊断问题的工具",
+  "modernfix.option.group.other": "其他",
+  "modernfix.option.group.other.description": "不属于其他分组的选项"
 }
